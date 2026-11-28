@@ -20,7 +20,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: hangt af van het gekozen spel uit de doos.",
+   "Opzet: kies samen een spel en zoek het bijhorende bord of de kaarten.",
+   "Beurt: volg de korte regels in het boekje bij dat spel.",
+   "Tip: neem een snel spel (ganzenbord, mens-erger-je-niet, dammen) als opwarmer."
+  ]
  },
  {
   "nr": 2,
@@ -43,7 +49,14 @@
   "w": 3,
   "vibe": "denken",
   "img": "img/s002.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: bouw de meest bloeiende boerderij na 14 rondes.",
+   "Beurt: zet om de beurt één familielid op een actievak (hout, klei, akker, dieren…). Een bezet vak is voor de rest van de ronde dicht.",
+   "Oogst: na sommige rondes oogst je en moet je je familie voeden. Te weinig eten kost bedelkaarten (minpunten).",
+   "Groei: bouw kamers bij en krijg kinderen voor extra acties.",
+   "Einde: punten voor velden, dieren, gebouwen en familie. Lege vakken en bedelkaarten kosten punten."
+  ]
  },
  {
   "nr": 63,
@@ -66,7 +79,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s063.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten door je slagen juist in te schatten.",
+   "Ronde: soms moet je zoveel mogelijk slagen halen, soms juist geen enkele.",
+   "Beurt: volg de gevraagde kleur als je kan. De hoogste kaart wint de slag.",
+   "Tip: kijk goed wat de anderen proberen. Check de handleiding voor de puntentelling."
+  ]
  },
  {
   "nr": 3,
@@ -89,7 +108,14 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s003.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: lachen met moeilijke keuzes.",
+   "Beurt: de lezer trekt drie personagekaarten.",
+   "Kiezen: iedereen beslist in het geheim met wie hij naar bed gaat, met wie hij trouwt en wie sterft.",
+   "Punten: wie dezelfde keuze maakt als de lezer, krijgt een punt.",
+   "Einde: wie eerst aan het afgesproken aantal punten komt, wint."
+  ]
  },
  {
   "nr": 64,
@@ -112,7 +138,13 @@
   "w": 2,
   "vibe": "lachen",
   "img": "img/s064.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: het mysterie achter een raadsel ontdekken.",
+   "Opzet: één speler leest de voorkant met het vreemde verhaal voor. Alleen die speler kent de oplossing op de achterkant.",
+   "Vragen: de anderen stellen ja/nee-vragen.",
+   "Einde: wie het verhaal reconstrueert, mag het volgende raadsel voorlezen."
+  ]
  },
  {
   "nr": 4,
@@ -135,7 +167,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s004.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zoveel mogelijk van je stukken op het bord krijgen.",
+   "Opzet: je eerste stuk moet het startvak van jouw kleur bedekken.",
+   "Beurt: leg een stuk dat met een hoekje raakt aan een eigen stuk, maar nooit met een zijde.",
+   "Einde: kan niemand nog leggen, dan tel je de vakjes die je over hebt. Wie het minst over heeft, wint."
+  ]
  },
  {
   "nr": 5,
@@ -158,7 +196,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s005.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste woorden vinden.",
+   "Beurt: schud de letterbak en zet de zandloper (3 minuten).",
+   "Zoeken: maak woorden van minstens 3 letters met letters die aan elkaar grenzen, ook diagonaal. Gebruik elke dobbelsteen maar één keer per woord.",
+   "Punten: woorden die iemand anders ook heeft, schrap je. Langere woorden geven meer punten."
+  ]
  },
  {
   "nr": 6,
@@ -181,7 +225,14 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s006.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zoveel mogelijk geld verdienen met bonen.",
+   "Handkaarten: de volgorde van je hand mag je nooit veranderen.",
+   "Beurt: plant eerst de voorste kaart (verplicht) en daarna mag je de tweede planten.",
+   "Ruilen: draai twee kaarten om en ruil of schenk bonen aan de anderen. Al die kaarten moeten geplant worden.",
+   "Oogsten: verkoop een veld voor munten volgens de bonenmeter. Wie na het derde keer doorlopen van de stapel de meeste munten heeft, wint."
+  ]
  },
  {
   "nr": 7,
@@ -204,7 +255,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s007.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Uitbreiding voor Boonanza, in het Wilde Westen.",
+   "Nieuw: andere bonen en extra mogelijkheden om je oogst te verzilveren.",
+   "Regels: verder speel je zoals Boonanza: planten, ruilen en oogsten voor munten."
+  ]
  },
  {
   "nr": 65,
@@ -227,7 +283,14 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s065.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met wegen, steden, kloosters en weiden.",
+   "Beurt: trek een tegel en leg hem zo dat alle zijden passen.",
+   "Horigen: zet eventueel een horige op een deel van die tegel om het te claimen.",
+   "Punten: een afgewerkte weg, stad of klooster levert meteen punten op en je krijgt je horige terug.",
+   "Einde: als de tegels op zijn, tel je de onvoltooide stukken en de boeren in de weiden. Bevat veel uitbreidingen: begin met het basisspel."
+  ]
  },
  {
   "nr": 8,
@@ -250,7 +313,14 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s008.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de grappigste combinatie maken.",
+   "Beurt: de Card Czar leest een zwarte vraagkaart voor.",
+   "Kiezen: iedereen legt gesloten zijn grappigste witte antwoordkaart.",
+   "Punten: de Czar kiest de winnaar, die de zwarte kaart krijgt. De rol van Czar schuift door.",
+   "Let op: enkel voor volwassenen."
+  ]
  },
  {
   "nr": 105,
@@ -273,7 +343,14 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s105.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste 10 overwinningspunten halen.",
+   "Opzet: elke speler zet 2 dorpen en 2 straten op het eiland.",
+   "Beurt: gooi twee dobbelstenen. Elke tegel met dat getal levert grondstoffen aan wie er een dorp (1) of stad (2) naast heeft.",
+   "Bouwen: ruil grondstoffen met de anderen of de bank (4 voor 1) en bouw straten, dorpen, steden of ontwikkelingskaarten.",
+   "Een 7: wie meer dan 7 kaarten heeft, legt de helft af. Verzet de rover en steel een kaart."
+  ]
  },
  {
   "nr": 67,
@@ -296,7 +373,13 @@
   "w": 3,
   "vibe": "denken",
   "img": "img/s067.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste 10 punten halen terwijl je volk zich verplaatst.",
+   "Basis: speelt zoals Catan met grondstoffen, bouwen en handelen.",
+   "Nieuw: steden verdwijnen na een tijd in het oerwoud en je moet verder trekken naar nieuwe plekken.",
+   "Einde: punten voor nederzettingen die je hebt laten 'vergaan', plus de gewone punten."
+  ]
  },
  {
   "nr": 88,
@@ -319,7 +402,12 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s088.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste 10 punten halen met kaarten.",
+   "Beurt: trek grondstofkaarten, ruil met de markt of de anderen en bouw straten, dorpen, steden of actiekaarten.",
+   "Een snellere versie van Catan voor 2 tot 4 spelers, zonder bord."
+  ]
  },
  {
   "nr": 87,
@@ -342,7 +430,13 @@
   "w": 3,
   "vibe": "denken",
   "img": "img/s087.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Uitbreiding: je hebt het basisspel Catan nodig.",
+   "Doel: 13 punten.",
+   "Nieuw: steden leveren handelswaar (papier, munten, stof) voor stadsverbeteringen. Ridders verdedigen tegen de barbaren.",
+   "Barbaren: komt het schip aan en zijn er te weinig ridders actief, dan wordt een stad weer een dorp."
+  ]
  },
  {
   "nr": 68,
@@ -365,7 +459,13 @@
   "w": 2,
   "vibe": "samen",
   "img": "img/s068.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen misdaadzaken oplossen in Parijs, 1900.",
+   "Opzet: start de app en kies een zaak.",
+   "Beurt: ga naar locaties, scan kaarten van personen en voorwerpen en ondervraag verdachten.",
+   "Einde: beantwoord de vragen in de app. Hoe sneller en juister, hoe hoger je score."
+  ]
  },
  {
   "nr": 69,
@@ -388,7 +488,14 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s069.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten op je scorebriefje.",
+   "Beurt: gooi de zes dobbelstenen tot drie keer. Neem telkens één steen en kruis aan in het vak van die kleur. Lagere stenen gaan naar het zilveren schaaltje.",
+   "Anderen: wie niet aan de beurt is, kiest één steen uit het zilveren schaaltje.",
+   "Combo's: slim aankruisen levert bonussen en extra acties op.",
+   "Einde: na een vast aantal rondes tel je de punten per kleur."
+  ]
  },
  {
   "nr": 71,
@@ -411,7 +518,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s071.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Werkt zoals Clever: kies stenen, kruis aan op je blad en verzamel combo's.",
+   "Nieuw: de kleurvakken werken anders en zitten meer met elkaar verweven, met nieuwe bonussen.",
+   "Einde: na de laatste ronde de punten per gebied optellen."
+  ]
  },
  {
   "nr": 72,
@@ -434,7 +546,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s072.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Werkt zoals Clever: kies stenen, kruis aan op je blad en verzamel combo's.",
+   "Nieuw: andere scorevakken en meer kettingreacties.",
+   "Einde: na de laatste ronde de punten optellen."
+  ]
  },
  {
   "nr": 70,
@@ -457,7 +574,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s070.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Werkt zoals Clever: kies stenen, kruis aan op je blad en verzamel combo's.",
+   "Nieuw: nieuwe kleurgebieden en een slimme manier om stenen te combineren.",
+   "Einde: na de laatste ronde de punten optellen."
+  ]
  },
  {
   "nr": 9,
@@ -480,7 +602,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s009.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: ontdekken wie de moord pleegde, met welk wapen en in welke kamer.",
+   "Opzet: één dader-, wapen- en kamerkaart gaan geheim in de envelop. De rest wordt verdeeld.",
+   "Beurt: gooi, loop naar een kamer en doe een vermoeden. De eerste speler links die een van de kaarten heeft, toont er één in het geheim.",
+   "Einde: denk je het te weten, doe dan een beschuldiging en kijk in de envelop. Fout? Dan lig je eruit."
+  ]
  },
  {
   "nr": 10,
@@ -503,7 +631,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s010.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als team als eerste al je codewoorden laten raden.",
+   "Opzet: twee teams, elk met een spionnenmeester die de sleutelkaart kent. Op tafel liggen 25 woorden.",
+   "Beurt: de spionnenmeester zegt één woord en een getal, bijvoorbeeld 'zee 2'.",
+   "Raden: het team tikt woorden aan. Een fout woord stopt de beurt, de sluipmoordenaar betekent meteen verliezen."
+  ]
  },
  {
   "nr": 11,
@@ -526,7 +660,12 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s011.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen woorden raden met symbolen.",
+   "Beurt: twee spelers kiezen een kaart en duiden met pionnen iconen op het bord aan (bijvoorbeeld 'dier', 'geel', 'lang').",
+   "Raden: de anderen raden het woord. Wie juist raadt, krijgt punten, net als de aanwijzers."
+  ]
  },
  {
   "nr": 73,
@@ -549,7 +688,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s073.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: niet als eerste je levens verliezen.",
+   "Opzet: iedereen draagt een kaart op zijn voorhoofd en ziet enkel die van de anderen.",
+   "Beurt: noem een getal dat hoger is dan het vorige bod, of roep 'Coyote!'.",
+   "Coyote: dan tel je alle kaarten op. Is het laatste bod hoger dan de som, dan verliest de bieder een leven. Anders verliest wie Coyote riep."
+  ]
  },
  {
   "nr": 12,
@@ -572,7 +717,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s012.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zo hoog mogelijk opklimmen in de rangorde.",
+   "Opzet: de Grote Dalmuti krijgt de beste kaarten van de Grote Peon, en de rangen wisselen kaarten volgens de regels.",
+   "Beurt: leg een set van gelijke kaarten die lager is dan de vorige set met even veel kaarten, of pas.",
+   "Ronde: wie als eerste uitgespeeld is, wordt de nieuwe Grote Dalmuti."
+  ]
  },
  {
   "nr": 13,
@@ -595,7 +746,14 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s013.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: dorpelingen vinden de weerwolven, weerwolven eten het dorp op.",
+   "Opzet: iedereen krijgt een geheime rol, de spelleider leidt het spel.",
+   "Nacht: iedereen sluit de ogen. De weerwolven kiezen een slachtoffer, speciale rollen doen hun actie.",
+   "Dag: het dorp bespreekt en stemt wie er gelyncht wordt.",
+   "Einde: zodra een van beide kampen is uitgeschakeld."
+  ]
  },
  {
   "nr": 14,
@@ -618,7 +776,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s014.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Zoals Weerwolven van Wakkerdam, met extra rollen uit de uitbreidingen.",
+   "Nacht: de weerwolven kiezen een slachtoffer, speciale rollen doen hun actie.",
+   "Dag: het dorp bespreekt en stemt iemand weg.",
+   "Tip: begin met weinig speciale rollen en voeg er geleidelijk meer toe."
+  ]
  },
  {
   "nr": 102,
@@ -641,7 +805,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s102.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten op je blad.",
+   "Beurt: gooi de dobbelstenen, vouw of kies de juiste combinatie en vul ze in op je blad.",
+   "Einde: na de laatste ronde tel je de punten van je volle rijen en vakken."
+  ]
  },
  {
   "nr": 15,
@@ -664,7 +833,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s015.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zoveel mogelijk geld verdienen met operaties.",
+   "Beurt: trek een kaart en haal met het pincet het juiste stukje uit de patiënt.",
+   "Raak je de rand, dan zoemt de neus en mag de volgende het proberen.",
+   "Einde: wie het meeste geld heeft als alle stukjes eruit zijn, wint."
+  ]
  },
  {
   "nr": 74,
@@ -687,7 +862,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "",
-  "drink": true
+  "drink": true,
+  "regels": [
+   "Doel: plezier maken met opdrachten. Drink met mate.",
+   "Beurt: volg de opdracht of kaart die je trekt.",
+   "Tip: spreek vooraf af wat er gebeurt als iemand niet (meer) wil drinken. Water mag altijd.",
+   "Enkel voor volwassenen."
+  ]
  },
  {
   "nr": 75,
@@ -710,7 +891,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "",
-  "drink": true
+  "drink": true,
+  "regels": [
+   "Doel: scoren in het mini-voetbalspel.",
+   "Beurt: schiet met je spelers naar het doel van de tegenstander.",
+   "Goal: de tegenpartij drinkt een slok. Drink met mate, water mag altijd.",
+   "Enkel voor volwassenen."
+  ]
  },
  {
   "nr": 16,
@@ -733,7 +920,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s016.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als rijkste kweker eindigen.",
+   "Beurt: zet je personages in en kweek, oogst en verkoop je plantjes.",
+   "Bluffen: zeg niet alles wat je hebt. Tegenstanders en de politie kunnen je oogst afpakken.",
+   "Einde: wie het meeste geld heeft, wint. Check de handleiding voor alle rollen."
+  ]
  },
  {
   "nr": 17,
@@ -756,7 +949,14 @@
   "w": 2,
   "vibe": "samen",
   "img": "img/s017.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen ontsnappen uit de grafkamer, binnen ongeveer een uur.",
+   "Opzet: start de decoder en open enkel wat het spel je toestaat.",
+   "Spelen: puzzel met de kaarten, het boek en het materiaal. Knippen, vouwen en schrijven mag.",
+   "Antwoord: zet de code op de decoder en controleer met de antwoordkaarten. Hulpkaarten mag je gebruiken, maar ze kosten punten.",
+   "Let op: kan maar één keer gespeeld worden."
+  ]
  },
  {
   "nr": 18,
@@ -779,7 +979,12 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s018.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Uitbreiding voor Exploding Kittens.",
+   "Nieuw: Barking Kittens: wie de tweede trekt, kan iemand anders laten ontploffen. Ook nieuw zijn actiekaarten en een kroon die je moet beschermen.",
+   "Regels: verder speel je zoals Exploding Kittens."
+  ]
  },
  {
   "nr": 19,
@@ -802,7 +1007,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s019.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als laatste overblijven zonder te ontploffen.",
+   "Beurt: speel zoveel actiekaarten als je wil (kijken, overslaan, aanvallen, stelen…) en trek dan één kaart van de stapel.",
+   "Kat: trek je een Exploding Kitten, dan ontplof je, tenzij je een Defuse speelt. Steek de kat daarna weer in de stapel, op een plek naar keuze.",
+   "Nope: met Nope stop je elke actie van een ander."
+  ]
  },
  {
   "nr": 20,
@@ -825,7 +1036,12 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s020.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Uitbreiding voor Exploding Kittens.",
+   "Nieuw: Imploding Kitten. De eerste keer dat je hem trekt, leg je hem open terug in de stapel. Trek je hem een tweede keer, dan lig je eruit, en daar helpt geen Defuse.",
+   "Extra: kaarten om de speelrichting om te draaien en een kaart van onder de stapel te trekken."
+  ]
  },
  {
   "nr": 93,
@@ -848,7 +1064,12 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s093.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als laatste overblijven zonder te ontploffen.",
+   "Nieuw: 13 'recepten' met elk een andere kaartenmix en extra regels.",
+   "Opzet: kies een recept uit het boekje, maak de stapel en speel zoals Exploding Kittens."
+  ]
  },
  {
   "nr": 21,
@@ -871,7 +1092,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s021.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met ingerekende boeven.",
+   "Beurt: iedereen kiest tegelijk een kaart. Agenten rekenen boeven in, boeven kunnen ontsnappen.",
+   "Risico: gevangen boeven kan je opnieuw inzetten om grotere criminelen te vangen.",
+   "Einde: punten tellen voor je ingerekende boeven. Check de handleiding voor de details."
+  ]
  },
  {
   "nr": 22,
@@ -894,7 +1121,14 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s022.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste kaarten verzamelen.",
+   "Beurt: een speler leest een uitspraak voor.",
+   "Raden: de anderen kiezen of het feit of fictie is.",
+   "Uitkomst: wie juist zit, krijgt een punt of de kaart.",
+   "Einde: wie het eerst aan het afgesproken aantal kaarten komt, wint."
+  ]
  },
  {
   "nr": 23,
@@ -917,7 +1151,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s023.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zo snel mogelijk je kaarten kwijtraken en punten scoren.",
+   "Beurt: leg een set van evenveel kaarten van een sterker dier, of pas.",
+   "Dieren: sommige dieren kunnen enkel door bepaalde andere verslagen worden (de muis verslaat de olifant!).",
+   "Ronde: wie het eerst uit is, scoort het meest. Je speelt vaak in vaste duo's."
+  ]
  },
  {
   "nr": 24,
@@ -940,7 +1180,12 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s024.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste alle zes schoolspullen verzamelen en terugkeren naar De Lekke Ketel.",
+   "Beurt: gooi en wandel door de Wegisweg. Ga een winkel binnen om spullen te kopen.",
+   "Einde: wie eerst met alle spullen terug in De Lekke Ketel is, wint."
+  ]
  },
  {
   "nr": 76,
@@ -963,7 +1208,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s076.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de anderen failliet laten gaan.",
+   "Beurt: gooi en verzet. Koop grond, vraag een bouwvergunning aan en bouw hotelvleugels.",
+   "Ingangen: plaats ingangen zodat andere spelers bij jou moeten overnachten en betalen.",
+   "Einde: wie als laatste niet failliet is, wint."
+  ]
  },
  {
   "nr": 25,
@@ -986,7 +1237,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s025.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste al je kaarten kwijt.",
+   "Beurt: draai om de beurt je bovenste kaart om, zodat iedereen ze tegelijk ziet.",
+   "Duel: zie je twee dezelfde symbolen, grijp dan zo snel mogelijk de totem. De verliezer neemt de open kaarten van beide.",
+   "Speciale kaarten: pijlen betekenen dat iedereen tegelijk graait of dat iedereen tegelijk omdraait."
+  ]
  },
  {
   "nr": 77,
@@ -1009,7 +1266,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s077.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met rijen van kaartjes.",
+   "Beurt: leg een kaartje aan een rij op tafel.",
+   "Regel: in een rij is elke eigenschap (vorm, kleur, getal) telkens volledig gelijk of volledig verschillend.",
+   "Punten: een volledige rij van vier telt dubbel."
+  ]
  },
  {
   "nr": 26,
@@ -1032,7 +1295,12 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s026.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: op het einde van de maand het meeste geld overhouden.",
+   "Beurt: gooi en verzet. Volg het vak: rekeningen, meevallers, aankopen of loterij.",
+   "Einde: na de laatste dag betaal je je rekeningen. Wie het meeste geld heeft, wint."
+  ]
  },
  {
   "nr": 27,
@@ -1055,7 +1323,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s027.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste 8 gebouwen bouwen, of de meeste punten.",
+   "Beurt: kies in het geheim een personage (moordenaar, dief, koning…). Elk personage heeft een speciale kracht.",
+   "Actie: neem goud of kaarten en bouw daarna een wijk.",
+   "Einde: wanneer iemand 8 gebouwen heeft, telt iedereen zijn punten."
+  ]
  },
  {
   "nr": 28,
@@ -1078,7 +1352,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s028.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: Don, loyalisten of dieven winnen, afhankelijk van hun rol.",
+   "Opzet: de sigarenkist met diamanten gaat rond. Elke speler neemt in het geheim diamanten of een rol.",
+   "Spelen: de Don ondervraagt iedereen om te vinden wie de diamanten heeft gestolen.",
+   "Einde: vindt de Don alle diamanten terug, dan wint hij. Zo niet, dan winnen de dieven."
+  ]
  },
  {
   "nr": 29,
@@ -1101,7 +1381,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s029.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de geheime kleurcode kraken.",
+   "Opzet: de codemaker verbergt 4 kleurpinnen.",
+   "Beurt: de raadspeler zet een gok. Zwart = juiste kleur op de juiste plaats, wit = juiste kleur op de verkeerde plaats.",
+   "Einde: hoe minder pogingen je nodig hebt, hoe beter. Wissel daarna van rol."
+  ]
  },
  {
   "nr": 101,
@@ -1124,7 +1410,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s101.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met je metrolijnen.",
+   "Beurt: een kaart wordt omgedraaid. Iedereen tekent tegelijk een stuk lijn op zijn eigen blad.",
+   "Punten: haal stations en bezienswaardigheden binnen en vermijd kruisingen.",
+   "Einde: na alle lijnen tel je alles op."
+  ]
  },
  {
   "nr": 30,
@@ -1147,7 +1439,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s030.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met je stad.",
+   "Beurt: bouw een kaart uit je hand als gebouw en betaal met andere handkaarten (zoveel als de kosten).",
+   "Inkomsten: elke ronde leveren je gebouwen kaarten en punten op. Sommige combineren met elkaar.",
+   "Einde: zodra iemand genoeg punten heeft, telt iedereen af."
+  ]
  },
  {
   "nr": 31,
@@ -1170,7 +1468,14 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s031.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als enige niet failliet gaan.",
+   "Beurt: gooi twee dobbelstenen en verzet. Koop vrije straten of betaal huur aan de eigenaar.",
+   "Bouwen: heb je een volledige kleur, dan mag je huizen en hotels bouwen, waardoor de huur stijgt.",
+   "Extra: dubbel gooien is opnieuw gooien, drie keer dubbel betekent naar de gevangenis.",
+   "Einde: wie als laatste geld overhoudt, wint. Tip: spreek een eindtijd af en tel dan het bezit."
+  ]
  },
  {
   "nr": 79,
@@ -1193,7 +1498,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s079.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: het meeste geld hebben als iemand failliet gaat.",
+   "Beurt: gooi en verzet. Koop het attractiekraampje of betaal de eigenaar.",
+   "Einde: zodra één speler geen geld meer heeft, wint wie het meeste geld heeft.",
+   "Eenvoudig en snel, voor kinderen vanaf 5 jaar."
+  ]
  },
  {
   "nr": 32,
@@ -1216,7 +1527,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s032.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste 3 volledige sets eigendommen bijeen.",
+   "Beurt: trek 2 kaarten en speel er tot 3: geld op je bank, eigendommen of actiekaarten.",
+   "Acties: huur innen, eigendommen stelen of ruilen, 'Zeg gewoon nee'.",
+   "Let op: je mag nooit meer dan 7 kaarten in je hand hebben."
+  ]
  },
  {
   "nr": 80,
@@ -1239,7 +1556,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s080.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten na een campagne van 24 korte spellen.",
+   "Beurt: een kaart bepaalt welke vorm je moet leggen. Iedereen legt die tegel tegelijk op zijn bord.",
+   "Punten: grenzen aan bomen, rotsen en water.",
+   "Campagne: na elk hoofdstuk komen er nieuwe regels bij. Je bord verandert blijvend, met stickers."
+  ]
  },
  {
   "nr": 98,
@@ -1262,7 +1585,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s098.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de beste metrolijnen door Parijs tekenen.",
+   "Beurt: een kaart wordt omgedraaid. Iedereen tekent tegelijk een stukje lijn naar een station met dat symbool.",
+   "Rondes: 4 rondes, telkens met een andere kleur pen.",
+   "Punten: wijken, de Seine oversteken en overstapstations."
+  ]
  },
  {
   "nr": 33,
@@ -1285,7 +1614,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s033.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met je stam uit het stenen tijdperk.",
+   "Beurt: plaats om de beurt je arbeiders op plaatsen zoals het bos, de rivier, hutten of de akker.",
+   "Uitwerken: gooi dobbelstenen voor de opbrengst en voed je stam.",
+   "Einde: punten voor hutten, beschavingskaarten en gereedschap."
+  ]
  },
  {
   "nr": 34,
@@ -1308,7 +1643,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s034.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste je vier paardjes op stal.",
+   "Opzet: met een 6 mag je een paardje op het startvak zetten.",
+   "Beurt: gooi en verzet. Een 6 geeft een extra worp.",
+   "Slaan: kom je op een vak met een paardje van een ander, dan moet dat terug naar start."
+  ]
  },
  {
   "nr": 35,
@@ -1331,7 +1672,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s035.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste de 10 fasen (combinaties) afwerken.",
+   "Beurt: trek een kaart, leg je fase als je ze hebt, leg kaarten aan en gooi een kaart weg.",
+   "Ronde: wie leeg is, eindigt de ronde. Wie zijn fase niet haalde, probeert opnieuw.",
+   "Einde: wie als eerste fase 10 haalt, wint. Bij gelijkstand telt de laagste strafpunten."
+  ]
  },
  {
   "nr": 36,
@@ -1354,7 +1701,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s036.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Werkt zoals Phase 10: werk 10 fasen af.",
+   "Nieuw: je mag zelf kiezen welke fase je aanpakt, en je kunt een kaart tijdelijk opzijzetten.",
+   "Einde: wie eerst alle fasen haalde of de minste strafpunten heeft, wint."
+  ]
  },
  {
   "nr": 81,
@@ -1377,7 +1729,12 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s081.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: je pinguïn niet laten vallen.",
+   "Beurt: draai aan het rad en haal een ijsblok in die kleur uit het ijs.",
+   "Verlies: wie de pinguïn laat vallen, verliest."
+  ]
  },
  {
   "nr": 82,
@@ -1400,7 +1757,12 @@
   "w": 2,
   "vibe": "samen",
   "img": "img/s082.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen ontsnappen binnen de tijd.",
+   "Spelen: puzzel met de kaarten en het materiaal, check je code en open zo nieuwe kaarten.",
+   "Hints: mogen, maar kosten tijd of punten."
+  ]
  },
  {
   "nr": 83,
@@ -1423,7 +1785,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s083.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de dichter laten raden met enkel woorden van één lettergreep.",
+   "Beurt: de dichter krijgt een kaart en beschrijft het woord zonder langere woorden.",
+   "Straf: zegt hij toch een woord van twee lettergrepen, dan krijgt hij een tik met de opblaasbare knots.",
+   "Punten: geraden is een punt voor het team."
+  ]
  },
  {
   "nr": 37,
@@ -1446,7 +1814,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s037.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: fiches winnen met de beste hand of door bluffen.",
+   "Ronde: iedereen krijgt 2 kaarten. Daarna komen er 5 open kaarten op tafel, in 3 stappen.",
+   "Bieden: in elke biedronde mag je checken, inzetten, verhogen, meegaan of passen.",
+   "Winnen: de beste vijf-kaarthand uit je 2 kaarten en de 5 op tafel. Volgorde van hoog naar laag: royal flush, straight flush, carré, full house, kleur, straat, drie, twee paar, paar."
+  ]
  },
  {
   "nr": 100,
@@ -1469,7 +1843,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s100.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: vier stukken op een rij met één gemeenschappelijke eigenschap.",
+   "Eigenschappen: hoog/laag, licht/donker, rond/vierkant, hol/vol.",
+   "Beurt: je tegenstander kiest welk stuk jij moet leggen.",
+   "Einde: wie een rij vervolledigt, roept 'Quarto!' en wint."
+  ]
  },
  {
   "nr": 84,
@@ -1492,7 +1872,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s084.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste je pion naar de overkant.",
+   "Beurt: zet je pion één vak, of plaats een muurtje om de ander te hinderen.",
+   "Regel: je mag een pad nooit helemaal blokkeren.",
+   "Einde: wie eerst de overkant bereikt, wint."
+  ]
  },
  {
   "nr": 38,
@@ -1515,7 +1901,14 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s038.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten op je blad.",
+   "Beurt: de actieve speler gooit 6 stenen. Iedereen mag het totaal van de twee witte stenen aankruisen. De actieve speler mag daarna ook wit + een kleur kruisen.",
+   "Regel: kruis in elke rij enkel van links naar rechts. Overgeslagen vakken zijn verloren.",
+   "Fout: kan de actieve speler niets kruisen, dan krijgt hij een strafpunt.",
+   "Einde: bij 4 strafpunten of 2 gesloten rijen."
+  ]
  },
  {
   "nr": 39,
@@ -1538,7 +1931,13 @@
   "w": 3,
   "vibe": "denken",
   "img": "img/s039.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met ontdekkingen en opdrachten voor je koning.",
+   "Beurt: zet je arbeiders in op actievakken: schepen uitrusten, uitvaren, eilanden ontdekken, koloniseren.",
+   "Ontdekken: nieuwe eilandtegels gaan op tafel. Met een meerderheid op een eiland scoor je punten.",
+   "Einde: punten voor ontdekkingen, kolonies en opdrachtkaarten."
+  ]
  },
  {
   "nr": 40,
@@ -1561,7 +1960,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s040.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de schatten van je opdrachtkaart vinden.",
+   "Beurt: kijk onder de piramides en onthoud wat waar ligt.",
+   "Punten: vind je een schat van je kaart, dan mag je die houden.",
+   "Einde: wie de meeste schatten verzamelt, wint."
+  ]
  },
  {
   "nr": 99,
@@ -1584,7 +1989,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s099.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste wormen met grilltegels.",
+   "Beurt: gooi 8 dobbelstenen, leg alle stenen van één getal opzij en gooi verder met de rest.",
+   "Regel: je moet minstens één worm hebben, en je mag een getal maar één keer kiezen.",
+   "Tegel: stop je, neem dan een tegel met jouw totaal. Lukt het niet, dan verlies je je bovenste tegel."
+  ]
  },
  {
   "nr": 41,
@@ -1607,7 +2018,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s041.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de wereld veroveren of je geheime missie uitvoeren.",
+   "Beurt: krijg legers en zet ze in. Val een aangrenzend land aan door met de dobbelstenen te vergelijken en verplaats tot slot legers.",
+   "Kaarten: verover je een land, dan krijg je een kaart. Sets ruil je in voor extra legers.",
+   "Einde: wie zijn doel haalt, wint."
+  ]
  },
  {
   "nr": 42,
@@ -1630,7 +2047,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s042.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste al je stenen kwijt.",
+   "Start: je eerste uitleg moet samen minstens 30 punten waard zijn.",
+   "Beurt: leg reeksen (zelfde kleur, opeenvolgend) of groepen (zelfde getal, andere kleuren), of pak een steen.",
+   "Schuiven: je mag stenen op tafel herschikken, zolang alles klopt na je beurt."
+  ]
  },
  {
   "nr": 43,
@@ -1653,7 +2076,13 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s043.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de rode auto uit de file krijgen.",
+   "Opzet: kies een opdrachtkaart en zet de auto's zoals afgebeeld.",
+   "Spelen: schuif auto's enkel vooruit of achteruit tot de rode auto eruit kan.",
+   "Tip: de kaarten lopen van makkelijk naar expert."
+  ]
  },
  {
   "nr": 44,
@@ -1676,7 +2105,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s044.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als goudzoeker het goud bereiken, of als saboteur dat verhinderen.",
+   "Opzet: iedereen krijgt een geheime rol.",
+   "Beurt: leg een gangkaart, speel een actiekaart (gereedschap kapot of hersteld) of leg een kaart af.",
+   "Einde: bereikt men de goudkaart, dan verdelen de goudzoekers het goud. Zo niet, dan winnen de saboteurs."
+  ]
  },
  {
   "nr": 45,
@@ -1699,7 +2134,12 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s045.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Uitbreiding voor Saboteur.",
+   "Nieuw: meer rollen (teams, de baas, profiteurs…) en extra gang- en actiekaarten.",
+   "Regels: verder speel je zoals Saboteur."
+  ]
  },
  {
   "nr": 46,
@@ -1722,7 +2162,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s046.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: met je team de meeste schatten vinden.",
+   "Opzet: twee teams van dwergen en een paar geheime saboteurs.",
+   "Beurt: leg een gangtegel of speel een actie om je team te helpen of de anderen te hinderen.",
+   "Einde: punten voor gevonden schatten."
+  ]
  },
  {
   "nr": 103,
@@ -1745,7 +2191,12 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s103.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste ringen rond de zeehond.",
+   "Beurt: gooi de ringen naar Sammie, die beweegt en klapt.",
+   "Einde: wie op het einde de meeste ringen rond zijn nek heeft gegooid, wint."
+  ]
  },
  {
   "nr": 92,
@@ -1768,7 +2219,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s092.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: dieren in groepen bij hun waterplaats houden.",
+   "Beurt: iedereen verschuift tegelijk een dier met dezelfde kleur of hetzelfde symbool op zijn eigen bord.",
+   "Punten: groepen van hetzelfde dier, in de buurt van water.",
+   "Einde: na de laatste ronde punten tellen."
+  ]
  },
  {
   "nr": 85,
@@ -1791,7 +2248,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste vier sleutels verzamelen.",
+   "Beurt: gooi en verzet. Beantwoord een weetvraag of doe een opdracht.",
+   "Sleutels: wie het goed doet, verdient een sleutel.",
+   "Einde: met vier sleutels mag je naar Château Arthur en win je."
+  ]
  },
  {
   "nr": 47,
@@ -1814,7 +2277,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s047.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: Mister X vangen, of als Mister X ontsnappen.",
+   "Opzet: één speler is Mister X, de rest zijn rechercheurs.",
+   "Beurt: Mister X verplaatst in het geheim met taxi, bus, metro of boot en noteert enkel het vervoermiddel. Op vaste momenten toont hij zijn locatie.",
+   "Einde: de rechercheurs winnen als iemand op het vak van Mister X komt. Mister X wint als hij uit handen blijft."
+  ]
  },
  {
   "nr": 48,
@@ -1837,7 +2306,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s048.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met woorden.",
+   "Opzet: iedereen heeft 7 letters. Het eerste woord ligt over het middelste vak.",
+   "Beurt: leg een woord dat aansluit op het bord en tel de letterwaarden en premievakken op. Vul daarna aan tot 7.",
+   "Bonus: gebruik je alle 7 letters, dan krijg je 50 punten extra."
+  ]
  },
  {
   "nr": 97,
@@ -1860,7 +2335,12 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s097.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen kaarten op de juiste plaats leggen, zonder te praten.",
+   "Beurt: leg om de beurt een kaart om de opdracht te halen. Praten of tekens doen is verboden.",
+   "Samen: lees aan de gelegde kaarten af wat de anderen bedoelen. Haal je alle opdrachten, dan win je samen."
+  ]
  },
  {
   "nr": 96,
@@ -1883,7 +2363,13 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s096.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen het geheime dier raden.",
+   "Opzet: één speler kent het geheime dier. Op tafel liggen 12 kaarten.",
+   "Beurt: de verteller legt een hint-kaart: ze lijkt of ze verschilt van het geheime dier.",
+   "Uitsluiten: de raders sluiten kaarten uit: 1, dan 2, 3, 4 en 1. Blijft het geheime dier tot het einde liggen, dan win je samen."
+  ]
  },
  {
   "nr": 94,
@@ -1906,7 +2392,12 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s094.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen de geheime mythologische figuur raden.",
+   "Beurt: de verteller legt hints: lijkt op het personage (rechtop) of verschilt ervan (dwars).",
+   "Uitsluiten: de raders sluiten kaarten uit: 1, dan 2, 3, 4 en 1. Blijft het juiste personage liggen, dan win je samen."
+  ]
  },
  {
   "nr": 95,
@@ -1929,7 +2420,12 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s095.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen het geheime sprookjespersonage raden.",
+   "Beurt: de verteller legt hints: lijkt op het personage (rechtop) of verschilt ervan (dwars).",
+   "Uitsluiten: de raders sluiten kaarten uit: 1, dan 2, 3, 4 en 1. Blijft het juiste personage liggen, dan win je samen."
+  ]
  },
  {
   "nr": 49,
@@ -1952,7 +2448,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s049.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste je Skip-Bo-stapel leeg.",
+   "Beurt: trek aan tot 5 kaarten. Leg kaarten op de vier gezamenlijke stapels in volgorde van 1 tot 12.",
+   "Joker: een Skip-Bo-kaart telt als eender welk getal.",
+   "Afleggen: sluit je beurt af met een kaart op een van je vier hulpstapels."
+  ]
  },
  {
   "nr": 86,
@@ -1975,7 +2477,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s086.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: je kaarten kwijtraken en trofeeën verdienen.",
+   "Beurt: leg een kaart gesloten af en zeg een kruid (kleur) en een getal dat hoger is dan het vorige, al dan niet gelogen.",
+   "Uitdagen: twijfel je, daag dan uit op het kruid of het getal. Wie ongelijk heeft, neemt de stapel.",
+   "Punten: wie leeg is, verdient een trofee. Twee trofeeën = winst."
+  ]
  },
  {
   "nr": 50,
@@ -1998,7 +2506,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s050.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de vlag van je tegenstander veroveren.",
+   "Opzet: plaats je 40 stukken in het geheim, met de rangen naar jou.",
+   "Beurt: verzet één stuk één vak. De verkenner gaat zo ver als je wil. Val je aan, dan toon je beide stukken en wint de hoogste rang.",
+   "Speciaal: een bom blaast elke aanvaller op behalve de mineur. De spion verslaat de maarschalk als hij aanvalt."
+  ]
  },
  {
   "nr": 51,
@@ -2021,7 +2535,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s051.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met sushi-combinaties.",
+   "Beurt: iedereen kiest tegelijk één kaart uit zijn hand en geeft de rest door aan de buur.",
+   "Punten: tempura in paren, sashimi per drie, nigiri (dubbel of driedubbel met wasabi), maki en meer.",
+   "Einde: na 3 rondes. Puddings tellen pas op het einde."
+  ]
  },
  {
   "nr": 104,
@@ -2044,7 +2564,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s104.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zoveel mogelijk clowns compleet maken.",
+   "Beurt: gooi de dobbelsteen en neem of leg het clownstuk dat bij de worp hoort.",
+   "Einde: wie de meeste volledige clowns heeft, wint. Check de handleiding voor de details."
+  ]
  },
  {
   "nr": 52,
@@ -2067,7 +2592,14 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s052.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: zo weinig mogelijk hoornen (strafpunten).",
+   "Opzet: 4 rijen met elk één kaart. Iedereen kiest tegelijk een kaart en legt ze gedekt neer.",
+   "Leggen: van laag naar hoog gaat elke kaart naar de rij met het hoogste lagere eindgetal.",
+   "Strafpunt: is het de 6de kaart in een rij, dan neem je de eerste 5. Past je kaart nergens, dan neem je een rij naar keuze.",
+   "Einde: bij 66 hoornen. Wie het minst heeft, wint."
+  ]
  },
  {
   "nr": 53,
@@ -2090,7 +2622,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s053.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de vorm op de kaart zo snel mogelijk leggen.",
+   "Spelen: gebruik alle zeven tangramstukken. Ze mogen niet overlappen.",
+   "Wedstrijd: draai een kaart om. Wie eerst de vorm heeft, wint de kaart."
+  ]
  },
  {
   "nr": 54,
@@ -2113,7 +2650,14 @@
   "w": 1,
   "vibe": "samen",
   "img": "img/s054.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: samen alle kaarten 2 tot 99 op de vier stapels krijgen.",
+   "Stapels: twee stapels gaan omhoog (vanaf 1), twee gaan omlaag (vanaf 100).",
+   "Beurt: leg minstens 2 kaarten. Truc: precies 10 terug mag ook.",
+   "Extreme: symbolen op de kaarten geven extra beperkingen, zoals niet praten.",
+   "Communicatie: je mag nooit getallen noemen."
+  ]
  },
  {
   "nr": 89,
@@ -2136,7 +2680,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s089.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten met treinroutes door Europa.",
+   "Beurt: kies één actie: twee wagonkaarten nemen, een route bouwen met kaarten van dezelfde kleur, of nieuwe opdrachtkaarten nemen.",
+   "Extra: stations, tunnels en veerboten.",
+   "Einde: als iemand nog 2 wagons heeft. Punten voor routes, afgewerkte opdrachten en de langste route. Onafgewerkte opdrachten kosten punten."
+  ]
  },
  {
   "nr": 56,
@@ -2159,7 +2709,12 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s056.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste al je driehoekige stenen kwijt.",
+   "Beurt: leg een steen zodat de cijfers op de raakzijden overeenkomen. Kan het niet, dan trek je een steen.",
+   "Punten: de cijfers op de steen, plus bonussen voor brug, zeshoek en meer."
+  ]
  },
  {
   "nr": 57,
@@ -2182,7 +2737,13 @@
   "w": 2,
   "vibe": "luchtig",
   "img": "img/s057.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste zes partjes van alle categorieën en dan de laatste vraag juist.",
+   "Beurt: gooi en verzet. Beantwoord een vraag in de kleur van het vak.",
+   "Partjes: een juist antwoord op een partjesvak levert een partje op.",
+   "Einde: ga met alle partjes naar het midden en beantwoord de eindvraag."
+  ]
  },
  {
   "nr": 58,
@@ -2205,7 +2766,13 @@
   "w": 1,
   "vibe": "lachen",
   "img": "img/s058.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste je kaarten kwijt.",
+   "Beurt: leg een kaart met dezelfde kleur of hetzelfde getal of symbool, of trek een kaart.",
+   "Acties: +2, overslaan, omdraaien, kleurwissel en +4.",
+   "UNO: heb je nog één kaart, roep dan 'UNO!'. Vergeten = 2 strafkaarten."
+  ]
  },
  {
   "nr": 59,
@@ -2228,7 +2795,12 @@
   "w": 1,
   "vibe": "denken",
   "img": "img/s059.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: niet als laatste kaarten overhouden.",
+   "Beurt: overtroef de vorige kaart(en) of pas.",
+   "Einde: wie als laatste nog kaarten heeft, is de ezel van de ronde."
+  ]
  },
  {
   "nr": 90,
@@ -2251,7 +2823,13 @@
   "w": 2,
   "vibe": "denken",
   "img": "img/s090.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: juist voorspellen hoeveel slagen je haalt.",
+   "Ronde: ronde 1 = 1 kaart per speler, ronde 2 = 2 kaarten, enzovoort. De bovenste kaart van de stapel bepaalt troef.",
+   "Spelen: volg kleur als je kan. Wizards winnen altijd, narren verliezen altijd.",
+   "Punten: juist voorspeld = 20 plus 10 per slag. Fout = 10 minder per slag verschil."
+  ]
  },
  {
   "nr": 60,
@@ -2274,7 +2852,13 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s060.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten op je scoreblad.",
+   "Beurt: gooi tot drie keer met 5 stenen. Houd stenen apart naar keuze.",
+   "Invullen: vul daarna één vak in (enen tot zessen, three of a kind, full house, straat, Yahtzee). Past niets, dan vul je een 0 in.",
+   "Bonus: 63 of meer in het bovenste deel geeft 35 extra."
+  ]
  },
  {
   "nr": 91,
@@ -2297,7 +2881,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: de meeste punten op je Yamb-blad.",
+   "Beurt: gooi tot drie keer met 5 of 6 stenen en vul een vak in, volgens de kolom: van boven naar onder, van onder naar boven, vrij, of aangekondigd.",
+   "Einde: na alle vakken, punten tellen."
+  ]
  },
  {
   "nr": 61,
@@ -2320,7 +2909,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s061.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: leren omgaan met zakgeld en sparen.",
+   "Beurt: gooi en verzet. Verdien, spaar of geef geld uit volgens het vak.",
+   "Einde: wie op het einde het meeste geld (of de meeste spaarzaken) heeft, wint."
+  ]
  },
  {
   "nr": 62,
@@ -2343,6 +2937,12 @@
   "w": 1,
   "vibe": "luchtig",
   "img": "img/s062.jpg",
-  "drink": false
+  "drink": false,
+  "regels": [
+   "Doel: als eerste alle schepen van de tegenstander tot zinken brengen.",
+   "Opzet: plaats je schepen in het geheim op je raster.",
+   "Beurt: noem een vak, bijvoorbeeld 'B5'. De tegenstander zegt mis, raak of gezonken.",
+   "Einde: wie eerst alle schepen van de ander raakt, wint."
+  ]
  }
 ]

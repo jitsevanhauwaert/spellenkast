@@ -81,6 +81,7 @@ function open(g){
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(g.beschrijving)}</p>
+ ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
  <dl><dt>Thema</dt><dd>${esc(g.thema)}</dd><dt>Soort spel</dt><dd>${esc(g.soort)}</dd><dt>Hoe speel je</dt><dd>${esc(g.mechanismen)}</dd>
  <dt>Moeilijkheid</dt><dd>${['','Snel uitgelegd','Wat uitleg nodig','Echte uitdaging'][g.w]||''}</dd>${g.coop?'<dt>Samen</dt><dd>Iedereen speelt samen tegen het spel</dd>':''}</dl></div>
  <div class="close"><button class="btn" id="shc">Sluiten</button></div>`);
@@ -267,6 +268,7 @@ function edit(g){
  <label>Soort spel (vrij)<input name="soort" value="${esc(d.soort)}" placeholder="bv. Kaartspel, Dobbelspel"></label>
  <label>Hoe speel je<input name="mechanismen" value="${esc(d.mechanismen)}" placeholder="bv. Handelen, sets verzamelen"></label>
  <label>Beschrijving<textarea name="beschrijving" rows="4">${esc(d.beschrijving)}</textarea></label>
+ <label>Spelregels in het kort (één stap per regel)<textarea name="regels" rows="6" placeholder="Doel: …&#10;Opzet: …&#10;Beurt: …&#10;Einde: …">${esc((d.regels||[]).join('\n'))}</textarea></label>
  <p class="err" id="eerr" role="alert"></p>
  <div class="close erow"><button type="button" class="btn sec" id="ecancel">Annuleren</button>${isNew?'':'<button type="button" class="btn danger" id="edel">Verwijderen</button>'}<button type="submit" class="btn" id="esave">Opslaan</button></div>
  </form>`);
@@ -295,7 +297,7 @@ function edit(g){
   const vibe=v('vibe');
   const ng={...(g||{}),nr:g?g.nr:Math.max(0,...G.map(x=>x.nr))+1,naam,speltype:v('speltype'),pmin,pmax,tmin,tmax,age,
    spelers:pmin===pmax?String(pmin):pmin+'-'+pmax,tijd:tmin===tmax?String(tmin):tmin+'-'+tmax,leeftijd:age+'+',
-   thema:v('thema'),soort:v('soort'),mechanismen:v('mechanismen'),beschrijving:v('beschrijving'),
+   thema:v('thema'),soort:v('soort'),mechanismen:v('mechanismen'),beschrijving:v('beschrijving'),regels:v('regels').split('\n').map(x=>x.trim()).filter(Boolean),
    w:num(v('w'),1),vibe,coop:vibe==='samen',teams:f.elements.teams.checked,img:newImg};
   const NG=g?G.map(x=>x.nr===g.nr?ng:x):[...G,ng];
   save(NG,isNew?`${naam} is toegevoegd.`:`${naam} is aangepast.`);
