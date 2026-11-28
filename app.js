@@ -69,6 +69,9 @@ const art=g=>LOCALIMG[g.img]?`<img src="${LOCALIMG[g.img]}" alt="">`:!okImg(g.im
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch(e){}}};
 const sortG=()=>G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
+const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
+const fdate=d=>{try{return new Date(d+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
+const lentTxt=g=>(TOKEN?'Uitgeleend aan '+g.uitgeleend:'Nu uitgeleend')+(g.uitgeleendOp?' · sinds '+fdate(g.uitgeleendOp):'');
 function setSub(){$('sub').textContent=`${G.length} spellen · van Jitse`}
 setSub();
 
@@ -79,6 +82,7 @@ function open(g){
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
+ ${lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(g.beschrijving)}</p>
  ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
@@ -94,7 +98,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)close()});
 /* ---------- alle spellen ---------- */
 const TIJD=[[15,'tot 15 min'],[30,'tot 30 min'],[60,'tot 1 uur'],[999,'langer mag']];
 const AGE=[[6,'Kleine kinderen'],[10,'Vanaf 10'],[12,'Tieners en ouder'],[17,'Enkel volwassenen']];
-const EXTRA=[['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
+const EXTRA=[['thuis','Nu in de kast'],['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
 const F=Object.assign({q:'',p:0,t:0,types:[],age:0,ex:[]},store.get('f',{}));F.q='';
 function chips(id,items,isOn,toggle,dot){const el=$(id);el.querySelectorAll('.chip').forEach(c=>c.remove());
  items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',isOn(v));
@@ -106,11 +110,12 @@ function match(g){
  if(F.types.length&&!F.types.includes(g.speltype))return false;
  if(F.age===17&&g.age<16)return false;
  if(F.age&&F.age<17&&g.age>F.age)return false;
+ if(F.ex.includes('thuis')&&lent(g))return false;
  if(F.ex.includes('coop')&&!g.coop)return false;
  if(F.ex.includes('teams')&&!g.teams)return false;
  if(F.ex.includes('easy')&&g.w!==1)return false;
  return true}
-const cardHtml=g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span></div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
+const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${lent(g)?'<span class="lent">Uitgeleend</span>':''}</div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
  $('pv').textContent=F.p?F.p+(F.p===1?' speler':' spelers'):'alle';
@@ -177,7 +182,7 @@ function fits(g,X){
  if(X.l!=null&&X.l!==ANY&&(X.l==='luid')!==T.luid)return false;
  if(X.c!=null&&X.c!==ANY&&g.speltype!==X.c)return false;
  return true}
-const pool=X=>G.filter(g=>fits(g,X));
+const pool=X=>G.filter(g=>!lent(g)&&fits(g,X));
 function score(g){
  const a=A.a,t=A.t;let s=0;
  if(A.w&&A.w!==ANY)s+=3-Math.abs(A.w-g.w)*1.8;
@@ -240,10 +245,11 @@ let TOKEN=null,busy=false;const LOCALIMG={};
 function renderAdmin(){
  const q=($('aq').value||'').toLowerCase();
  const L=G.filter(g=>!q||g.naam.toLowerCase().includes(q));
- $('alist').innerHTML=L.map(g=>`<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(g.naam)}</b><span>${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′</span></div><button class="chip" data-e="${g.nr}">Aanpassen</button></div>`).join('')||'<p class="empty">Geen spel gevonden.</p>';
+ $('alist').innerHTML=L.map(g=>`<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(g.naam)}</b><span>${lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`}</span></div>${lent(g)?`<button class="chip" data-back="${g.nr}">Terug</button>`:''}<button class="chip" data-e="${g.nr}">Aanpassen</button></div>`).join('')||'<p class="empty">Geen spel gevonden.</p>';
 }
 $('aq').addEventListener('input',renderAdmin);
-$('alist').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(b)edit(G.find(g=>g.nr==b.dataset.e))});
+$('alist').addEventListener('click',e=>{const k=e.target.closest('[data-back]');if(k){if(busy)return;const g=G.find(x=>x.nr==k.dataset.back);const ng={...g};delete ng.uitgeleend;delete ng.uitgeleendOp;save(G.map(x=>x.nr===g.nr?ng:x),`${g.naam} staat terug in de kast.`);return}
+ const b=e.target.closest('[data-e]');if(b)edit(G.find(g=>g.nr==b.dataset.e))});
 $('add').onclick=()=>edit(null);
 $('copyall').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(G,null,1));toast('De lijst staat op je klembord.')}catch(e){toast('Kopiëren lukte niet in deze weergave.')}};
 
@@ -268,6 +274,8 @@ function edit(g){
  <label>Soort spel (vrij)<input name="soort" value="${esc(d.soort)}" placeholder="bv. Kaartspel, Dobbelspel"></label>
  <label>Hoe speel je<input name="mechanismen" value="${esc(d.mechanismen)}" placeholder="bv. Handelen, sets verzamelen"></label>
  <label>Beschrijving<textarea name="beschrijving" rows="4">${esc(d.beschrijving)}</textarea></label>
+ <fieldset class="lendf"><legend>Uitgeleend</legend>
+ <div class="two"><label>Aan wie<input name="uitgeleend" value="${esc(d.uitgeleend||'')}" placeholder="leeg = in de kast"></label><label>Sinds<input name="uitgeleendOp" type="date" value="${esc(d.uitgeleendOp||'')}"></label></div></fieldset>
  <label>Spelregels in het kort (één stap per regel)<textarea name="regels" rows="6" placeholder="Doel: …&#10;Opzet: …&#10;Beurt: …&#10;Einde: …">${esc((d.regels||[]).join('\n'))}</textarea></label>
  <p class="err" id="eerr" role="alert"></p>
  <div class="close erow"><button type="button" class="btn sec" id="ecancel">Annuleren</button>${isNew?'':'<button type="button" class="btn danger" id="edel">Verwijderen</button>'}<button type="submit" class="btn" id="esave">Opslaan</button></div>
@@ -298,6 +306,7 @@ function edit(g){
   const ng={...(g||{}),nr:g?g.nr:Math.max(0,...G.map(x=>x.nr))+1,naam,speltype:v('speltype'),pmin,pmax,tmin,tmax,age,
    spelers:pmin===pmax?String(pmin):pmin+'-'+pmax,tijd:tmin===tmax?String(tmin):tmin+'-'+tmax,leeftijd:age+'+',
    thema:v('thema'),soort:v('soort'),mechanismen:v('mechanismen'),beschrijving:v('beschrijving'),regels:v('regels').split('\n').map(x=>x.trim()).filter(Boolean),
+   uitgeleend:v('uitgeleend'),uitgeleendOp:v('uitgeleend')?(v('uitgeleendOp')||new Date().toISOString().slice(0,10)):'',
    w:num(v('w'),1),vibe,coop:vibe==='samen',teams:f.elements.teams.checked,img:newImg};
   const NG=g?G.map(x=>x.nr===g.nr?ng:x):[...G,ng];
   save(NG,isNew?`${naam} is toegevoegd.`:`${naam} is aangepast.`);

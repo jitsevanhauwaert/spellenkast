@@ -150,7 +150,7 @@ main{padding-top:18px}
 .adm-top .search{flex:1;min-width:180px}
 .adm-note{color:var(--mu);font-size:14px;margin:6px 0 12px}
 .alist{display:grid;gap:8px;padding-bottom:20px}
-.arow{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:8px}
+.arow{display:grid;grid-template-columns:56px 1fr auto auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:8px}
 .athumb{width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--c);display:grid;place-items:center}
 .athumb img{width:100%;height:100%;object-fit:cover}
 .athumb .ph{font-size:20px}
@@ -187,3 +187,11 @@ main{padding-top:18px}
 .rules ol{margin:0;padding-left:20px;display:grid;gap:7px}
 .rules li{font-size:15.5px;line-height:1.45}
 .rules li b{display:inline-block;margin-right:4px}
+
+.card .lent{position:absolute;right:8px;top:8px;background:#1b1d22;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.card.islent .art img,.card.islent .art svg{filter:grayscale(.65) brightness(.85)}
+.lentbar{display:flex;gap:8px;align-items:center;margin:6px 0 2px;padding:10px 14px;border-radius:14px;background:#1b1d22;color:#fff;font-weight:600;font-size:15px}
+.lentbar svg{width:18px;height:18px;flex:none}
+.alent{font-style:normal;font-weight:600;color:#b4500a}
+.lendf{border:1px solid rgba(0,0,0,.15);border-radius:14px;padding:6px 12px 10px;margin:10px 0}
+.lendf legend{font-weight:700;padding:0 6px}
