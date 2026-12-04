@@ -35,7 +35,7 @@ document.body.insertAdjacentHTML('afterbegin',`
    <div class="frow" id="f-extra"><label>Extra</label></div>
   </div>
  </div>
- <div class="count"><span id="cnt"></span><button class="lnk" id="reset">Filters wissen</button></div>
+ <div class="count"><span id="cnt"></span><button class="lnk" id="exptog" hidden></button><button class="lnk" id="reset">Filters wissen</button></div>
  <div class="grid" id="grid"></div>
  <button class="fab" id="rnd" aria-label="Verras me met een willekeurig spel">${I.dice}<span>Verras me</span></button>
 </main>
@@ -70,6 +70,11 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}ca
 const sortG=()=>G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
 const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
+/* Uitbreidingen: een uitbreiding verwijst met uitbreidingVan naar het nummer van het basisspel. */
+const isExp=g=>!!(g.uitbreidingVan&&Number(g.uitbreidingVan)>0);
+const baseOf=g=>isExp(g)?G.find(x=>x.nr==g.uitbreidingVan):null;
+const expsOf=g=>G.filter(x=>x.uitbreidingVan==g.nr);
+let EXP=!!store.get('exp',false);
 const fdate=d=>{try{return new Date(d+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 const lentTxt=g=>(TOKEN?'Uitgeleend aan '+g.uitgeleend:'Nu uitgeleend')+(g.uitgeleendOp?' · sinds '+fdate(g.uitgeleendOp):'');
 function setSub(){$('sub').textContent=`${G.length} spellen · van Jitse`}
@@ -79,17 +84,21 @@ setSub();
 function openSheet(color,html){const sh=$('sh');sh.style.setProperty('--c',color);sh.innerHTML=html;$('sheet').classList.add('show')}
 function open(g){
  const bgimg=okImg(g.img)?`<img class="hbg" src="${esc(g.img)}" alt="">`:'';
+ const base=baseOf(g),exps=expsOf(g);
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
  ${lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(g.beschrijving)}</p>
+ ${base?`<p class="expbar">${I.grid}<span><b>Uitbreiding</b> van <button class="lnk" data-go="${base.nr}">${esc(base.naam)}</button></span></p>`:''}
+ ${exps.length?`<section class="expans"><h3>Uitbreidingen bij dit spel</h3><div class="expchips">${exps.map(x=>`<button class="chip" data-go="${x.nr}">${esc(x.naam)}${lent(x)?' · uitgeleend':''}</button>`).join('')}</div><p class="adm-note">Tik op een uitbreiding voor de uitleg.</p></section>`:''}
  ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
  <dl><dt>Thema</dt><dd>${esc(g.thema)}</dd><dt>Soort spel</dt><dd>${esc(g.soort)}</dd><dt>Hoe speel je</dt><dd>${esc(g.mechanismen)}</dd>
  <dt>Moeilijkheid</dt><dd>${['','Snel uitgelegd','Wat uitleg nodig','Echte uitdaging'][g.w]||''}</dd>${g.coop?'<dt>Samen</dt><dd>Iedereen speelt samen tegen het spel</dd>':''}</dl></div>
  <div class="close"><button class="btn" id="shc">Sluiten</button></div>`);
  $('shc').onclick=close;$('shx').onclick=close;$('shx').focus();
+ $('sh').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(G.find(x=>x.nr==b.dataset.go)));
 }
 function close(){$('sheet').classList.remove('show')}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!busy)close()});
@@ -104,6 +113,7 @@ function chips(id,items,isOn,toggle,dot){const el=$(id);el.querySelectorAll('.ch
  items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',isOn(v));
   if(dot){b.style.setProperty('--c',K[v]);b.innerHTML='<i class="dot"></i>'}b.append(l);b.onclick=()=>{toggle(v);renderAll()};el.append(b)})}
 function match(g){
+ if(!EXP&&isExp(g))return false;
  if(F.q){const q=F.q.toLowerCase();if(!(g.naam+' '+g.thema+' '+g.soort).toLowerCase().includes(q))return false}
  if(F.p&&(F.p<g.pmin||F.p>g.pmax))return false;
  if(F.t&&g.tmin>F.t)return false;
@@ -115,7 +125,7 @@ function match(g){
  if(F.ex.includes('teams')&&!g.teams)return false;
  if(F.ex.includes('easy')&&g.w!==1)return false;
  return true}
-const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${lent(g)?'<span class="lent">Uitgeleend</span>':''}</div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
+const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}</div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
  $('pv').textContent=F.p?F.p+(F.p===1?' speler':' spelers'):'alle';
@@ -124,10 +134,23 @@ function renderAll(){
  chips('f-age',AGE,v=>F.age===v,v=>F.age=F.age===v?0:v);
  chips('f-extra',EXTRA,v=>F.ex.includes(v),v=>F.ex=F.ex.includes(v)?F.ex.filter(x=>x!==v):[...F.ex,v]);
  const L=G.filter(match);
+ const total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const nf=(F.p?1:0)+(F.t?1:0)+F.types.length+(F.age?1:0)+F.ex.length;$('fcount').textContent=nf||'';$('reset').hidden=!nf&&!F.q;
- $('cnt').textContent=L.length===G.length?`Alle ${G.length} spellen`:`${L.length} van de ${G.length} spellen passen`;
+ $('cnt').textContent=L.length===total?`Alle ${total} spellen`:`${L.length} van de ${total} spellen passen`;
+ const ecount=G.filter(isExp).length;
+ $('exptog').hidden=!ecount;
+ $('exptog').textContent=EXP?`Uitbreidingen verbergen (${ecount})`:`Uitbreidingen ook tonen (${ecount})`;
  $('grid').innerHTML=L.length?L.map(cardHtml).join(''):'<p class="empty">Geen spel past bij al deze filters. Zet er eentje af of wis de filters.</p>';
 }
+/* Eén schakelaar voor overal: uitbreidingen al dan niet meetellen. */
+function toggleExp(){
+ EXP=!EXP;store.set('exp',EXP);
+ if(!$('v-alle').hidden)renderAll();
+ const v=$('v-kiezen');
+ if(v.querySelector('.res')){results.cut=true;results()}
+ else renderQ();
+}
+$('exptog').onclick=toggleExp;
 $('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(G.find(g=>g.nr==c.dataset.n))});
 $('q').addEventListener('input',e=>{F.q=e.target.value;renderAll()});
 $('pm').onclick=()=>{F.p=Math.max(0,F.p-1);renderAll()};
@@ -168,7 +191,7 @@ const QS=[
  {k:'l',t:'Rustig of luid?',h:'',o:[['rustig','Rustig','geconcentreerd aan tafel'],['luid','Luid en druk','roepen en lachen'],[ANY,'Maakt niet uit','']]},
  {k:'c',t:'Welk soort spel spreekt je het meest aan?',h:'De kleur van de kaart in de kast.',o:[...Object.keys(K).map(k=>[k,k]),[ANY,'Maakt niet uit','']]}];
 let A={},F2=new Set(),hist=[],curQ=null;
-const PEEK=G.filter(g=>okImg(g.img)).sort(()=>Math.random()-.5).slice(0,10);
+const PEEK=G.filter(g=>!isExp(g)&&okImg(g.img)).sort(()=>Math.random()-.5).slice(0,10);
 function fits(g,X){
  const p=X.p,t=X.t,a=X.a,m=X.m,T=tags(g);
  if(p!=null&&(p<g.pmin||(p>g.pmax&&!(p>=10&&g.pmax>=8))))return false;
@@ -182,7 +205,7 @@ function fits(g,X){
  if(X.l!=null&&X.l!==ANY&&(X.l==='luid')!==T.luid)return false;
  if(X.c!=null&&X.c!==ANY&&g.speltype!==X.c)return false;
  return true}
-const pool=X=>G.filter(g=>!lent(g)&&fits(g,X));
+const pool=X=>G.filter(g=>!lent(g)&&(EXP||!isExp(g))&&fits(g,X));
 function score(g){
  const a=A.a,t=A.t;let s=0;
  if(A.w&&A.w!==ANY)s+=3-Math.abs(A.w-g.w)*1.8;
@@ -200,6 +223,7 @@ function reason(g){const T=tags(g),r=[`${pl(g)} spelers`,tm(g)];
  r.push(['','snel uitgelegd','wat uitleg nodig','echte uitdaging'][g.w]||'');return r.filter(Boolean).join(' · ')}
 function summary(){const p=QS[0].o.find(o=>o[0]===A.p),t=QS[1].o.find(o=>o[0]===A.t);
  return `Voor ${p?p[1]:''} ${A.p===1?'speler':'spelers'}${t&&A.t!==ANY?', '+t[1].toLowerCase():''}.`}
+const expToggleHtml=()=>{const n=G.filter(g=>isExp(g)&&!lent(g)).length;return n?`<button class="lnk exp-toggle" id="exptog2">${EXP?'Uitbreidingen niet meetellen':`Uitbreidingen ook meetellen (${n})`}</button>`:''};
 function narrows(o,k,n){const c=o.filter(x=>x[0]!==ANY).map(x=>pool({...A,[k]:x[0]}).length).filter(v=>v>0);return c.length>1||c.some(v=>v<n)}
 function nextQ(){
  const n=pool(A).length;
@@ -215,29 +239,33 @@ function results(){
  const top=R.slice(0,3),rest=R.slice(3);
  v.innerHTML=`<section class="qcard res"><h2>${R.length===1?'Dit spel past perfect':'Deze '+R.length+' spellen passen'}</h2>
  <p class="why">${esc(summary())} ${R.length>3?'Onze drie favorieten staan bovenaan.':''} Tik op een spel voor meer uitleg.</p>
+ <div class="exp-toggle-row">${expToggleHtml()}</div>
  <div class="top">${top.map((g,i)=>`<button class="pick" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div>${art(g)}</div><div><span class="medal">${['Beste keuze','Ook een aanrader','Of probeer'][i]}</span><h3>${esc(g.naam)}</h3><p>${esc(reason(g))}</p></div></button>`).join('')}</div>
  ${rest.length?`<h3 style="margin:24px 0 10px;font-size:22px">Past ook</h3><div class="grid" style="padding:0">${rest.map(cardHtml).join('')}</div>`:''}
  <div class="btnrow"><button class="btn" id="again">Opnieuw kiezen</button>${hist.length?'<button class="btn sec" id="back2">← Vorige vraag</button>':''}</div></section>`;
  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
  $('again').onclick=()=>{A={};F2=new Set();hist=[];renderQ()};
  if($('back2'))$('back2').onclick=back;
+ if($('exptog2'))$('exptog2').onclick=toggleExp;
 }
 function back(){const h=hist.pop();if(!h)return;A=h.A;F2=h.F2;renderQ()}
 function renderQ(){
  const v=$('v-kiezen');results.cut=false;
  const q=nextQ();curQ=q;if(!q)return results();
- const n=pool(A).length;
+ const n=pool(A).length,total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const opts=q.o.map(([val,l,s],i)=>({val,l,s,i,c:pool({...A,[q.k]:val}).length}));
- v.innerHTML=`<section class="qcard"><div class="prog"><i class="on" style="flex:${Math.max(1,G.length-n)}"></i><i style="flex:${Math.max(1,n-MAXR)}"></i></div>
+ v.innerHTML=`<section class="qcard"><div class="prog"><i class="on" style="flex:${Math.max(1,total-n)}"></i><i style="flex:${Math.max(1,n-MAXR)}"></i></div>
  <h2>${q.forced?'Toch even kiezen: ':''}${q.forced?q.t.charAt(0).toLowerCase()+q.t.slice(1):q.t}</h2><p class="hint">Vraag ${hist.length+1} · nog ${n} spellen over${q.h?' · '+q.h:''}</p>
  <div class="opts">${opts.map(o=>`<button class="opt${q.num?' num':''}" data-i="${o.i}"${o.c?'':' disabled'}><b>${o.l}</b>${o.s?`<span>${o.s}</span>`:''}<em class="n">${o.c?o.c+(o.c===1?' spel':' spellen')+(o.c<=MAXR?' · klaar':''):'geen spel'}</em></button>`).join('')}</div>
- <div class="qnav">${hist.length?'<button class="lnk" id="back">← Vorige vraag</button>':'<span></span>'}${hist.length>=2?'<button class="lnk" id="now">Toon de beste 10 nu</button>':'<button class="lnk" id="skip">Ik kijk liever zelf</button>'}</div></section>
+ <div class="qnav">${hist.length?'<button class="lnk" id="back">← Vorige vraag</button>':'<span></span>'}${hist.length>=2?'<button class="lnk" id="now">Toon de beste 10 nu</button>':'<button class="lnk" id="skip">Ik kijk liever zelf</button>'}</div>
+ <div class="exp-toggle-row">${expToggleHtml()}</div></section>
  <h3 class="peek-t">Een greep uit de kast</h3><div class="peek">${PEEK.map(g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}</div><h3>${esc(g.naam)}</h3></button>`).join('')}</div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{hist.push({A:{...A},F2:new Set(F2)});if(q.forced)F2.add(q.k);A[q.k]=q.o[b.dataset.i][0];renderQ();v.scrollIntoView({block:'start'})});
  v.querySelectorAll('.peek .card').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
  if($('back'))$('back').onclick=back;
  if($('skip'))$('skip').onclick=()=>show('alle');
  if($('now'))$('now').onclick=()=>{results.cut=true;results()};
+ if($('exptog2'))$('exptog2').onclick=toggleExp;
 }
 
 /* ---------- beheer ---------- */
@@ -245,7 +273,11 @@ let TOKEN=null,busy=false;const LOCALIMG={};
 function renderAdmin(){
  const q=($('aq').value||'').toLowerCase();
  const L=G.filter(g=>!q||g.naam.toLowerCase().includes(q));
- $('alist').innerHTML=L.map(g=>`<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(g.naam)}</b><span>${lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`}</span></div>${lent(g)?`<button class="chip" data-back="${g.nr}">Terug</button>`:''}<button class="chip" data-e="${g.nr}">Aanpassen</button></div>`).join('')||'<p class="empty">Geen spel gevonden.</p>';
+ $('alist').innerHTML=L.map(g=>{
+  const base=baseOf(g);
+  const meta=lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:base?`Uitbreiding van ${esc(base.naam)}`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`;
+  return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(g.naam)}</b><span>${meta}</span></div>${lent(g)?`<button class="chip" data-back="${g.nr}">Terug</button>`:''}<button class="chip" data-e="${g.nr}">Aanpassen</button></div>`;
+ }).join('')||'<p class="empty">Geen spel gevonden.</p>';
 }
 $('aq').addEventListener('input',renderAdmin);
 $('alist').addEventListener('click',e=>{const k=e.target.closest('[data-back]');if(k){if(busy)return;const g=G.find(x=>x.nr==k.dataset.back);const ng={...g};delete ng.uitgeleend;delete ng.uitgeleendOp;save(G.map(x=>x.nr===g.nr?ng:x),`${g.naam} staat terug in de kast.`);return}
@@ -259,11 +291,15 @@ function edit(g){
  const d=g?{...g}:{naam:'',speltype:'Party',pmin:2,pmax:4,tmin:30,tmax:30,age:8,thema:'',soort:'',mechanismen:'',beschrijving:'',w:1,vibe:'luchtig',teams:false,img:''};
  let newImg=d.img;
  const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
+ const bases=G.filter(x=>x.nr!==d.nr&&!isExp(x)).sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'})).map(x=>[x.nr,x.naam]);
+ const baseOpt='<option value="">Nee, dit is een basisspel</option>'+opt(bases,d.uitbreidingVan||'');
  openSheet(K[d.speltype]||'#555',`<form id="ef" class="ef" novalidate>
  <h2 id="sh-t">${isNew?'Spel toevoegen':'Spel aanpassen'}</h2>
  <div class="ephoto"><div class="athumb big" id="eimg">${art(d)}</div>
   ${TOKEN?`<label class="chip filebtn">Foto kiezen<input type="file" id="efile" accept="image/*" hidden></label><span class="adm-note" id="ephs"></span>`:''}</div>
  <label>Naam<input name="naam" required value="${esc(d.naam)}"></label>
+ <label>Uitbreiding van<select name="uitbreidingVan">${baseOpt}</select></label>
+ <p class="adm-note">Kies het basisspel als dit een uitbreiding is. Uitbreidingen staan standaard niet tussen de keuzes.</p>
  <label>Soort spel (kleur)<select name="speltype">${opt(Object.keys(K).map(k=>[k,k]),d.speltype)}</select></label>
  <div class="two"><label>Spelers van<input name="pmin" type="number" min="1" inputmode="numeric" value="${d.pmin}"></label><label>tot<input name="pmax" type="number" min="1" inputmode="numeric" value="${d.pmax}"></label></div>
  <div class="two"><label>Minuten van<input name="tmin" type="number" min="1" inputmode="numeric" value="${d.tmin}"></label><label>tot<input name="tmax" type="number" min="1" inputmode="numeric" value="${d.tmax}"></label></div>
@@ -295,7 +331,11 @@ function edit(g){
    $('eimg').innerHTML=art({...d,img:newImg});$('ephs').textContent='Foto klaar. Vergeet niet op Opslaan te tikken.';
   }catch(err){$('ephs').textContent='Uploaden lukte niet. Probeer een andere foto.'}finally{busy=false}};
  if($('edel'))$('edel').onclick=()=>{
-  const b=$('edel');if(b.dataset.sure){save(G.filter(x=>x.nr!==g.nr),`${g.naam} is verwijderd.`);return}
+  const b=$('edel');if(b.dataset.sure){
+   const lost=G.filter(x=>x.uitbreidingVan==g.nr).length;
+   const NG=G.filter(x=>x.nr!==g.nr).map(x=>{if(x.uitbreidingVan==g.nr){const c={...x};delete c.uitbreidingVan;return c}return x});
+   save(NG,`${g.naam} is verwijderd.`+(lost?` ${lost} uitbreiding${lost===1?' staat':'en staan'} nu los.`:''));
+   return}
   b.dataset.sure='1';b.textContent='Zeker? Tik nog eens';};
  f.onsubmit=e=>{e.preventDefault();if(busy)return;
   const v=n=>f.elements[n].value.trim();
@@ -308,6 +348,7 @@ function edit(g){
    thema:v('thema'),soort:v('soort'),mechanismen:v('mechanismen'),beschrijving:v('beschrijving'),regels:v('regels').split('\n').map(x=>x.trim()).filter(Boolean),
    uitgeleend:v('uitgeleend'),uitgeleendOp:v('uitgeleend')?(v('uitgeleendOp')||new Date().toISOString().slice(0,10)):'',
    w:num(v('w'),1),vibe,coop:vibe==='samen',teams:f.elements.teams.checked,img:newImg};
+  if(v('uitbreidingVan'))ng.uitbreidingVan=Number(v('uitbreidingVan'));else delete ng.uitbreidingVan;
   const NG=g?G.map(x=>x.nr===g.nr?ng:x):[...G,ng];
   save(NG,isNew?`${naam} is toegevoegd.`:`${naam} is aangepast.`);
  };

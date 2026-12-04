@@ -1,6 +1,6 @@
 // Spellenkast service worker: werkt ook offline aan tafel.
-const V='sk-v9';
-const CORE=['./','index.html','app.js?v=9','app.css?v=9','manifest.webmanifest','qr.svg','icons/icon-192.png','data/games.json'];
+const V='sk-v10';
+const CORE=['./','index.html','app.js?v=10','app.css?v=10','manifest.webmanifest','qr.svg','icons/icon-192.png','data/games.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

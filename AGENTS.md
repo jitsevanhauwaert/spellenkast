@@ -13,17 +13,28 @@ Webapp (PWA) om een gezelschapsspel te kiezen uit Jitse zijn kast. Bezoekers ope
 ## Bestanden
 - `data/games.json` – lijst met spellen (~100). Velden o.a. `nr, naam, spelers, tijd, pmin, pmax, tmin,
   tmax, age, soort, mechanismen, beschrijving, coop, teams, vibe, img, regels`. Houd die velden aan.
+  Een uitbreiding heeft extra veld `uitbreidingVan` met het `nr` van het basisspel. Zonder dat veld is
+  het een gewoon spel. In beheer kies je dat bij "Uitbreiding van".
 - `img/sNNN.jpg` – doosfoto's, recht van voren, genummerd volgens `nr`.
 - `index.html`, `app.js`, `app.css` – de app (geen bouwstap, geen frameworks).
 - `sw.js` – offline werken. `manifest.webmanifest`, `icons/`, `qr.svg`.
 
+## Uitbreidingen
+Uitbreidingen staan standaard niet tussen de keuzes (niet in "Alle spellen", niet in de vragenlijst,
+niet in "Verras me"). Met de knop **Uitbreidingen ook tonen** of **Uitbreidingen ook meetellen** komen
+ze erbij. In het detailscherm van een basisspel zie je zijn uitbreidingen; bij een uitbreiding staat
+"Uitbreiding van ...". De gekozen stand blijft op het toestel bewaard (`sk_exp`).
+
 ## Belangrijk bij elke wijziging aan app.js of app.css
 Verhoog **op drie plaatsen hetzelfde nummer**, anders zien gsm's de oude versie:
 `const V='sk-vN'` en `app.js?v=N`/`app.css?v=N` in `sw.js`, en `?v=N` in `index.html`.
-(Begin dec 2026: versie 9.) Alleen `data/games.json` aanpassen hoeft dat niet: die wordt eerst vers opgehaald.
+(Dec 2026: versie 10.) Alleen `data/games.json` aanpassen hoeft dat niet: die wordt eerst vers opgehaald.
 
 ## Publiceren
 Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft staan).
 
 ## Logboek
+- 2026-12-04 – uitbreidingen: veld `uitbreidingVan`, standaard verborgen met schakelaar, detailscherm
+  toont basis en uitbreidingen, beheer heeft "Uitbreiding van". Bestaande 5 uitbreidingen gekoppeld.
+  Versie 10.
 - 2026-11-30 – alle dozen recht van voren; foto's voor Schuif af en Yamb.
