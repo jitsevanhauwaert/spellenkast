@@ -12,6 +12,7 @@ const I={
  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  sliders:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
  heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.3 8.4 2.2 5.5 4.7 4c2-1.2 4.7-.8 6.3.8.4.4.7.8 1 1.3.3-.5.6-.9 1-1.3 1.6-1.6 4.3-2 6.3-.8 2.5 1.5 3.4 4.4 2 7.2C19 15.6 12 20 12 20z"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.5 2.5 5.5-6"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
 document.body.insertAdjacentHTML('afterbegin',`
 <header class="appbar"><div class="wrap ab">
@@ -72,12 +73,18 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}ca
 const sortG=()=>G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
 const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
-/* Favorieten blijven op dit toestel bewaard (geen account, geen GitHub-opslag). */
+/* Favorieten en 'gespeeld' blijven op dit toestel bewaard (geen account, geen GitHub-opslag). */
 const FAV=new Set(store.get('fav',[]));
+const PLAYED=new Set(store.get('played',[]));
 const isFav=g=>FAV.has(g.nr);
+const isPlayed=g=>PLAYED.has(g.nr);
 function toggleFav(g){
  if(isFav(g))FAV.delete(g.nr);else FAV.add(g.nr);
  store.set('fav',[...FAV]);
+}
+function togglePlayed(g){
+ if(isPlayed(g))PLAYED.delete(g.nr);else PLAYED.add(g.nr);
+ store.set('played',[...PLAYED]);
 }
 /* Uitbreidingen: een uitbreiding verwijst met uitbreidingVan naar het nummer van het basisspel. */
 const isExp=g=>!!(g.uitbreidingVan&&Number(g.uitbreidingVan)>0);
@@ -97,7 +104,10 @@ function open(g){
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
- <button class="favbtn${isFav(g)?' on':''}" id="shfav" aria-pressed="${isFav(g)}">${I.heart}<span>${isFav(g)?'Favoriet':'Bewaar als favoriet'}</span></button>
+ <div class="hbtns">
+  <button class="favbtn${isFav(g)?' on':''}" id="shfav" aria-pressed="${isFav(g)}">${I.heart}<span>${isFav(g)?'Favoriet':'Bewaar als favoriet'}</span></button>
+  <button class="favbtn playedbtn${isPlayed(g)?' on':''}" id="shplayed" aria-pressed="${isPlayed(g)}">${I.check}<span>${isPlayed(g)?'Al gespeeld':'Markeer als gespeeld'}</span></button>
+ </div>
  ${lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(g.beschrijving)}</p>
@@ -110,6 +120,7 @@ function open(g){
  $('shc').onclick=close;$('shx').onclick=close;$('shx').focus();
  $('sh').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(G.find(x=>x.nr==b.dataset.go)));
  $('shfav').onclick=()=>{toggleFav(g);const on=isFav(g);$('shfav').classList.toggle('on',on);$('shfav').setAttribute('aria-pressed',on);$('shfav').querySelector('span').textContent=on?'Favoriet':'Bewaar als favoriet';if(!$('v-alle').hidden)renderAll();};
+ $('shplayed').onclick=()=>{togglePlayed(g);const on=isPlayed(g);$('shplayed').classList.toggle('on',on);$('shplayed').setAttribute('aria-pressed',on);$('shplayed').querySelector('span').textContent=on?'Al gespeeld':'Markeer als gespeeld';if(!$('v-alle').hidden)renderAll();};
 }
 function close(){$('sheet').classList.remove('show')}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!busy)close()});
@@ -118,26 +129,28 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)close()});
 /* ---------- alle spellen ---------- */
 const TIJD=[[15,'tot 15 min'],[30,'tot 30 min'],[60,'tot 1 uur'],[999,'langer mag']];
 const AGE=[[6,'Kleine kinderen'],[10,'Vanaf 10'],[12,'Tieners en ouder'],[17,'Enkel volwassenen']];
-const EXTRA=[['fav','Favorieten'],['thuis','Nu in de kast'],['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
+const EXTRA=[['fav','Favorieten'],['played','Al gespeeld'],['new','Nog niet gespeeld'],['thuis','Nu in de kast'],['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
 const F=Object.assign({q:'',p:0,t:0,types:[],age:0,ex:[],sort:'naam'},store.get('f',{}));F.q='';
 function chips(id,items,isOn,toggle,dot){const el=$(id);el.querySelectorAll('.chip').forEach(c=>c.remove());
  items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',isOn(v));
   if(dot){b.style.setProperty('--c',K[v]);b.innerHTML='<i class="dot"></i>'}b.append(l);b.onclick=()=>{toggle(v);renderAll()};el.append(b)})}
 function match(g){
  if(!EXP&&isExp(g))return false;
- if(F.q){const q=F.q.toLowerCase();if(!(g.naam+' '+g.thema+' '+g.soort).toLowerCase().includes(q))return false}
+ if(F.q){const q=F.q.toLowerCase();const hay=(g.naam+' '+g.thema+' '+g.soort+' '+(g.mechanismen||'')+' '+(g.beschrijving||'')).toLowerCase();if(!hay.includes(q))return false}
  if(F.p&&(F.p<g.pmin||F.p>g.pmax))return false;
  if(F.t&&g.tmin>F.t)return false;
  if(F.types.length&&!F.types.includes(g.speltype))return false;
  if(F.age===17&&g.age<16)return false;
  if(F.age&&F.age<17&&g.age>F.age)return false;
  if(F.ex.includes('fav')&&!isFav(g))return false;
+ if(F.ex.includes('played')&&!isPlayed(g))return false;
+ if(F.ex.includes('new')&&isPlayed(g))return false;
  if(F.ex.includes('thuis')&&lent(g))return false;
  if(F.ex.includes('coop')&&!g.coop)return false;
  if(F.ex.includes('teams')&&!g.teams)return false;
  if(F.ex.includes('easy')&&g.w!==1)return false;
  return true}
-const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
+const cardHtml=g=>`<button class="card${lent(g)?' islent':''}${isPlayed(g)?' isplayed':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(g.naam)}${isPlayed(g)?' <span class="playedmark" title="Al gespeeld">✓</span>':''}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
  $('sort').value=F.sort||'naam';
@@ -145,7 +158,9 @@ function renderAll(){
  chips('f-tijd',TIJD,v=>F.t===v,v=>F.t=F.t===v?0:v);
  chips('f-type',Object.keys(K).map(k=>[k,k]),v=>F.types.includes(v),v=>F.types=F.types.includes(v)?F.types.filter(x=>x!==v):[...F.types,v],true);
  chips('f-age',AGE,v=>F.age===v,v=>F.age=F.age===v?0:v);
- chips('f-extra',EXTRA,v=>F.ex.includes(v),v=>F.ex=F.ex.includes(v)?F.ex.filter(x=>x!==v):[...F.ex,v]);
+ chips('f-extra',EXTRA,v=>F.ex.includes(v),v=>{
+  F.ex=F.ex.includes(v)?F.ex.filter(x=>x!==v):[...F.ex.filter(x=>v==='played'?x!=='new':v==='new'?x!=='played':true),v];
+ });
  let L=G.filter(match);
  const S={naam:(a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}),kort:(a,b)=>a.tmin-b.tmin||a.tmax-b.tmax||S.naam(a,b),lang:(a,b)=>b.tmax-a.tmax||b.tmin-a.tmin||S.naam(a,b),spelers:(a,b)=>b.pmax-a.pmax||b.pmin-a.pmin||S.naam(a,b),nieuw:(a,b)=>b.nr-a.nr};
  L=L.slice().sort(S[F.sort]||S.naam);
@@ -236,6 +251,7 @@ function score(g){
  if(a<=6&&g.age<=6)s+=1.5;
  if(g.drink)s-=1.5;
  if(isFav(g))s+=2;
+ if(isPlayed(g))s-=1.2;
  if(A.p>=g.pmin&&A.p<=g.pmax){const mid=(g.pmin+Math.min(g.pmax,8))/2;s+=.8-Math.min(.8,Math.abs(A.p-mid)*.15)}
  return s+Math.random()*.6}
 const ZW={lachen:'om mee te lachen',bluf:'bluffen en doorzien',denken:'slim plannen',luchtig:'luchtig, met wat geluk',woorden:'woorden en raden',actie:'snel en behendig',samen:'samen tegen het spel'};
@@ -308,6 +324,42 @@ $('add').onclick=()=>edit(null);
 $('copyall').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(G,null,1));toast('De lijst staat op je klembord.')}catch(e){toast('Kopiëren lukte niet in deze weergave.')}};
 
 const num=(v,d)=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>=0?n:d};
+/* Foto's krijgen dezelfde 'studiolook' als de vaste doosfoto's:
+   een donkere, wazige achtergrond, ruimte onder de doos en een zachte weerspiegeling. */
+function photoStudio(bm){
+ const S=600,c=document.createElement('canvas');c.width=c.height=S;
+ const x=c.getContext('2d');x.imageSmoothingQuality='high';
+ /* achtergrond: foto scherp genoeg vullen, dan wazig en donker maken */
+ const cover=Math.max(S/bm.width,S/bm.height)*1.08;
+ x.save();x.filter='blur(30px) brightness(.74) saturate(.95)';
+ x.drawImage(bm,(S-bm.width*cover)/2,(S-bm.height*cover)/2,bm.width*cover,bm.height*cover);
+ x.restore();
+ const bg=x.createLinearGradient(0,0,0,S);
+ bg.addColorStop(0,'rgba(14,16,20,.18)');
+ bg.addColorStop(.55,'rgba(14,16,20,.42)');
+ bg.addColorStop(1,'rgba(8,10,13,.78)');
+ x.fillStyle=bg;x.fillRect(0,0,S,S);
+ /* de doos zelf, met ruimte onderaan voor de weerspiegeling */
+ const maxW=S*.84,maxH=S*.68,ct=Math.min(maxW/bm.width,maxH/bm.height);
+ const w=bm.width*ct,h=bm.height*ct,x0=(S-w)/2,y0=S*.45-h/2;
+ const fg=document.createElement('canvas');fg.width=fg.height=S;
+ fg.getContext('2d').drawImage(bm,x0,y0,w,h);
+ /* spiegel de doos naar beneden en laat ze zachtjes wegvallen */
+ const ref=document.createElement('canvas');ref.width=ref.height=S;
+ const rx=ref.getContext('2d');
+ rx.translate(0,2*(y0+h));rx.scale(1,-1);rx.drawImage(fg,0,0);
+ rx.setTransform(1,0,0,1,0,0);
+ const fadeH=Math.min(S-(y0+h),h*.55);
+ rx.globalCompositeOperation='destination-in';
+ const fade=rx.createLinearGradient(0,y0+h,0,y0+h+fadeH);
+ fade.addColorStop(0,'rgba(0,0,0,.45)');fade.addColorStop(1,'rgba(0,0,0,0)');
+ rx.fillStyle=fade;rx.fillRect(0,y0+h,S,fadeH);
+ x.globalAlpha=.75;x.drawImage(ref,0,0);x.globalAlpha=1;
+ /* schaduw onder de doos, net als op de vaste foto's */
+ x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=28;x.shadowOffsetX=3;x.shadowOffsetY=12;
+ x.drawImage(fg,0,0);x.restore();
+ return c;
+}
 function edit(g){
  const isNew=!g;
  const d=g?{...g}:{naam:'',speltype:'Party',pmin:2,pmax:4,tmin:30,tmax:30,age:8,thema:'',soort:'',mechanismen:'',beschrijving:'',w:1,vibe:'luchtig',teams:false,img:''};
@@ -341,15 +393,21 @@ function edit(g){
  const f=$('ef');
  f.querySelector('[name=naam]').focus();
  f.speltype.onchange=()=>$('sh').style.setProperty('--c',K[f.speltype.value]);
+ /* Kies je een basisspel, dan wordt 'soort' automatisch 'Uitbreiding'.
+    Haal je die keuze weg, dan komt de vorige tekst terug. */
+ const soortIn=f.elements.soort;
+ let soortWas=soortIn.value, soortAuto=false;
+ soortIn.addEventListener('input',()=>{if(soortIn.value!=='Uitbreiding')soortAuto=false});
+ f.elements.uitbreidingVan.onchange=e=>{
+  if(e.target.value){
+   if(soortIn.value!=='Uitbreiding'){soortWas=soortIn.value;soortIn.value='Uitbreiding';soortAuto=true}
+  }else if(soortAuto){soortIn.value=soortWas;soortAuto=false}
+ };
  $('ecancel').onclick=()=>{if(!busy)close()};
  if($('efile'))$('efile').onchange=async e=>{const file=e.target.files[0];if(!file)return;
-  $('ephs').textContent='Foto verkleinen en uploaden…';busy=true;
-  try{const bm=await createImageBitmap(file);const S=480,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
-   const cv=Math.max(S/bm.width,S/bm.height);x.filter='blur(22px)';x.drawImage(bm,(S-bm.width*cv)/2,(S-bm.height*cv)/2,bm.width*cv,bm.height*cv);x.filter='none';
-   x.fillStyle='rgba(25,25,25,.35)';x.fillRect(0,0,S,S);
-   const pad=S*.06,ct=Math.min((S-2*pad)/bm.width,(S-2*pad)/bm.height),w=bm.width*ct,h=bm.height*ct;
-   x.shadowColor='rgba(0,0,0,.45)';x.shadowBlur=18;x.shadowOffsetX=4;x.shadowOffsetY=8;x.drawImage(bm,(S-w)/2,(S-h)/2,w,h);
-   const durl=c.toDataURL('image/jpeg',0.84);const path='img/u'+Date.now()+'.jpg';await ghPut(path,durl.split(',')[1],'Foto voor spel');LOCALIMG[path]=durl;newImg=path;
+  $('ephs').textContent='Foto bewerken en uploaden…';busy=true;
+  try{const bm=await createImageBitmap(file);const durl=photoStudio(bm).toDataURL('image/jpeg',0.9);
+   const path='img/u'+Date.now()+'.jpg';await ghPut(path,durl.split(',')[1],'Foto voor spel');LOCALIMG[path]=durl;newImg=path;
    $('eimg').innerHTML=art({...d,img:newImg});$('ephs').textContent='Foto klaar. Vergeet niet op Opslaan te tikken.';
   }catch(err){$('ephs').textContent='Uploaden lukte niet. Probeer een andere foto.'}finally{busy=false}};
  if($('edel'))$('edel').onclick=()=>{

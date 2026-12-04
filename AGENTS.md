@@ -28,12 +28,17 @@ ze erbij. In het detailscherm van een basisspel zie je zijn uitbreidingen; bij e
 ## Belangrijk bij elke wijziging aan app.js of app.css
 Verhoog **op drie plaatsen hetzelfde nummer**, anders zien gsm's de oude versie:
 `const V='sk-vN'` en `app.js?v=N`/`app.css?v=N` in `sw.js`, en `?v=N` in `index.html`.
-(Dec 2026: versie 11.) Alleen `data/games.json` aanpassen hoeft dat niet: die wordt eerst vers opgehaald.
+(Dec 2026: versie 13.) Alleen `data/games.json` aanpassen hoeft dat niet: die wordt eerst vers opgehaald.
 
 ## Publiceren
 Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft staan).
 
 ## Logboek
+- 2026-12-04 – foto's uit beheer krijgen dezelfde studiolook als de vaste doosfoto's: 600×600,
+  wazige donkere achtergrond, schaduw en een zachte weerspiegeling onder de doos. Versie 13.
+- 2026-12-04 – zoeken kijkt ook in mechanismen en beschrijving; "gespeeld" markeren (op het toestel
+  bewaard, filter Al gespeeld/Nog niet gespeeld); beheer zet "soort" automatisch op "Uitbreiding" als
+  je een basisspel kiest. Versie 12.
 - 2026-12-04 – favorieten (hartje, op het toestel bewaard) en sorteren naam/duur/spelers/nieuwste.
   Favorieten wegen ook mee in "Help me kiezen". Versie 11.
 - 2026-12-04 – Streaking Kittens (nr. 106) toegevoegd als uitbreiding van Exploding Kittens: Classic.
