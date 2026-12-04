@@ -11,6 +11,7 @@ const I={
  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
  close:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
  sliders:'<svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.3-8.8C1.3 8.4 2.2 5.5 4.7 4c2-1.2 4.7-.8 6.3.8.4.4.7.8 1 1.3.3-.5.6-.9 1-1.3 1.6-1.6 4.3-2 6.3-.8 2.5 1.5 3.4 4.4 2 7.2C19 15.6 12 20 12 20z"/></svg>',
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
 document.body.insertAdjacentHTML('afterbegin',`
 <header class="appbar"><div class="wrap ab">
@@ -26,6 +27,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <main id="v-alle" hidden>
  <div class="searchbar"><span class="si">${I.search}</span><input class="search" id="q" type="search" placeholder="Zoek een spel of thema" aria-label="Zoek een spel"><button class="fbtn" id="morebtn" aria-expanded="false" aria-label="Filters">${I.sliders}<span id="fcount"></span></button></div>
  <div class="filters" id="filters">
+  <div class="frow"><label for="sort">Sorteer op</label><select id="sort" class="sortsel" aria-label="Sorteer spellen"><option value="naam">Naam A–Z</option><option value="kort">Kortste speelduur</option><option value="lang">Langste speelduur</option><option value="spelers">Meeste spelers</option><option value="nieuw">Nieuwste eerste</option></select></div>
   <div class="frow"><label>Spelers</label>
    <div class="step"><button id="pm" aria-label="Minder spelers">−</button><output id="pv">alle</output><button id="pp" aria-label="Meer spelers">+</button></div></div>
   <div class="frow" id="f-tijd"><label>Speelduur</label></div>
@@ -70,6 +72,13 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}ca
 const sortG=()=>G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
 const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
+/* Favorieten blijven op dit toestel bewaard (geen account, geen GitHub-opslag). */
+const FAV=new Set(store.get('fav',[]));
+const isFav=g=>FAV.has(g.nr);
+function toggleFav(g){
+ if(isFav(g))FAV.delete(g.nr);else FAV.add(g.nr);
+ store.set('fav',[...FAV]);
+}
 /* Uitbreidingen: een uitbreiding verwijst met uitbreidingVan naar het nummer van het basisspel. */
 const isExp=g=>!!(g.uitbreidingVan&&Number(g.uitbreidingVan)>0);
 const baseOf=g=>isExp(g)?G.find(x=>x.nr==g.uitbreidingVan):null;
@@ -88,6 +97,7 @@ function open(g){
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
+ <button class="favbtn${isFav(g)?' on':''}" id="shfav" aria-pressed="${isFav(g)}">${I.heart}<span>${isFav(g)?'Favoriet':'Bewaar als favoriet'}</span></button>
  ${lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(g.beschrijving)}</p>
@@ -99,6 +109,7 @@ function open(g){
  <div class="close"><button class="btn" id="shc">Sluiten</button></div>`);
  $('shc').onclick=close;$('shx').onclick=close;$('shx').focus();
  $('sh').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(G.find(x=>x.nr==b.dataset.go)));
+ $('shfav').onclick=()=>{toggleFav(g);const on=isFav(g);$('shfav').classList.toggle('on',on);$('shfav').setAttribute('aria-pressed',on);$('shfav').querySelector('span').textContent=on?'Favoriet':'Bewaar als favoriet';if(!$('v-alle').hidden)renderAll();};
 }
 function close(){$('sheet').classList.remove('show')}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'&&!busy)close()});
@@ -107,8 +118,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!busy)close()});
 /* ---------- alle spellen ---------- */
 const TIJD=[[15,'tot 15 min'],[30,'tot 30 min'],[60,'tot 1 uur'],[999,'langer mag']];
 const AGE=[[6,'Kleine kinderen'],[10,'Vanaf 10'],[12,'Tieners en ouder'],[17,'Enkel volwassenen']];
-const EXTRA=[['thuis','Nu in de kast'],['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
-const F=Object.assign({q:'',p:0,t:0,types:[],age:0,ex:[]},store.get('f',{}));F.q='';
+const EXTRA=[['fav','Favorieten'],['thuis','Nu in de kast'],['coop','Samenwerken'],['teams','In teams'],['easy','Snel uitgelegd']];
+const F=Object.assign({q:'',p:0,t:0,types:[],age:0,ex:[],sort:'naam'},store.get('f',{}));F.q='';
 function chips(id,items,isOn,toggle,dot){const el=$(id);el.querySelectorAll('.chip').forEach(c=>c.remove());
  items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',isOn(v));
   if(dot){b.style.setProperty('--c',K[v]);b.innerHTML='<i class="dot"></i>'}b.append(l);b.onclick=()=>{toggle(v);renderAll()};el.append(b)})}
@@ -120,20 +131,24 @@ function match(g){
  if(F.types.length&&!F.types.includes(g.speltype))return false;
  if(F.age===17&&g.age<16)return false;
  if(F.age&&F.age<17&&g.age>F.age)return false;
+ if(F.ex.includes('fav')&&!isFav(g))return false;
  if(F.ex.includes('thuis')&&lent(g))return false;
  if(F.ex.includes('coop')&&!g.coop)return false;
  if(F.ex.includes('teams')&&!g.teams)return false;
  if(F.ex.includes('easy')&&g.w!==1)return false;
  return true}
-const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}</div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
+const cardHtml=g=>`<button class="card${lent(g)?' islent':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(g.naam)}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div></div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
+ $('sort').value=F.sort||'naam';
  $('pv').textContent=F.p?F.p+(F.p===1?' speler':' spelers'):'alle';
  chips('f-tijd',TIJD,v=>F.t===v,v=>F.t=F.t===v?0:v);
  chips('f-type',Object.keys(K).map(k=>[k,k]),v=>F.types.includes(v),v=>F.types=F.types.includes(v)?F.types.filter(x=>x!==v):[...F.types,v],true);
  chips('f-age',AGE,v=>F.age===v,v=>F.age=F.age===v?0:v);
  chips('f-extra',EXTRA,v=>F.ex.includes(v),v=>F.ex=F.ex.includes(v)?F.ex.filter(x=>x!==v):[...F.ex,v]);
- const L=G.filter(match);
+ let L=G.filter(match);
+ const S={naam:(a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}),kort:(a,b)=>a.tmin-b.tmin||a.tmax-b.tmax||S.naam(a,b),lang:(a,b)=>b.tmax-a.tmax||b.tmin-a.tmin||S.naam(a,b),spelers:(a,b)=>b.pmax-a.pmax||b.pmin-a.pmin||S.naam(a,b),nieuw:(a,b)=>b.nr-a.nr};
+ L=L.slice().sort(S[F.sort]||S.naam);
  const total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const nf=(F.p?1:0)+(F.t?1:0)+F.types.length+(F.age?1:0)+F.ex.length;$('fcount').textContent=nf||'';$('reset').hidden=!nf&&!F.q;
  $('cnt').textContent=L.length===total?`Alle ${total} spellen`:`${L.length} van de ${total} spellen passen`;
@@ -151,12 +166,18 @@ function toggleExp(){
  else renderQ();
 }
 $('exptog').onclick=toggleExp;
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(G.find(g=>g.nr==c.dataset.n))});
+$('grid').addEventListener('click',e=>{
+ const h=e.target.closest('[data-fav]');
+ if(h){e.stopPropagation();const g=G.find(x=>x.nr==h.dataset.fav);toggleFav(g);h.classList.toggle('on',isFav(g));h.setAttribute('aria-label',isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet');if(!$('v-alle').hidden)renderAll();return}
+ const c=e.target.closest('.card');if(c)open(G.find(g=>g.nr==c.dataset.n));
+});
+$('grid').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-fav]')){e.preventDefault();e.target.click()}});
 $('q').addEventListener('input',e=>{F.q=e.target.value;renderAll()});
+$('sort').onchange=e=>{F.sort=e.target.value;renderAll()};
 $('pm').onclick=()=>{F.p=Math.max(0,F.p-1);renderAll()};
 $('pp').onclick=()=>{F.p=Math.min(20,F.p+1);renderAll()};
 $('morebtn').onclick=()=>{const o=$('filters').classList.toggle('open');$('morebtn').setAttribute('aria-expanded',o)};
-$('reset').onclick=()=>{Object.assign(F,{q:'',p:0,t:0,types:[],age:0,ex:[]});$('q').value='';renderAll()};
+$('reset').onclick=()=>{Object.assign(F,{q:'',p:0,t:0,types:[],age:0,ex:[],sort:'naam'});$('q').value='';$('sort').value='naam';renderAll()};
 $('rnd').onclick=()=>{const L=G.filter(match);if(L.length)open(L[Math.floor(Math.random()*L.length)])};
 
 /* ---------- help me kiezen ---------- */
@@ -214,6 +235,7 @@ function score(g){
  if(a>=18&&g.age>=12)s+=1;
  if(a<=6&&g.age<=6)s+=1.5;
  if(g.drink)s-=1.5;
+ if(isFav(g))s+=2;
  if(A.p>=g.pmin&&A.p<=g.pmax){const mid=(g.pmin+Math.min(g.pmax,8))/2;s+=.8-Math.min(.8,Math.abs(A.p-mid)*.15)}
  return s+Math.random()*.6}
 const ZW={lachen:'om mee te lachen',bluf:'bluffen en doorzien',denken:'slim plannen',luchtig:'luchtig, met wat geluk',woorden:'woorden en raden',actie:'snel en behendig',samen:'samen tegen het spel'};
