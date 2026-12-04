@@ -1076,6 +1076,36 @@
   ]
  },
  {
+  "nr": 106,
+  "naam": "Exploding kittens: Streaking Kittens",
+  "speltype": "Party",
+  "spelers": "2-5",
+  "tijd": "15",
+  "leeftijd": "7+",
+  "thema": "Katten, absurde humor",
+  "soort": "Uitbreiding",
+  "uitbreidingVan": 19,
+  "mechanismen": "Druk je geluk, pesten, spelers vallen af",
+  "beschrijving": "Tweede uitbreiding voor Exploding Kittens met 15 nieuwe kaarten. Met de Streaking Kitten mag je stiekem een Exploding Kitten op je hand houden zonder te ontploffen.",
+  "pmin": 2,
+  "pmax": 5,
+  "tmin": 15,
+  "tmax": 15,
+  "age": 7,
+  "coop": false,
+  "teams": false,
+  "w": 1,
+  "vibe": "lachen",
+  "img": "",
+  "drink": false,
+  "regels": [
+   "Uitbreiding voor Exploding Kittens.",
+   "Nieuw: de Streaking Kitten. Daarmee mag je een Exploding Kitten op je hand houden zonder te ontploffen.",
+   "Extra: 15 nieuwe kaarten, waaronder 8 nieuwe soorten actiekaarten.",
+   "Regels: schud de nieuwe kaarten bij de basisstapel en speel zoals Exploding Kittens."
+  ]
+ },
+ {
   "nr": 21,
   "naam": "FBI",
   "speltype": "Strategisch",
