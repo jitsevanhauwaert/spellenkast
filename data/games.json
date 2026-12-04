@@ -1096,14 +1096,16 @@
   "teams": false,
   "w": 1,
   "vibe": "lachen",
-  "img": "",
+  "img": "img/u1796381940748.jpg",
   "drink": false,
   "regels": [
    "Uitbreiding voor Exploding Kittens.",
    "Nieuw: de Streaking Kitten. Daarmee mag je een Exploding Kitten op je hand houden zonder te ontploffen.",
    "Extra: 15 nieuwe kaarten, waaronder 8 nieuwe soorten actiekaarten.",
    "Regels: schud de nieuwe kaarten bij de basisstapel en speel zoals Exploding Kittens."
-  ]
+  ],
+  "uitgeleend": "",
+  "uitgeleendOp": ""
  },
  {
   "nr": 21,
