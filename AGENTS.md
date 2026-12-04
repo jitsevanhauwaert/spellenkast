@@ -34,6 +34,7 @@ Verhoog **op drie plaatsen hetzelfde nummer**, anders zien gsm's de oude versie:
 Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft staan).
 
 ## Logboek
+- 2026-12-04 – Streaking Kittens (nr. 106) toegevoegd als uitbreiding van Exploding Kittens: Classic.
 - 2026-12-04 – uitbreidingen: veld `uitbreidingVan`, standaard verborgen met schakelaar, detailscherm
   toont basis en uitbreidingen, beheer heeft "Uitbreiding van". Bestaande 5 uitbreidingen gekoppeld.
   Versie 10.
