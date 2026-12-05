@@ -55,6 +55,7 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – app/sw.js (eigen service worker voor app/), schermafbeeldingen NL/EN/FR en banner in app/screens/, manifest met screenshots. PWABuilder: 0 fouten. Play-account 'Digiroots' wacht op identiteitscontrole.
 - 2026-12-05 – Play Store voorbereid: app/manifest.webmanifest (installeerbaar), app/privacy.html (NL/EN/FR),
   "Account verwijderen" onderaan Mijn kast (verplicht voor Play), winkelteksten in PLAYSTORE.md.
   Open: Jitse maakt Play Console-account; daarna pakket via PWABuilder, assetlinks, gesloten test (12 testers, 14 dagen).

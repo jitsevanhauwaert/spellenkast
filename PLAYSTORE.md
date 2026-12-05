@@ -12,6 +12,12 @@ Alles wat nodig is om de app in de Play Store te zetten. Kopieer de teksten in P
 - **Webadres van de app:** https://jitsevanhauwaert.github.io/spellenkast/app/
 - **Pakketnaam (voorstel, niet meer te wijzigen na de eerste upload):** io.github.jitsevanhauwaert.shelfshare
 
+## Afbeeldingen (in `app/screens/`)
+- **Schermafbeeldingen gsm** (780×1560): `nl-1…5`, `en-1…5`, `fr-1…5` – per taal uploaden bij de vertaling.
+  Gemaakt met voorbeeldspellen uit de bibliotheek, zonder doosfoto's (auteursrecht van de uitgevers).
+- **Banner / feature graphic** (1024×500): `feature-graphic.png` (bron: `banner.html`).
+- **App-icoon** (512×512): `icons/icon-512.png`.
+
 ## Gegevensveiligheid (formulier in Play Console)
 - Verzameld: naam, e-mailadres, gebruikers-id (account); door gebruiker gemaakte inhoud (kast, uitleenlijst, foto's).
 - Doel: app-functionaliteit en accountbeheer. Niet gedeeld met derden, geen advertenties, geen analyse.
