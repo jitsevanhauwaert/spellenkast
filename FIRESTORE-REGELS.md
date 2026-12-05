@@ -14,7 +14,8 @@ Wat ze doen:
   mag de groep zien en lid worden. Enkel wie de volledige versie heeft, mag een groep maken.
   De maker beheert de leden; elk lid kan zelf vertrekken.
 - `leningen/{id}`: leenaanvraag binnen een groep. Enkel de lener en de eigenaar zien ze.
-  De lener vraagt (status `gevraagd`) of annuleert; de eigenaar antwoordt `ja`, `nee` of `terug`.
+  De lener vraagt (status `gevraagd`) of annuleert; de eigenaar antwoordt `ja` (eventueel met
+  terugbrengdatum `tot`), `nee` of `terug`.
 - Beheerder = ingelogd met games.jitse.firebase@gmail.com.
 
 ```
@@ -111,7 +112,7 @@ service cloud.firestore {
         && request.auth.uid in get(/databases/$(database)/documents/groepen/$(request.resource.data.groep)).data.leden
         && request.resource.data.eigenaar in get(/databases/$(database)/documents/groepen/$(request.resource.data.groep)).data.leden;
       allow update: if signedIn()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 't2'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 't2', 'tot'])
         && ((resource.data.eigenaar == request.auth.uid && request.resource.data.status in ['ja', 'nee', 'terug'])
           || (resource.data.lener == request.auth.uid && resource.data.status == 'gevraagd'
               && request.resource.data.status == 'geannuleerd'));

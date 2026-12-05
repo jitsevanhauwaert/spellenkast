@@ -43,7 +43,10 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
 - Doosfoto's uit `img/` tonen enkel in de kast van wie het spel toevoegde; andere gebruikers zien initialen.
 - Pas je `app.js` aan, overweeg dan of `app/app.js` hetzelfde nodig heeft.
 - Vriendengroepen (`app/vrienden.js`): groep maken = volledige versie; vrienden worden lid via de
-  uitnodigingslink `?g=<id>` (gratis). Lenen: vriend vraagt, eigenaar antwoordt Ja/Nee, later "Is terug".
+  uitnodigingslink `?g=<id>` (gratis). Lenen: vriend vraagt, eigenaar antwoordt Ja (met terugbrengdatum,
+  standaard 3 weken) of Nee, later "Is terug". Overzicht "Lenen" in de Vrienden-tab; te laat = rood + knop Herinneren.
+  Schakelaar "Ook spellen van vrienden" in Alle spellen en Help me kiezen (bewaard als `sk_vr`): spellen van
+  vrienden zitten dan tijdelijk mee in G met `_eig`; gebruik `OWN()` voor enkel de eigen kast.
 - Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
   **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
   Beschrijvingen en spelregels van spellen worden niet vertaald.
@@ -52,6 +55,8 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – delen makkelijker: vriendenspellen in Alle spellen en Help me kiezen (eigenaar + leenknop),
+  leenoverzicht met terugbrengdatum en herinnering. Regel: `tot` mag bij antwoord. Nog niet op main.
 - 2026-12-05 – Shelf & Share: vriendengroepen met uitnodigingslink en leenaanvragen, Engels en Frans,
   147 populaire spellen voor de bibliotheek, naam Shelf & Share (ook in Firebase). Regels bijgewerkt.
   Open: betalen voor de volledige versie, Play Store.

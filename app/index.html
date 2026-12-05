@@ -33,6 +33,12 @@
 .vstat{font-style:normal;font-size:13px;font-weight:600;color:var(--mu);white-space:nowrap}.vstat.bij{color:var(--acc)}
 .vlink{word-break:break-all;background:var(--chip);padding:10px 12px;border-radius:12px}
 #vq{margin-bottom:10px}
+.owner{margin:2px 0 0;font-size:12px;font-weight:600;color:var(--acc)}
+.borrow{display:grid;gap:8px;margin:10px 0}.borrow .lentbar{margin:0}
+.arow.late{border-left-color:#c0392b;background:color-mix(in srgb,#c0392b 7%,var(--panel))}
+.late-t{color:#c0392b;font-weight:600}
+.count{flex-wrap:wrap}.count .frtog{order:-1;flex-basis:100%;text-align:left;padding:0;min-height:36px;color:var(--acc);font-weight:600}
+.vdate{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:16px;color:inherit;width:100%}
 .athumb{border:0;padding:0}
 /* rijen zonder foto (aanvragen): enkel tekst en knoppen */
 .arow.nt{grid-template-columns:1fr auto auto;border-left-color:var(--acc);padding:10px 12px}
@@ -143,7 +149,7 @@ async function start(user){
   vraag:(groep,nr,eigenaar,eigenaarNaam)=>addDoc(collection(db,'leningen'),{groep,nr,eigenaar,eigenaarNaam,lener:uid,lenerNaam:window.SK.mijnNaam,status:'gevraagd',t:serverTimestamp()}),
   async aanvragen(){const q=f=>getDocs(query(collection(db,'leningen'),where(f,'==',uid)));const [a,b]=await Promise.all([q('eigenaar'),q('lener')]);
    const m=new Map();[...a.docs,...b.docs].forEach(d=>m.set(d.id,{id:d.id,...d.data()}));return [...m.values()]},
-  antwoord:(id,status)=>updateDoc(doc(db,'leningen',id),{status,t2:serverTimestamp()}),
+  antwoord:(id,status,tot)=>updateDoc(doc(db,'leningen',id),{status,t2:serverTimestamp(),...(tot!==undefined?{tot}:{})}),
   async meldingen(){return (await getDocs(collection(db,'meldingen'))).docs.map(d=>d.data())},
   /* Beheerder: populaire spellen uit ../data/bibliotheek.json in de gedeelde bibliotheek zetten (niet in de kast). */
   async importBieb(){

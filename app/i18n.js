@@ -11,6 +11,7 @@ window.LANG=LANG;document.documentElement.lang=LANG;
 window.setLang=v=>{store.set(v);location.reload()};
 window.langPicker=()=>`<label class="adm-name">Taal · Language · Langue<select id="langsel" class="langsel">${[['nl','Nederlands'],['en','English'],['fr','Français']].map(([k,l])=>`<option value="${k}"${k===LANG?' selected':''}>${l}</option>`).join('')}</select></label>`;
 document.addEventListener('change',e=>{if(e.target.id==='langsel')window.setLang(e.target.value)});
+window.tr=s=>s;
 if(LANG==='nl')return;
 const E=LANG==='en';
 
@@ -126,6 +127,9 @@ const W=[
 ["Deze uitnodiging werkt niet (meer).","This invitation doesn't work (anymore).","Cette invitation ne fonctionne pas (plus)."],["Lid worden lukte niet. Probeer het opnieuw.","Joining failed. Please try again.","L'inscription a échoué. Réessaie."],
 ["Dat lukte niet. Probeer het opnieuw.","That didn't work. Please try again.","Ça n'a pas marché. Réessaie."],["Je vraag is geannuleerd.","Your request was cancelled.","Ta demande a été annulée."],["Geweigerd.","Declined.","Refusé."],
 ["Laden lukte niet. Controleer je internet.","Loading failed. Check your internet connection.","Le chargement a échoué. Vérifie ta connexion."],["Vriend","Friend","Ami"],
+["Enkel mijn spellen","Only my games","Seulement mes jeux"],["Lenen","Borrowing","Prêts"],["Niets uitgeleend en niets geleend.","Nothing lent out or borrowed.","Rien de prêté ni d'emprunté."],
+["Tip: in Alle spellen en Help me kiezen kan je ook de spellen van je vrienden meenemen.","Tip: in All games and Help me choose you can include your friends' games too.","Astuce : dans Tous les jeux et Aide-moi à choisir, tu peux inclure les jeux de tes amis."],
+["Herinneren","Remind","Rappeler"],["Zonder datum","No date","Sans date"],["Uitlenen","Lend","Prêter"],["Terugbrengen tegen","Return by","À rendre pour le"],["1 dag te laat","1 day late","1 jour de retard"],
 ];
 const D=new Map(W.map(r=>[r[0],E?r[1]:r[2]]));
 const tr=s=>D.has(s)?D.get(s):null;
@@ -148,6 +152,14 @@ const P=[
  [/^(.+) · (\d+(?:–\d+)?) spelers · (\d+(?:-\d+)?)′$/,m=>`${T(m[1])||m[1]} · ${m[2]} ${E?'players':'joueurs'} · ${m[3]}′`],
  [/^Uitgeleend aan (.+?)(?: · sinds (.+))?$/,m=>(E?'Lent to ':'Prêté à ')+m[1]+(m[2]?(E?' · since ':' · depuis ')+m[2]:'')],
  [/^Nu uitgeleend · sinds (.+)$/,m=>(E?'Lent out now · since ':'Prêté en ce moment · depuis ')+m[1]],
+ [/^Ook spellen van vrienden \((\d+)\)$/,m=>(E?"Include friends' games":'Inclure les jeux des amis')+` (${m[1]})`],
+ [/^(\d+) dagen te laat$/,m=>E?`${m[1]} days late`:`${m[1]} jours de retard`],
+ [/^geleend van (.+)$/,m=>(E?'borrowed from ':'emprunté à ')+m[1]],[/^uitgeleend aan (.+)$/,m=>(E?'lent to ':'prêté à ')+m[1]],
+ [/^sinds (.+)$/,m=>(E?'since ':'depuis ')+m[1]],[/^terug tegen (.+)$/,m=>(E?'return by ':'à rendre le ')+m[1]],
+ [/^Tot wanneer mag (.+) het houden\?$/,m=>E?`Until when can ${m[1]} keep it?`:`Jusqu'à quand ${m[1]} peut-il le garder ?`],
+ [/^(.+) uitlenen$/,m=>E?`Lend ${m[1]}`:`Prêter ${m[1]}`],
+ [/^Hoi (.+)! Mag (.+) weer terug naar mijn kast\? We spraken (.+) af\. Bedankt!$/,m=>E?`Hi ${m[1]}! Could ${m[2]} come back to my shelf? We agreed on ${m[3]}. Thanks!`:`Salut ${m[1]} ! ${m[2]} peut-il revenir dans mon armoire ? On avait dit le ${m[3]}. Merci !`],
+ [/^Kom in mijn spellengroep "(.+)": dan kunnen we elkaars spellen lenen\.$/,m=>E?`Join my game group "${m[1]}" so we can borrow each other's games.`:`Rejoins mon groupe de jeux « ${m[1]} » pour qu'on puisse s'emprunter nos jeux.`],
  [/^Bij (.+)$/,m=>(E?'With ':'Chez ')+m[1]],[/^van (.+)$/,m=>(E?'from ':'de ')+m[1]],
  [/^(.+) wil (.+) lenen$/,m=>E?`${m[1]} wants to borrow ${m[2]}`:`${m[1]} veut emprunter ${m[2]}`],
  [/^Gevraagd aan (.+)\.$/,m=>E?`Asked ${m[1]}.`:`Demandé à ${m[1]}.`],
@@ -169,6 +181,7 @@ const P=[
  [/^(\d+) spellen toegevoegd aan de bibliotheek\.$/,m=>E?`${m[1]} games added to the library.`:`${m[1]} jeux ajoutés à la bibliothèque.`],
  [/^Kast van (.+)$/,m=>E?`${m[1]}'s shelf`:`L'armoire de ${m[1]}`],
 ];
+window.tr=s=>T(s)??s;
 function T(s){
  const t=tr(s);if(t!=null)return t;
  if(s.includes('(maker)'))return s.split('(maker)').join(tr('(maker)'));
