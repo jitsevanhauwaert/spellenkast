@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Spellenkast</title>
+<title>Shelf &amp; Share – Board Games</title>
 <meta name="description" content="Je eigen spellenkast: bewaar je gezelschapsspellen en laat bezoekers kiezen via een QR-code.">
 <meta name="theme-color" content="#1b1d22">
 <link rel="icon" href="../icons/icon-192.png" type="image/png">
@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css?v=13">
+<script src="i18n.js?v=1"></script>
 <style>
 /* Extra's bovenop de gewone look (../app.css): inlogscherm en naam van de kast. */
 .gate{max-width:560px;margin:28px auto;padding:0 max(4vw,14px)}
@@ -19,13 +20,26 @@
 .gate .g{width:22px;height:22px;background:#fff;border-radius:50%;display:grid;place-items:center;color:#4285f4;font-weight:700;font-size:14px}
 .gate ul{padding-left:20px;margin:10px 0 18px}.gate li{margin-bottom:4px}
 .adm-name{display:grid;gap:4px;font-weight:600;font-size:14px;margin:12px 0 4px}
+.langsel{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:16px;color:inherit}
 .adm-name input{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:16px;color:inherit}
 #admin{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 #admin h3{font-size:20px}
+/* Vrienden */
+.tab{position:relative}.tbadge{position:absolute;top:4px;right:calc(50% - 26px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px "Fira Sans",sans-serif;font-style:normal;text-align:center;padding:0 5px}
+.vsec{margin-bottom:22px}.vsec h3{font-size:20px;margin-bottom:8px}.vsec.qcard h2{font-size:24px;margin-bottom:10px}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.vgroup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;display:grid;gap:8px}
+.vgroup span{display:block;color:var(--mu);font-size:14px}.vbtns{display:flex;flex-wrap:wrap;gap:6px}
+.vstat{font-style:normal;font-size:13px;font-weight:600;color:var(--mu);white-space:nowrap}.vstat.bij{color:var(--acc)}
+.vlink{word-break:break-all;background:var(--chip);padding:10px 12px;border-radius:12px}
+#vq{margin-bottom:10px}
+.athumb{border:0;padding:0}
+/* rijen zonder foto (aanvragen): enkel tekst en knoppen */
+.arow.nt{grid-template-columns:1fr auto auto;border-left-color:var(--acc);padding:10px 12px}
 </style>
 </head>
 <body>
-<header class="appbar" id="gatebar"><div class="wrap ab"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="15" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="9" cy="15" r="1.2" class="f"/><circle cx="12" cy="12" r="1.2" class="f"/></svg></span><div><h1>Spellenkast</h1><p>Je eigen gezelschapsspellen</p></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<header class="appbar" id="gatebar"><div class="wrap ab"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="15" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="9" cy="15" r="1.2" class="f"/><circle cx="12" cy="12" r="1.2" class="f"/></svg></span><div><h1>Shelf &amp; Share</h1><p>Je spellenkast, altijd bij</p></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <div class="gate" id="gate"><section class="qcard"><h2>Even laden…</h2></section></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -36,7 +50,7 @@
    staat in de Firestore-regels (zie FIRESTORE-REGELS.md). */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,collection,arrayUnion,arrayRemove,serverTimestamp,writeBatch} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,collection,arrayUnion,arrayRemove,serverTimestamp,writeBatch,query,where,deleteField} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
 const app=initializeApp({
  apiKey:"AIzaSyBWYx3jvQwDYACSvGYyFFItoJKf5L02L_M",
@@ -49,15 +63,17 @@ const auth=getAuth(app),db=getFirestore(app);
 const ADMIN='games.jitse.firebase@gmail.com';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const gast=new URLSearchParams(location.search).get('k'); // ?k=<id> = kast bekijken als bezoeker
+const P=new URLSearchParams(location.search);
+const gast=P.get('k'); // ?k=<id> = kast bekijken als bezoeker
+const uitnodiging=P.get('g'); // ?g=<id> = uitnodiging voor een vriendengroep
 
 function gate(html){$('gate').innerHTML=`<section class="qcard">${html}</section>`}
 function loginScreen(){
- gate(`<h2>Je eigen spellenkast</h2>
+ gate(`${uitnodiging?'<p class="lentbar">Je bent uitgenodigd in een vriendengroep. Log in om mee te doen.</p>':''}<h2>Je eigen spellenkast</h2>
  <p>Zet je gezelschapsspellen in je eigen kast en laat bezoekers via een QR-code kiezen wat jullie spelen.</p>
  <ul><li>Spellen uit de gedeelde bibliotheek met één tik toevoegen</li><li>"Help me kiezen" met vragen voor je bezoekers</li><li>Bijhouden wat je uitleende</li></ul>
  <button class="btn" id="login"><span class="g">G</span>Inloggen met Google</button>
- <p class="err" id="lerr" role="alert"></p>`);
+ <p class="err" id="lerr" role="alert"></p>${window.langPicker?langPicker():''}`);
  $('login').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}
   catch(e){console.error(e);$('lerr').textContent=e.code==='auth/popup-blocked'?'Je browser blokkeerde het inlogvenster. Sta pop-ups toe en probeer opnieuw.':e.code==='auth/popup-closed-by-user'?'':'Inloggen lukte niet. Probeer het opnieuw.'}};
 }
@@ -113,7 +129,30 @@ async function start(user){
   async setNaam(n){await updateDoc(kref,{naam:n});window.SK.naam=n},
   logout:()=>signOut(auth).then(()=>location.replace(location.pathname)),
   qr(){const box=document.createElement('div');new QRCode(box,{text:guestUrl,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});const c=box.querySelector('canvas');return c?c.toDataURL('image/png'):''},
+  /* ---- vriendengroepen en lenen ---- */
+  uitnodiging,
+  mijnNaam:(user&&user.displayName?user.displayName.split(' ')[0]:'Vriend').slice(0,30),
+  async groepen(){return (await getDocs(query(collection(db,'groepen'),where('leden','array-contains',uid)))).docs.map(d=>({id:d.id,...d.data()}))},
+  async groep(id){const d=await getDoc(doc(db,'groepen',id));return d.exists()?{id:d.id,...d.data()}:null},
+  async maakGroep(naam){const a=new Uint8Array(15);crypto.getRandomValues(a);const id=[...a].map(b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('')+'x';
+   await setDoc(doc(db,'groepen',id),{naam,maker:uid,leden:[uid],namen:{[uid]:window.SK.mijnNaam},t:serverTimestamp()});return id},
+  lidWorden:id=>updateDoc(doc(db,'groepen',id),{leden:arrayUnion(uid),['namen.'+uid]:window.SK.mijnNaam}),
+  verlaat:(id,wie=uid)=>updateDoc(doc(db,'groepen',id),{leden:arrayRemove(wie),['namen.'+wie]:deleteField()}),
+  async kastVan(fuid){const d=await getDoc(doc(db,'kasten',fuid));return d.exists()?d.data():null},
+  spelVan:(c,fuid,weg)=>toGame(c,fuid,null,weg),
+  vraag:(groep,nr,eigenaar,eigenaarNaam)=>addDoc(collection(db,'leningen'),{groep,nr,eigenaar,eigenaarNaam,lener:uid,lenerNaam:window.SK.mijnNaam,status:'gevraagd',t:serverTimestamp()}),
+  async aanvragen(){const q=f=>getDocs(query(collection(db,'leningen'),where(f,'==',uid)));const [a,b]=await Promise.all([q('eigenaar'),q('lener')]);
+   const m=new Map();[...a.docs,...b.docs].forEach(d=>m.set(d.id,{id:d.id,...d.data()}));return [...m.values()]},
+  antwoord:(id,status)=>updateDoc(doc(db,'leningen',id),{status,t2:serverTimestamp()}),
   async meldingen(){return (await getDocs(collection(db,'meldingen'))).docs.map(d=>d.data())},
+  /* Beheerder: populaire spellen uit ../data/bibliotheek.json in de gedeelde bibliotheek zetten (niet in de kast). */
+  async importBieb(){
+   const L=await (await fetch('../data/bibliotheek.json?t='+Date.now(),{cache:'no-store'})).json();
+   const nieuw=L.filter(g=>!byNr.has(g.nr));let n=0;
+   for(let i=0;i<nieuw.length;i+=400){const b=writeBatch(db);
+    for(const g of nieuw.slice(i,i+400)){b.set(doc(db,'games','g'+g.nr),{...g,door:uid,t:serverTimestamp()});n++}
+    await b.commit()}
+   return n},
   /* Beheerder: Jitse zijn lijst uit ../data/games.json in de bibliotheek en zijn kast zetten */
   async importJitse(){
    const L=await (await fetch('../data/games.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -130,7 +169,7 @@ async function start(user){
    return L.length}};
 
  $('gate').remove();$('gatebar').remove();
- const s=document.createElement('script');s.src='app.js?v=1';document.body.appendChild(s);
+ const s=document.createElement('script');s.src='app.js?v=2';s.onload=()=>{const v=document.createElement('script');v.src='vrienden.js?v=2';document.body.appendChild(v)};document.body.appendChild(s);
 }
 
 let started=false;

@@ -10,6 +10,11 @@ Wat ze doen:
   enkel de eigenaar wijzigt. Meer dan 15 spellen kan alleen met een document in `premium/{uid}`.
 - `kasten/{uid}/prive/...`: uitgeleend en foto's, enkel voor de eigenaar.
 - `premium/{uid}`: volledige versie; enkel de beheerder (later de betaalserver) schrijft dit.
+- `groepen/{id}`: vriendengroep. Het id is lang en willekeurig: wie het kent (via de uitnodigingslink),
+  mag de groep zien en lid worden. Enkel wie de volledige versie heeft, mag een groep maken.
+  De maker beheert de leden; elk lid kan zelf vertrekken.
+- `leningen/{id}`: leenaanvraag binnen een groep. Enkel de lener en de eigenaar zien ze.
+  De lener vraagt (status `gevraagd`) of annuleert; de eigenaar antwoordt `ja`, `nee` of `terug`.
 - Beheerder = ingelogd met games.jitse.firebase@gmail.com.
 
 ```
@@ -68,6 +73,48 @@ service cloud.firestore {
       match /prive/{doc=**} {
         allow read, write: if isOwner(uid);
       }
+    }
+
+    // Vriendengroepen
+    match /groepen/{gid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && request.auth.uid in resource.data.leden;
+      allow create: if signedIn() && isPremium(request.auth.uid) && gid.size() >= 16
+        && request.resource.data.maker == request.auth.uid
+        && request.resource.data.leden == [request.auth.uid]
+        && request.resource.data.naam is string && request.resource.data.naam.size() > 0
+        && request.resource.data.naam.size() <= 40;
+      allow update: if signedIn() && request.resource.data.leden.size() <= 30 && (
+        // de maker beheert naam en leden
+        (resource.data.maker == request.auth.uid && request.resource.data.maker == resource.data.maker
+          && request.resource.data.naam is string && request.resource.data.naam.size() <= 40)
+        // lid worden via de uitnodigingslink
+        || (!(request.auth.uid in resource.data.leden)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leden', 'namen'])
+          && request.resource.data.leden.toSet() == resource.data.leden.toSet().union([request.auth.uid].toSet()))
+        // zelf vertrekken
+        || ((request.auth.uid in resource.data.leden)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leden', 'namen'])
+          && request.resource.data.leden.toSet() == resource.data.leden.toSet().difference([request.auth.uid].toSet()))
+      );
+      allow delete: if signedIn() && resource.data.maker == request.auth.uid;
+    }
+
+    // Leenaanvragen binnen een groep
+    match /leningen/{id} {
+      allow read: if signedIn()
+        && (resource.data.eigenaar == request.auth.uid || resource.data.lener == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.lener == request.auth.uid
+        && request.resource.data.eigenaar != request.auth.uid
+        && request.resource.data.status == 'gevraagd'
+        && request.auth.uid in get(/databases/$(database)/documents/groepen/$(request.resource.data.groep)).data.leden
+        && request.resource.data.eigenaar in get(/databases/$(database)/documents/groepen/$(request.resource.data.groep)).data.leden;
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 't2'])
+        && ((resource.data.eigenaar == request.auth.uid && request.resource.data.status in ['ja', 'nee', 'terug'])
+          || (resource.data.lener == request.auth.uid && resource.data.status == 'gevraagd'
+              && request.resource.data.status == 'geannuleerd'));
     }
 
     // Volledige versie

@@ -33,8 +33,8 @@ Verhoog **op drie plaatsen hetzelfde nummer**, anders zien gsm's de oude versie:
 ## Publiceren
 Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft staan).
 
-## Meergebruikersversie (map `app/`, in opbouw)
-Aparte app op https://jitsevanhauwaert.github.io/spellenkast/app/ waarin iedereen met een Google-account een
+## Meergebruikersversie "Shelf & Share" (map `app/`, in opbouw)
+Internationale naam: **Shelf & Share – Board Games**. Aparte app op https://jitsevanhauwaert.github.io/spellenkast/app/ waarin iedereen met een Google-account een
 eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aangepaste kopie van `app.js`,
 `app/index.html` bevat de brug naar Firebase (`window.SK`). De gewone app hierboven blijft ongewijzigd werken.
 - Firebase-project `spellenkast-e8fe4` op account games.jitse.firebase@gmail.com (= beheerder).
@@ -42,8 +42,19 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
 - Beheerder: in "Mijn kast" onderaan "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
 - Doosfoto's uit `img/` tonen enkel in de kast van wie het spel toevoegde; andere gebruikers zien initialen.
 - Pas je `app.js` aan, overweeg dan of `app/app.js` hetzelfde nodig heeft.
+- Vriendengroepen (`app/vrienden.js`): groep maken = volledige versie; vrienden worden lid via de
+  uitnodigingslink `?g=<id>` (gratis). Lenen: vriend vraagt, eigenaar antwoordt Ja/Nee, later "Is terug".
+- Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
+  **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
+  Beschrijvingen en spelregels van spellen worden niet vertaald.
+- Bibliotheek: `data/bibliotheek.json` (147 populaire spellen, eigen beschrijvingen, geen BoardGameGeek-data).
+  Beheerder zet ze in Firebase met "Populaire spellen in de bibliotheek zetten" onderaan Mijn kast.
+  Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – Shelf & Share: vriendengroepen met uitnodigingslink en leenaanvragen, Engels en Frans,
+  147 populaire spellen voor de bibliotheek, naam Shelf & Share (ook in Firebase). Regels bijgewerkt.
+  Open: betalen voor de volledige versie, Play Store.
 - 2026-12-05 – start meergebruikersversie in `app/` (Firebase, Google-login, bibliotheek, limiet 15,
   QR per kast). `sw.js` laat `app/` en Firebase voortaan via het netwerk lopen. Open: betalen voor de
   volledige versie, Play Store.

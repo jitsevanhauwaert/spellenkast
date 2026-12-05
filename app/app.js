@@ -18,11 +18,12 @@ const I={
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
 document.body.insertAdjacentHTML('afterbegin',`
 <header class="appbar"><div class="wrap ab">
- <div class="brand"><span class="logo">${I.dice}</span><div><h1>De spellenkast</h1><p id="sub"></p></div></div>
+ <div class="brand"><span class="logo">${I.dice}</span><div><h1>Shelf &amp; Share</h1><p id="sub"></p></div></div>
 </div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <nav class="tabs" role="tablist" id="tabs">
  <button class="tab" role="tab" id="t-kiezen" aria-selected="true">${I.spark}<span>Help me kiezen</span></button>
  <button class="tab" role="tab" id="t-alle" aria-selected="false">${I.grid}<span>Alle spellen</span></button>
+ <button class="tab" role="tab" id="t-vrienden" aria-selected="false" hidden>${I.users}<span>Vrienden</span><em class="tbadge" id="vbadge" hidden></em></button>
  <button class="tab" role="tab" id="t-beheer" aria-selected="false" hidden>${I.gear}<span>Mijn kast</span></button>
 </nav>
 <div class="wrap">
@@ -44,6 +45,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <div class="grid" id="grid"></div>
  <button class="fab" id="rnd" aria-label="Verras me met een willekeurig spel">${I.dice}<span>Verras me</span></button>
 </main>
+<main id="v-vrienden" hidden></main>
 <main id="v-beheer" hidden>
  <div class="adm-top">
   <button class="btn" id="bieb">+ Uit de bibliotheek</button>
@@ -53,6 +55,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  </div>
  <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
  <p class="adm-note" id="astat"></p>
+ ${window.langPicker?langPicker():''}
  <div id="alist" class="alist"></div>
  <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <button class="lnk" id="logout">Uitloggen</button></p>
  <div id="admin" hidden></div>
@@ -101,7 +104,7 @@ const expsOf=g=>G.filter(x=>x.uitbreidingVan==g.nr);
 let EXP=!!store.get('exp',false);
 const fdate=d=>{try{return new Date(d+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 const lentTxt=g=>(SK.owner?'Uitgeleend aan '+g.uitgeleend:'Nu uitgeleend')+(g.uitgeleendOp?' · sinds '+fdate(g.uitgeleendOp):'');
-function setSub(){$('sub').textContent=`${G.length} spellen · ${SK.naam||'spellenkast'}`}
+function setSub(){$('sub').textContent=`${G.length} spellen · ${SK.naam||'Shelf & Share'}`}
 setSub();
 
 /* ---------- detail sheet ---------- */
@@ -501,23 +504,27 @@ function bieb(){
 $('bieb').onclick=bieb;
 
 /* ---------- tabs ---------- */
-function show(n){const views={kiezen:'v-kiezen',alle:'v-alle',beheer:'v-beheer'};if(n==='beheer'&&$('t-beheer').hidden)n='kiezen';
+function show(n){const views={kiezen:'v-kiezen',alle:'v-alle',vrienden:'v-vrienden',beheer:'v-beheer'};if(!views[n]||$('t-'+n).hidden)n='kiezen';
  for(const [k,id] of Object.entries(views)){$(id).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}
- if(n==='alle')renderAll();if(n==='beheer')renderAdmin();
+ if(n==='alle')renderAll();if(n==='beheer')renderAdmin();if(n==='vrienden'&&window.renderVrienden)window.renderVrienden();
  try{history.replaceState(null,'','#'+n)}catch(e){}}
-$('t-kiezen').onclick=()=>show('kiezen');$('t-alle').onclick=()=>show('alle');$('t-beheer').onclick=()=>show('beheer');
+$('t-kiezen').onclick=()=>show('kiezen');$('t-alle').onclick=()=>show('alle');$('t-beheer').onclick=()=>show('beheer');$('t-vrienden').onclick=()=>show('vrienden');
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'kiezen'));
 renderQ();show(['alle','beheer'].includes(location.hash.slice(1))?location.hash.slice(1):'kiezen');
 
 /* ---------- eigenaar, QR-code en beheer ---------- */
 if(SK.owner){$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
  let nt;$('kname').oninput=e=>{clearTimeout(nt);nt=setTimeout(async()=>{try{await SK.setNaam(e.target.value.trim());setSub()}catch(_){toast('Naam bewaren lukte niet.')}},600)}}
-if(location.hash==='#beheer'&&SK.owner)show('beheer');
+if(SK.owner)$('t-vrienden').hidden=false;
+if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.slice(1));
+/* voor vrienden.js */
+window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,renderAdmin,renderAll,setSub};
 $('showqr').onclick=()=>{$('qrimg').src=SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
 $('logout').onclick=()=>SK.logout();
 if(SK.admin){const a=$('admin');a.hidden=false;
- a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
+ a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="impb">Populaire spellen in de bibliotheek zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
  $('imp').onclick=async()=>{if(busy)return;busy=true;$('imp').textContent='Bezig met importeren…';try{const n=await SK.importJitse();toast(n+' spellen geïmporteerd. De app laadt opnieuw.');setTimeout(()=>location.reload(),1500)}catch(e){console.error(e);$('imp').textContent='Importeren lukte niet: '+(e.message||e)}finally{busy=false}};
+ $('impb').onclick=async()=>{if(busy)return;busy=true;$('impb').textContent='Bezig…';try{const n=await SK.importBieb();$('impb').textContent=n?n+' spellen toegevoegd aan de bibliotheek.':'Alles stond er al in.'}catch(e){console.error(e);$('impb').textContent='Lukte niet: '+(e.message||e)}finally{busy=false}};
  $('mld').onclick=async()=>{const L=await SK.meldingen();$('mlist').innerHTML=L.length?L.map(m=>`<p class="adm-note"><b>${esc((SK.CAT.find(x=>x.nr===m.nr)||{}).naam||m.nr)}</b>: ${esc(m.tekst)}</p>`).join(''):'<p class="adm-note">Geen meldingen.</p>'}}
 }
