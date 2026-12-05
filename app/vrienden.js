@@ -158,7 +158,7 @@ async function zetUit(nr,wie){
 function nieuweGroep(){
  if(!SK.prem){openSheet('#e8590c',`<div class="ef"><h2 id="sh-t">Volledige versie nodig</h2>
   <p>Een vriendengroep maken kan met de volledige versie van Shelf & Share. Word je uitgenodigd door een vriend, dan doe je gratis mee.</p>
-  <div class="close erow"><button class="btn" id="vok">Oké</button></div></div>`);$('vok').onclick=close;return}
+  <div class="close erow"><button class="btn sec" id="vok">Sluiten</button><button class="btn" id="vfull">Volledige versie</button></div></div>`);$('vok').onclick=close;$('vfull').onclick=()=>window.PAY&&PAY.toon();return}
  openSheet('#e8590c',`<form class="ef" id="vf"><h2 id="sh-t">Nieuwe groep</h2>
  <label>Naam van de groep<input name="n" maxlength="40" required placeholder="bv. Spelavond vrienden"></label>
  <p class="err" id="eerr" role="alert"></p>

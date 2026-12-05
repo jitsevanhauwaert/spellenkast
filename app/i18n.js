@@ -133,6 +133,21 @@ const W=[
 ["Enkel mijn spellen","Only my games","Seulement mes jeux"],["Lenen","Borrowing","Prêts"],["Niets uitgeleend en niets geleend.","Nothing lent out or borrowed.","Rien de prêté ni d'emprunté."],
 ["Tip: in Alle spellen en Help me kiezen kan je ook de spellen van je vrienden meenemen.","Tip: in All games and Help me choose you can include your friends' games too.","Astuce : dans Tous les jeux et Aide-moi à choisir, tu peux inclure les jeux de tes amis."],
 ["Herinneren","Remind","Rappeler"],["Zonder datum","No date","Sans date"],["Uitlenen","Lend","Prêter"],["Terugbrengen tegen","Return by","À rendre pour le"],["1 dag te laat","1 day late","1 jour de retard"],
+// volledige versie / betalen
+["Volledige versie","Full version","Version complète"],["De gratis versie houdt 15 spellen bij.","The free version holds 15 games.","La version gratuite contient 15 jeux."],
+["Onbeperkt spellen in je kast (gratis: 15)","Unlimited games on your shelf (free: 15)","Jeux illimités dans ton armoire (gratuit : 15)"],
+["Vriendengroepen maken en vrienden uitnodigen","Create friends groups and invite friends","Créer des groupes d'amis et inviter des amis"],
+["Eenmalig betalen, geen abonnement","Pay once, no subscription","Paiement unique, sans abonnement"],
+["Aankoop herstellen","Restore purchase","Restaurer l'achat"],["Kopen","Buy","Acheter"],
+["De volledige versie komt binnenkort.","The full version is coming soon.","La version complète arrive bientôt."],
+["Kopen kan in de Android-app van Shelf & Share uit de Play Store. Log daar in met hetzelfde Google-account: je volledige versie werkt daarna ook hier.","You can buy it in the Shelf & Share Android app from the Play Store. Sign in there with the same Google account: your full version will then work here too.","L'achat se fait dans l'app Android Shelf & Share du Play Store. Connecte-toi avec le même compte Google : ta version complète fonctionnera ensuite aussi ici."],
+["Naar de Play Store","Go to the Play Store","Vers le Play Store"],
+["Bedankt! Je hebt nu de volledige versie.","Thank you! You now have the full version.","Merci ! Tu as maintenant la version complète."],
+["Deze aankoop hoort al bij een ander account.","This purchase already belongs to another account.","Cet achat appartient déjà à un autre compte."],
+["Kopen lukte niet. Je betaalde niets, of je aankoop wordt bij de volgende start hersteld.","Buying failed. You were not charged, or your purchase will be restored on the next start.","L'achat a échoué. Tu n'as rien payé, ou ton achat sera restauré au prochain démarrage."],
+["Geen aankoop gevonden op dit Google-account.","No purchase found on this Google account.","Aucun achat trouvé sur ce compte Google."],
+["Herstellen lukte niet. Probeer het later opnieuw.","Restoring failed. Please try again later.","La restauration a échoué. Réessaie plus tard."],
+["Je hebt de volledige versie al.","You already have the full version.","Tu as déjà la version complète."],
 ];
 const D=new Map(W.map(r=>[r[0],E?r[1]:r[2]]));
 const tr=s=>D.has(s)?D.get(s):null;

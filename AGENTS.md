@@ -50,11 +50,18 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
 - Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
   **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
   Beschrijvingen en spelregels van spellen worden niet vertaald.
+- Betalen (`app/betalen.js` + `server/`): volledige versie via Google Play Billing (Digital Goods API, alleen in
+  de Android-app). Een Cloudflare Worker (`server/worker.js`) controleert de aankoop en schrijft `premium/{uid}`;
+  de app zelf nooit. Instellen: zie `server/LEESMIJ.md`. Zolang `PAY_URL` leeg is, zegt de app "komt binnenkort".
 - Bibliotheek: `data/bibliotheek.json` (147 populaire spellen, eigen beschrijvingen, geen BoardGameGeek-data).
   Beheerder zet ze in Firebase met "Populaire spellen in de bibliotheek zetten" onderaan Mijn kast.
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – betalen voor de volledige versie gebouwd: scherm "Volledige versie" (knop in Mijn kast, bij de
+  grens van 15 en bij groep maken), kopen/herstellen via Google Play, controle-server `server/worker.js`
+  (getest met nagebootste Google/Firebase). Open: product `volledige_versie` in Play Console, serviceaccount,
+  Cloudflare-account, `PAY_URL` invullen. Nog niet op main.
 - 2026-12-05 – Android-pakket (TWA) gemaakt met PWABuilder: package `io.github.jitsevanhauwaert.shelfshare`,
   Google Play billing aan, nieuwe sleutel (alias `shelfshare`). De zip met `.aab`, `.apk`, `signing.keystore`
   en wachtwoord staat alleen bij Jitse (Downloads) – NOOIT in een repo zetten. `assetlinks.json` staat in de

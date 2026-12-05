@@ -55,7 +55,7 @@ document.body.insertAdjacentHTML('afterbegin',`
   <input class="search" id="aq" type="search" placeholder="Zoek in de lijst…" aria-label="Zoek in de beheerlijst">
  </div>
  <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
- <p class="adm-note" id="astat"></p>
+ <p class="adm-note"><span id="astat"></span> <button class="lnk" id="fullv" hidden>Volledige versie</button></p>
  ${window.langPicker?langPicker():''}
  <div id="alist" class="alist"></div>
  <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
@@ -328,6 +328,7 @@ function renderAdmin(){
  const q=($('aq').value||'').toLowerCase();
  const L=OWN().filter(g=>!q||g.naam.toLowerCase().includes(q));
  $('astat').textContent=SK.prem?`${OWN().length} spellen in je kast.`:`${OWN().length} van ${FREE} gratis plaatsen gebruikt.`;
+ {const f=$('fullv');if(f){f.hidden=!!SK.prem;f.onclick=()=>window.PAY&&PAY.toon()}}
  $('alist').innerHTML=L.map(g=>{
   const base=baseOf(g);
   const meta=lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:base?`Uitbreiding van ${esc(base.naam)}`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`;
@@ -480,7 +481,8 @@ async function save(NG,msg){
   }
  }catch(e){
   busy=false;lock(false);
-  const t=e&&e.limit?`De gratis versie houdt ${FREE} spellen bij. De volledige versie komt eraan.`:!navigator.onLine?'Je bent offline. Opslaan lukt pas met internet.':'Opslaan lukte niet. Probeer het zo meteen opnieuw.';
+  if(e&&e.limit&&window.PAY){PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);return}
+  const t=e&&e.limit?`De gratis versie houdt ${FREE} spellen bij.`:!navigator.onLine?'Je bent offline. Opslaan lukt pas met internet.':'Opslaan lukte niet. Probeer het zo meteen opnieuw.';
   console.error(e);if(err)err.textContent=t;else toast(t);return}
  busy=false;lock(false);
  G.length=0;G.push(...NG);sortG();
@@ -491,7 +493,7 @@ async function save(NG,msg){
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=m[0];m[0]=i;for(let j=1;j<=b.length;j++){const t=m[j];m[j]=Math.min(m[j]+1,m[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return m[b.length]}
 async function addFromCat(nr){
- if(busy)return;if(!SK.prem&&OWN().length>=FREE){toast(`De gratis versie houdt ${FREE} spellen bij. De volledige versie komt eraan.`);return}
+ if(busy)return;if(!SK.prem&&OWN().length>=FREE){if(window.PAY)PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);else toast(`De gratis versie houdt ${FREE} spellen bij.`);return}
  const c=SK.CAT.find(x=>x.nr===nr);if(!c)return;busy=true;
  try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();setSub();renderAdmin();close();toast(`${c.naam} staat in je kast.`)}
  catch(e){console.error(e);toast('Toevoegen lukte niet. Probeer het opnieuw.')}finally{busy=false}}

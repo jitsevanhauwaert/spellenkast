@@ -1,0 +1,12 @@
+name = "shelfshare-betalen"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROJECT_ID = "spellenkast-e8fe4"
+PACKAGE = "io.github.jitsevanhauwaert.shelfshare"
+ORIGIN = "https://jitsevanhauwaert.github.io"
+
+# Geheimen NIET hier zetten. In het Cloudflare-dashboard (Worker → Settings → Variables and Secrets):
+#   SA_EMAIL  (type Secret)
+#   SA_KEY    (type Secret)
