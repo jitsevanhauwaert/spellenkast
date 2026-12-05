@@ -22,7 +22,7 @@ const W=[
 ["Sluiten","Close","Fermer"],["Annuleren","Cancel","Annuler"],["Opslaan","Save","Enregistrer"],["Opslaan…","Saving…","Enregistrement…"],["Verwijderen","Remove","Supprimer"],
 ["Opnieuw","Try again","Réessayer"],["Oké","OK","OK"],["Nee","No","Non"],["Ja","Yes","Oui"],["Terug","Returned","Rendu"],["Toevoegen","Add","Ajouter"],["Maken","Create","Créer"],
 ["Bezig…","Working…","En cours…"],["Laden…","Loading…","Chargement…"],["Even laden…","Loading…","Chargement…"],["Kopiëren","Copy","Copier"],["Delen","Share","Partager"],
-["Zeker? Tik nog eens","Sure? Tap again","Sûr ? Appuie encore"],["Uitloggen","Log out","Se déconnecter"],["Filters","Filters","Filtres"],["Filters wissen","Clear filters","Effacer les filtres"],
+["Zeker? Tik nog eens","Sure? Tap again","Sûr ? Appuie encore"],["Uitloggen","Log out","Se déconnecter"],["Ingelogd als","Signed in as","Connecté en tant que"],["Filters","Filters","Filtres"],["Filters wissen","Clear filters","Effacer les filtres"],
 ["Verras me","Surprise me","Surprends-moi"],["Verras me met een willekeurig spel","Surprise me with a random game","Surprends-moi avec un jeu au hasard"],
 ["alle","all","tous"],["minuten","minutes","minutes"],["spelers","players","joueurs"],["leeftijd","age","âge"],
 // inlogscherm
