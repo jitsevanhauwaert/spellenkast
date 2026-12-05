@@ -55,9 +55,12 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – Play Store voorbereid: app/manifest.webmanifest (installeerbaar), app/privacy.html (NL/EN/FR),
+  "Account verwijderen" onderaan Mijn kast (verplicht voor Play), winkelteksten in PLAYSTORE.md.
+  Open: Jitse maakt Play Console-account; daarna pakket via PWABuilder, assetlinks, gesloten test (12 testers, 14 dagen).
 - 2026-12-05 – Mijn kast: bovenaan 'Ingelogd als … · Uitloggen'; Google vraagt bij inloggen altijd welk account.
 - 2026-12-05 – delen makkelijker: vriendenspellen in Alle spellen en Help me kiezen (eigenaar + leenknop),
-  leenoverzicht met terugbrengdatum en herinnering. Regel: `tot` mag bij antwoord. Nog niet op main.
+  leenoverzicht met terugbrengdatum en herinnering. Regel: `tot` mag bij antwoord.
 - 2026-12-05 – Shelf & Share: vriendengroepen met uitnodigingslink en leenaanvragen, Engels en Frans,
   147 populaire spellen voor de bibliotheek, naam Shelf & Share (ook in Firebase). Regels bijgewerkt.
   Open: betalen voor de volledige versie, Play Store.

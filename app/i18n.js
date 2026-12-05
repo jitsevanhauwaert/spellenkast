@@ -22,7 +22,10 @@ const W=[
 ["Sluiten","Close","Fermer"],["Annuleren","Cancel","Annuler"],["Opslaan","Save","Enregistrer"],["Opslaan…","Saving…","Enregistrement…"],["Verwijderen","Remove","Supprimer"],
 ["Opnieuw","Try again","Réessayer"],["Oké","OK","OK"],["Nee","No","Non"],["Ja","Yes","Oui"],["Terug","Returned","Rendu"],["Toevoegen","Add","Ajouter"],["Maken","Create","Créer"],
 ["Bezig…","Working…","En cours…"],["Laden…","Loading…","Chargement…"],["Even laden…","Loading…","Chargement…"],["Kopiëren","Copy","Copier"],["Delen","Share","Partager"],
-["Zeker? Tik nog eens","Sure? Tap again","Sûr ? Appuie encore"],["Uitloggen","Log out","Se déconnecter"],["Ingelogd als","Signed in as","Connecté en tant que"],["Filters","Filters","Filtres"],["Filters wissen","Clear filters","Effacer les filtres"],
+["Zeker? Tik nog eens","Sure? Tap again","Sûr ? Appuie encore"],["Uitloggen","Log out","Se déconnecter"],["Ingelogd als","Signed in as","Connecté en tant que"],
+["Account verwijderen","Delete account","Supprimer le compte"],["Definitief verwijderen","Delete permanently","Supprimer définitivement"],["Privacy","Privacy","Confidentialité"],
+["Je kast, je uitleenlijst, je foto's en je plaats in vriendengroepen worden definitief gewist. Spellen die je aan de gedeelde bibliotheek toevoegde, blijven daar staan, zonder je naam. Dit kan je niet ongedaan maken.","Your shelf, your lending list, your photos and your place in friends groups will be permanently erased. Games you added to the shared library stay there, without your name. This cannot be undone.","Ton armoire, ta liste de prêts, tes photos et ta place dans les groupes d'amis seront définitivement effacées. Les jeux que tu as ajoutés à la bibliothèque partagée y restent, sans ton nom. C'est irréversible."],
+["Bezig met verwijderen…","Deleting…","Suppression…"],["Verwijderen lukte niet. Probeer het opnieuw.","Deleting failed. Please try again.","La suppression a échoué. Réessaie."],["Filters","Filters","Filtres"],["Filters wissen","Clear filters","Effacer les filtres"],
 ["Verras me","Surprise me","Surprends-moi"],["Verras me met een willekeurig spel","Surprise me with a random game","Surprends-moi avec un jeu au hasard"],
 ["alle","all","tous"],["minuten","minutes","minutes"],["spelers","players","joueurs"],["leeftijd","age","âge"],
 // inlogscherm

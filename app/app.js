@@ -58,7 +58,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <p class="adm-note" id="astat"></p>
  ${window.langPicker?langPicker():''}
  <div id="alist" class="alist"></div>
- <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button></p>
+ <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
  <div id="admin" hidden></div>
 </main>
 </div>
@@ -526,7 +526,16 @@ if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.
 window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent};
 $('showqr').onclick=()=>{$('qrimg').src=SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
-$('logout2').onclick=()=>SK.logout();$('acctmail').textContent=SK.email||'';
+$('logout2').onclick=()=>SK.logout();
+$('delacct').onclick=()=>{
+ openSheet('#b42318',`<div class="ef"><h2 id="sh-t">Account verwijderen</h2>
+ <p>Je kast, je uitleenlijst, je foto's en je plaats in vriendengroepen worden definitief gewist. Spellen die je aan de gedeelde bibliotheek toevoegde, blijven daar staan, zonder je naam. Dit kan je niet ongedaan maken.</p>
+ <p class="err" id="eerr" role="alert"></p>
+ <div class="close erow"><button class="btn sec" id="dcan">Annuleren</button><button class="btn danger" id="dok">Definitief verwijderen</button></div></div>`);
+ $('dcan').onclick=close;
+ $('dok').onclick=async()=>{const b=$('dok');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Zeker? Tik nog eens';return}
+  busy=true;b.disabled=true;$('eerr').textContent='Bezig met verwijderen…';
+  try{await SK.verwijderAccount()}catch(e){console.error(e);busy=false;b.disabled=false;$('eerr').textContent='Verwijderen lukte niet. Probeer het opnieuw.'}}};$('acctmail').textContent=SK.email||'';
 if(SK.admin){const a=$('admin');a.hidden=false;
  a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="impb">Populaire spellen in de bibliotheek zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
  $('imp').onclick=async()=>{if(busy)return;busy=true;$('imp').textContent='Bezig met importeren…';try{const n=await SK.importJitse();toast(n+' spellen geïmporteerd. De app laadt opnieuw.');setTimeout(()=>location.reload(),1500)}catch(e){console.error(e);$('imp').textContent='Importeren lukte niet: '+(e.message||e)}finally{busy=false}};

@@ -7,6 +7,10 @@
 <meta name="description" content="Je eigen spellenkast: bewaar je gezelschapsspellen en laat bezoekers kiezen via een QR-code.">
 <meta name="theme-color" content="#1b1d22">
 <link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shelf &amp; Share">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -56,8 +60,8 @@
    De gegevens hieronder zijn geen geheim: ze zitten in elke Firebase-webapp. De beveiliging
    staat in de Firestore-regels (zie FIRESTORE-REGELS.md). */
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
-import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
-import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,collection,arrayUnion,arrayRemove,serverTimestamp,writeBatch,query,where,deleteField} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,deleteUser,reauthenticateWithPopup} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,collection,arrayUnion,arrayRemove,serverTimestamp,writeBatch,query,where,deleteField,deleteDoc} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
 
 const app=initializeApp({
  apiKey:"AIzaSyBWYx3jvQwDYACSvGYyFFItoJKf5L02L_M",
@@ -135,6 +139,23 @@ async function start(user){
   melding:(nr,tekst)=>addDoc(collection(db,'meldingen'),{nr,tekst,door:uid,t:serverTimestamp()}),
   async setNaam(n){await updateDoc(kref,{naam:n});window.SK.naam=n},
   logout:()=>signOut(auth).then(()=>location.replace(location.pathname)),
+  /* Account verwijderen (verplicht voor de Play Store): kast, privégegevens, groepen en de login zelf.
+     Spellen die je aan de gedeelde bibliotheek toevoegde, blijven daar staan (zonder je naam). */
+  async verwijderAccount(){
+   /* eerst opnieuw bevestigen met Google: verwijderen mag enkel kort na het inloggen */
+   const pr=new GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
+   await reauthenticateWithPopup(auth.currentUser,pr);
+   for(const d of (await getDocs(collection(db,'kasten',uid,'prive'))).docs)await deleteDoc(d.ref);
+   for(const g of (await getDocs(query(collection(db,'groepen'),where('leden','array-contains',uid)))).docs){
+    const x=g.data();
+    if(x.maker===uid&&x.leden.length===1)await deleteDoc(g.ref);
+    else await updateDoc(g.ref,{leden:arrayRemove(uid),['namen.'+uid]:deleteField()})}
+   for(const r of (await getDocs(query(collection(db,'leningen'),where('lener','==',uid)))).docs)
+    if(r.data().status==='gevraagd')await updateDoc(r.ref,{status:'geannuleerd',t2:serverTimestamp()});
+   await deleteDoc(kref);
+   try{await deleteDoc(doc(db,'premium',uid))}catch(e){} // enkel de beheerder mag dit; anders blijft het staan zonder kast
+   await deleteUser(auth.currentUser);
+   location.replace(location.pathname)},
   qr(){const box=document.createElement('div');new QRCode(box,{text:guestUrl,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});const c=box.querySelector('canvas');return c?c.toDataURL('image/png'):''},
   /* ---- vriendengroepen en lenen ---- */
   uitnodiging,
@@ -177,7 +198,7 @@ async function start(user){
    return L.length}};
 
  $('gate').remove();$('gatebar').remove();
- const s=document.createElement('script');s.src='app.js?v=4';s.onload=()=>{const v=document.createElement('script');v.src='vrienden.js?v=3';document.body.appendChild(v)};document.body.appendChild(s);
+ const s=document.createElement('script');s.src='app.js?v=5';s.onload=()=>{const v=document.createElement('script');v.src='vrienden.js?v=3';document.body.appendChild(v)};document.body.appendChild(s);
 }
 
 let started=false;
