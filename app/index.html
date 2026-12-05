@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spellenkast</title>
+<meta name="description" content="Je eigen spellenkast: bewaar je gezelschapsspellen en laat bezoekers kiezen via een QR-code.">
+<meta name="theme-color" content="#1b1d22">
+<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../app.css?v=13">
+<style>
+/* Extra's bovenop de gewone look (../app.css): inlogscherm en naam van de kast. */
+.gate{max-width:560px;margin:28px auto;padding:0 max(4vw,14px)}
+.gate .qcard p{color:var(--mu)}
+.gate .btn{display:inline-flex;align-items:center;gap:10px}
+.gate .g{width:22px;height:22px;background:#fff;border-radius:50%;display:grid;place-items:center;color:#4285f4;font-weight:700;font-size:14px}
+.gate ul{padding-left:20px;margin:10px 0 18px}.gate li{margin-bottom:4px}
+.adm-name{display:grid;gap:4px;font-weight:600;font-size:14px;margin:12px 0 4px}
+.adm-name input{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:16px;color:inherit}
+#admin{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+#admin h3{font-size:20px}
+</style>
+</head>
+<body>
+<header class="appbar" id="gatebar"><div class="wrap ab"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="15" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="9" cy="15" r="1.2" class="f"/><circle cx="12" cy="12" r="1.2" class="f"/></svg></span><div><h1>Spellenkast</h1><p>Je eigen gezelschapsspellen</p></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<div class="gate" id="gate"><section class="qcard"><h2>Even laden…</h2></section></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module">
+/* Brug naar Firebase: inloggen met Google, de kast en de gedeelde bibliotheek.
+   Pas als alles geladen is, starten we app.js (dezelfde app als de gewone spellenkast).
+   De gegevens hieronder zijn geen geheim: ze zitten in elke Firebase-webapp. De beveiliging
+   staat in de Firestore-regels (zie FIRESTORE-REGELS.md). */
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
+import {getFirestore,doc,getDoc,getDocs,setDoc,updateDoc,addDoc,collection,arrayUnion,arrayRemove,serverTimestamp,writeBatch} from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js';
+
+const app=initializeApp({
+ apiKey:"AIzaSyBWYx3jvQwDYACSvGYyFFItoJKf5L02L_M",
+ authDomain:"spellenkast-e8fe4.firebaseapp.com",
+ projectId:"spellenkast-e8fe4",
+ storageBucket:"spellenkast-e8fe4.firebasestorage.app",
+ messagingSenderId:"224119221153",
+ appId:"1:224119221153:web:7a0602e39b1b13417739e0"});
+const auth=getAuth(app),db=getFirestore(app);
+const ADMIN='games.jitse.firebase@gmail.com';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const gast=new URLSearchParams(location.search).get('k'); // ?k=<id> = kast bekijken als bezoeker
+
+function gate(html){$('gate').innerHTML=`<section class="qcard">${html}</section>`}
+function loginScreen(){
+ gate(`<h2>Je eigen spellenkast</h2>
+ <p>Zet je gezelschapsspellen in je eigen kast en laat bezoekers via een QR-code kiezen wat jullie spelen.</p>
+ <ul><li>Spellen uit de gedeelde bibliotheek met één tik toevoegen</li><li>"Help me kiezen" met vragen voor je bezoekers</li><li>Bijhouden wat je uitleende</li></ul>
+ <button class="btn" id="login"><span class="g">G</span>Inloggen met Google</button>
+ <p class="err" id="lerr" role="alert"></p>`);
+ $('login').onclick=async()=>{$('lerr').textContent='';try{await signInWithPopup(auth,new GoogleAuthProvider())}
+  catch(e){console.error(e);$('lerr').textContent=e.code==='auth/popup-blocked'?'Je browser blokkeerde het inlogvenster. Sta pop-ups toe en probeer opnieuw.':e.code==='auth/popup-closed-by-user'?'':'Inloggen lukte niet. Probeer het opnieuw.'}};
+}
+
+/* bibliotheek-spel -> spel zoals app.js het kent */
+const LOCALIMG={};
+function toGame(c,eigenaar,prive,weg){
+ const g={...c};delete g.door;delete g.t;
+ /* doosfoto's uit de map img/ tonen we alleen in de kast van wie het spel toevoegde */
+ g.img=(typeof c.img==='string'&&/^img\/[\w.-]+$/.test(c.img)&&c.door===eigenaar)?'../'+c.img:'';
+ if(prive){const p=(prive.items||{})[c.nr];if(p&&p.u){g.uitgeleend=p.u;g.uitgeleendOp=p.op||''}
+  if(prive.fotos&&prive.fotos[c.nr]){LOCALIMG['foto:'+c.nr]=prive.fotos[c.nr];g.img='foto:'+c.nr}}
+ else if(weg&&weg.includes(c.nr))g.uitgeleend='ja';
+ return g;
+}
+
+async function start(user){
+ gate('<h2>Je kast wordt geladen…</h2>');
+ const CAT=(await getDocs(collection(db,'games'))).docs.map(d=>d.data());
+ const byNr=new Map(CAT.map(c=>[c.nr,c]));
+ const uid=gast||user.uid, owner=!!user&&user.uid===uid;
+ const kref=doc(db,'kasten',uid);
+ let ks=await getDoc(kref),kast;
+ if(!ks.exists()){
+  if(!owner){gate('<h2>Deze kast bestaat niet (meer)</h2><p>Vraag de eigenaar om een nieuwe QR-code.</p>');return}
+  kast={naam:user.displayName?('Kast van '+user.displayName.split(' ')[0]).slice(0,60):'',spellen:[],weg:[]};await setDoc(kref,kast);
+ }else kast=ks.data();
+ let prive=null,prem=false;
+ if(owner){
+  prive={items:{},fotos:{}};
+  for(const d of (await getDocs(collection(db,'kasten',uid,'prive'))).docs){
+   if(d.id==='data')prive.items=d.data().items||{};else if(d.id.startsWith('f_'))prive.fotos[Number(d.id.slice(2))]=d.data().f}
+  try{prem=(await getDoc(doc(db,'premium',uid))).exists()}catch(e){}
+ }
+ const admin=owner&&user.email===ADMIN&&user.emailVerified;
+ const G=(kast.spellen||[]).map(nr=>byNr.get(nr)).filter(Boolean).map(c=>toGame(c,uid,prive,kast.weg||[]));
+ G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
+ const guestUrl=location.origin+location.pathname+'?k='+uid;
+ const pdoc=()=>doc(db,'kasten',uid,'prive','data');
+
+ window.__G=G;window.__LOCALIMG=LOCALIMG;
+ window.SK={owner,admin,prem,uid,naam:kast.naam||'',CAT,guestUrl,
+  toGame:c=>toGame(c,uid,prive,kast.weg||[]),
+  newNr:()=>Date.now(),
+  canEdit:nr=>admin||(byNr.get(nr)||{}).door===uid,
+  addNrs:nrs=>updateDoc(kref,{spellen:arrayUnion(...nrs)}),
+  removeNr:nr=>updateDoc(kref,{spellen:arrayRemove(nr),weg:arrayRemove(nr)}),
+  async createGame(c,nr){const d={...c,nr,beschrijving:c.beschrijving||'',door:uid,t:serverTimestamp()};await setDoc(doc(db,'games','g'+nr),d);CAT.push(d);byNr.set(nr,d)},
+  async updateGame(c,nr){await updateDoc(doc(db,'games','g'+nr),c);Object.assign(byNr.get(nr)||{},c)},
+  async setLent(nr,u,op){await setDoc(pdoc(),{items:{[nr]:{u,op}}},{merge:true});await updateDoc(kref,{weg:u?arrayUnion(nr):arrayRemove(nr)})},
+  setFoto:(nr,f)=>setDoc(doc(db,'kasten',uid,'prive','f_'+nr),{f}),
+  melding:(nr,tekst)=>addDoc(collection(db,'meldingen'),{nr,tekst,door:uid,t:serverTimestamp()}),
+  async setNaam(n){await updateDoc(kref,{naam:n});window.SK.naam=n},
+  logout:()=>signOut(auth).then(()=>location.replace(location.pathname)),
+  qr(){const box=document.createElement('div');new QRCode(box,{text:guestUrl,width:512,height:512,correctLevel:QRCode.CorrectLevel.M});const c=box.querySelector('canvas');return c?c.toDataURL('image/png'):''},
+  async meldingen(){return (await getDocs(collection(db,'meldingen'))).docs.map(d=>d.data())},
+  /* Beheerder: Jitse zijn lijst uit ../data/games.json in de bibliotheek en zijn kast zetten */
+  async importJitse(){
+   const L=await (await fetch('../data/games.json?t='+Date.now(),{cache:'no-store'})).json();
+   await setDoc(doc(db,'premium',uid),{t:serverTimestamp(),door:'import'});
+   const b=writeBatch(db),items={},weg=[];
+   for(const g of L){
+    const {_t,uitgeleend,uitgeleendOp,...c}=g;c.beschrijving=c.beschrijving||'';
+    b.set(doc(db,'games','g'+g.nr),{...c,door:uid,t:serverTimestamp()});
+    if(uitgeleend&&String(uitgeleend).trim()){items[g.nr]={u:String(uitgeleend),op:uitgeleendOp||''};weg.push(g.nr)}
+   }
+   await b.commit();
+   await setDoc(kref,{naam:kast.naam||'Kast van Jitse',spellen:L.map(g=>g.nr),weg},{merge:true});
+   await setDoc(pdoc(),{items},{merge:true});
+   return L.length}};
+
+ $('gate').remove();$('gatebar').remove();
+ const s=document.createElement('script');s.src='app.js?v=1';document.body.appendChild(s);
+}
+
+let started=false;
+onAuthStateChanged(auth,user=>{
+ if(started)return;
+ if(!user&&!gast){loginScreen();return}
+ started=true;
+ start(user).catch(e=>{console.error(e);gate('<h2>Laden lukte niet</h2><p>Controleer je internet en probeer opnieuw.</p><button class="btn" onclick="location.reload()">Opnieuw</button>')});
+});
+</script>
+</body>
+</html>

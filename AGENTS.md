@@ -33,7 +33,20 @@ Verhoog **op drie plaatsen hetzelfde nummer**, anders zien gsm's de oude versie:
 ## Publiceren
 Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft staan).
 
+## Meergebruikersversie (map `app/`, in opbouw)
+Aparte app op https://jitsevanhauwaert.github.io/spellenkast/app/ waarin iedereen met een Google-account een
+eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aangepaste kopie van `app.js`,
+`app/index.html` bevat de brug naar Firebase (`window.SK`). De gewone app hierboven blijft ongewijzigd werken.
+- Firebase-project `spellenkast-e8fe4` op account games.jitse.firebase@gmail.com (= beheerder).
+- Regels: zie `FIRESTORE-REGELS.md`. Gratis = max. 15 spellen; `premium/{uid}` geeft onbeperkt.
+- Beheerder: in "Mijn kast" onderaan "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
+- Doosfoto's uit `img/` tonen enkel in de kast van wie het spel toevoegde; andere gebruikers zien initialen.
+- Pas je `app.js` aan, overweeg dan of `app/app.js` hetzelfde nodig heeft.
+
 ## Logboek
+- 2026-12-05 – start meergebruikersversie in `app/` (Firebase, Google-login, bibliotheek, limiet 15,
+  QR per kast). `sw.js` laat `app/` en Firebase voortaan via het netwerk lopen. Open: betalen voor de
+  volledige versie, Play Store.
 - 2026-12-04 – foto's uit beheer krijgen dezelfde studiolook als de vaste doosfoto's: 600×600,
   wazige donkere achtergrond, schaduw en een zachte weerspiegeling onder de doos. Versie 13.
 - 2026-12-04 – zoeken kijkt ook in mechanismen en beschrijving; "gespeeld" markeren (op het toestel
