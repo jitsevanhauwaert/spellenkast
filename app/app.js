@@ -58,7 +58,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <p class="adm-note" id="astat"></p>
  ${window.langPicker?langPicker():''}
  <div id="alist" class="alist"></div>
- <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <button class="lnk" id="logout">Uitloggen</button></p>
+ <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button></p>
  <div id="admin" hidden></div>
 </main>
 </div>
@@ -526,7 +526,7 @@ if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.
 window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent};
 $('showqr').onclick=()=>{$('qrimg').src=SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
-$('logout').onclick=()=>SK.logout();$('logout2').onclick=()=>SK.logout();$('acctmail').textContent=SK.email||'';
+$('logout2').onclick=()=>SK.logout();$('acctmail').textContent=SK.email||'';
 if(SK.admin){const a=$('admin');a.hidden=false;
  a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="impb">Populaire spellen in de bibliotheek zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
  $('imp').onclick=async()=>{if(busy)return;busy=true;$('imp').textContent='Bezig met importeren…';try{const n=await SK.importJitse();toast(n+' spellen geïmporteerd. De app laadt opnieuw.');setTimeout(()=>location.reload(),1500)}catch(e){console.error(e);$('imp').textContent='Importeren lukte niet: '+(e.message||e)}finally{busy=false}};
