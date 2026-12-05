@@ -55,6 +55,11 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-05 – Android-pakket (TWA) gemaakt met PWABuilder: package `io.github.jitsevanhauwaert.shelfshare`,
+  Google Play billing aan, nieuwe sleutel (alias `shelfshare`). De zip met `.aab`, `.apk`, `signing.keystore`
+  en wachtwoord staat alleen bij Jitse (Downloads) – NOOIT in een repo zetten. `assetlinks.json` staat in de
+  aparte repo `jitsevanhauwaert.github.io` op `/.well-known/assetlinks.json` (met `.nojekyll`). Na de eerste
+  upload in de Play Console de vingerafdruk van Play App Signing daaraan toevoegen.
 - 2026-12-05 – eigen icoon voor Shelf & Share (stapel spellendozen, bovenste schuift door): bron `app/icons/icon.svg`, PNG's in `app/icons/`, ook als logo in de app en in de banner.
 - 2026-12-05 – app/sw.js (eigen service worker voor app/), schermafbeeldingen NL/EN/FR en banner in app/screens/, manifest met screenshots. PWABuilder: 0 fouten. Play-account 'Digiroots' wacht op identiteitscontrole.
 - 2026-12-05 – Play Store voorbereid: app/manifest.webmanifest (installeerbaar), app/privacy.html (NL/EN/FR),
