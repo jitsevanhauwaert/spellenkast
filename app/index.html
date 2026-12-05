@@ -6,12 +6,12 @@
 <title>Shelf &amp; Share – Board Games</title>
 <meta name="description" content="Je eigen spellenkast: bewaar je gezelschapsspellen en laat bezoekers kiezen via een QR-code.">
 <meta name="theme-color" content="#1b1d22">
-<link rel="icon" href="../icons/icon-192.png" type="image/png">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Shelf &amp; Share">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css?v=13">
@@ -28,6 +28,7 @@
 .adm-name input{min-height:44px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);font:inherit;font-size:16px;color:inherit}
 #admin{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 #admin h3{font-size:20px}
+.logo{overflow:hidden;background:none!important;box-shadow:none!important}.logo img{width:100%;height:100%;display:block}
 .acct{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:14px;color:var(--mu);font-size:14px}.acct b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}.acct .chip{margin-left:auto}
 /* Vrienden */
 .tab{position:relative}.tbadge{position:absolute;top:4px;right:calc(50% - 26px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px "Fira Sans",sans-serif;font-style:normal;text-align:center;padding:0 5px}
@@ -50,7 +51,7 @@
 </style>
 </head>
 <body>
-<header class="appbar" id="gatebar"><div class="wrap ab"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" class="f"/><circle cx="15" cy="15" r="1.2" class="f"/><circle cx="15" cy="9" r="1.2" class="f"/><circle cx="9" cy="15" r="1.2" class="f"/><circle cx="12" cy="12" r="1.2" class="f"/></svg></span><div><h1>Shelf &amp; Share</h1><p>Je spellenkast, altijd bij</p></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+<header class="appbar" id="gatebar"><div class="wrap ab"><div class="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><div><h1>Shelf &amp; Share</h1><p>Je spellenkast, altijd bij</p></div></div></div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <div class="gate" id="gate"><section class="qcard"><h2>Even laden…</h2></section></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -198,7 +199,7 @@ async function start(user){
    return L.length}};
 
  $('gate').remove();$('gatebar').remove();
- const s=document.createElement('script');s.src='app.js?v=5';s.onload=()=>{const v=document.createElement('script');v.src='vrienden.js?v=3';document.body.appendChild(v)};document.body.appendChild(s);
+ const s=document.createElement('script');s.src='app.js?v=6';s.onload=()=>{const v=document.createElement('script');v.src='vrienden.js?v=3';document.body.appendChild(v)};document.body.appendChild(s);
 }
 
 /* service worker (offline en sneller opstarten); fouten negeren */

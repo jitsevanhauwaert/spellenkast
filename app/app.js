@@ -18,7 +18,7 @@ const I={
  back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
 document.body.insertAdjacentHTML('afterbegin',`
 <header class="appbar"><div class="wrap ab">
- <div class="brand"><span class="logo">${I.dice}</span><div><h1>Shelf &amp; Share</h1><p id="sub"></p></div></div>
+ <div class="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><div><h1>Shelf &amp; Share</h1><p id="sub"></p></div></div>
 </div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <nav class="tabs" role="tablist" id="tabs">
  <button class="tab" role="tab" id="t-kiezen" aria-selected="true">${I.spark}<span>Help me kiezen</span></button>
