@@ -7,7 +7,7 @@ Wat ze doen:
 - `games`: de gedeelde bibliotheek. Iedereen mag lezen. Ingelogde gebruikers voegen spellen toe.
   Enkel wie het spel toevoegde (of de beheerder) mag het aanpassen; enkel de beheerder verwijdert.
 - `kasten/{uid}`: de kast van één gebruiker. Iedereen mag lezen (nodig voor de QR-code),
-  enkel de eigenaar wijzigt. Meer dan 15 spellen kan alleen met een document in `premium/{uid}`.
+  enkel de eigenaar wijzigt. Meer dan 25 spellen kan alleen met een document in `premium/{uid}`.
 - `kasten/{uid}/prive/...`: uitgeleend en foto's, enkel voor de eigenaar.
 - `premium/{uid}`: volledige versie; enkel de beheerder (later de betaalserver) schrijft dit.
 - `groepen/{id}`: vriendengroep. Het id is lang en willekeurig: wie het kent (via de uitnodigingslink),
@@ -60,7 +60,7 @@ service cloud.firestore {
     }
     function validKast(d, uid) {
       return d.spellen is list && d.spellen.size() <= 2000
-        && (d.spellen.size() <= 15 || isPremium(uid))
+        && (d.spellen.size() <= 25 || isPremium(uid))
         && d.naam is string && d.naam.size() <= 60;
     }
 

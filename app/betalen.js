@@ -88,7 +88,7 @@ async function toon(reden){
  if(SK.prem){toast(tr('Je hebt de volledige versie al.'));return}
  const s=await service();
  const voordelen=`<ul class="pay-l">
-  <li>${tr('Onbeperkt spellen in je kast (gratis: 15)')}</li>
+  <li>${tr('Onbeperkt spellen in je kast (gratis: 25)')}</li>
   <li>${tr('Vriendengroepen maken en vrienden uitnodigen')}</li>
   <li>${tr('Eenmalig betalen, geen abonnement')}</li></ul>`;
  const kop=reden?`<p>${esc(reden)}</p>`:'';

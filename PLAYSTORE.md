@@ -40,7 +40,7 @@ Wat spelen we vanavond? Shelf & Share helpt je kiezen uit je eigen kast met geze
 • Snelle uitleg van de spelregels, favorieten en "al gespeeld".
 • In het Nederlands, Engels en Frans.
 
-Gratis tot 15 spellen. Met de volledige versie zet je onbeperkt spellen in je kast en maak je vriendengroepen.
+Gratis tot 25 spellen. Met de volledige versie zet je onbeperkt spellen in je kast en maak je vriendengroepen.
 
 ## English
 **Short description (max. 80 characters)**
@@ -57,7 +57,7 @@ What shall we play tonight? Shelf & Share helps you choose from your own board g
 • Quick rule summaries, favourites and "already played".
 • Available in Dutch, English and French.
 
-Free for up to 15 games. The full version gives you an unlimited shelf and friends groups.
+Free for up to 25 games. The full version gives you an unlimited shelf and friends groups.
 
 ## Français
 **Description courte (max. 80 caractères)**
@@ -74,7 +74,7 @@ Ton armoire à jeux en poche : choisissez un jeu ensemble et prêtez à vos amis
 • Règles en bref, favoris et « déjà joué ».
 • En néerlandais, anglais et français.
 
-Gratuit jusqu'à 15 jeux. La version complète offre une armoire illimitée et les groupes d'amis.
+Gratuit jusqu'à 25 jeux. La version complète offre une armoire illimitée et les groupes d'amis.
 
 ---
 

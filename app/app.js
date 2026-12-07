@@ -67,7 +67,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
 
 let G=Array.isArray(window.__G)?window.__G:[];
-const SK=window.SK;const FREE=15;
+const SK=window.SK;const FREE=25;
 /* Spellen van vrienden kunnen tijdelijk mee in G zitten (veld _eig = eigenaar). OWN() = enkel mijn kast. */
 const OWN=()=>G.filter(g=>!g._eig);
 const GH={owner:'jitsevanhauwaert',repo:'spellenkast',branch:'main'};

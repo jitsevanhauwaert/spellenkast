@@ -38,7 +38,7 @@ Internationale naam: **Shelf & Share – Board Games**. Aparte app op https://ji
 eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aangepaste kopie van `app.js`,
 `app/index.html` bevat de brug naar Firebase (`window.SK`). De gewone app hierboven blijft ongewijzigd werken.
 - Firebase-project `spellenkast-e8fe4` op account games.jitse.firebase@gmail.com (= beheerder).
-- Regels: zie `FIRESTORE-REGELS.md`. Gratis = max. 15 spellen; `premium/{uid}` geeft onbeperkt.
+- Regels: zie `FIRESTORE-REGELS.md`. Gratis = max. 25 spellen; `premium/{uid}` geeft onbeperkt.
 - Beheerder: in "Mijn kast" onderaan "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
 - Doosfoto's uit `img/` tonen enkel in de kast van wie het spel toevoegde; andere gebruikers zien initialen.
 - Pas je `app.js` aan, overweeg dan of `app/app.js` hetzelfde nodig heeft.
@@ -58,6 +58,7 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-07 – gratis grens van 15 naar 25 spellen (app.js FREE, i18n, betalen.js, regels `validKast`, PLAYSTORE.md).
 - 2026-12-07 – veiligheidscontrole voor Play: regels strenger (lijst van alle kasten niet meer opvraagbaar,
   spellen van gebruikers alleen gekende velden met max. lengtes, bij lid worden/vertrekken enkel je eigen
   naam aanpassen). App: knop "Fout of ongepaste inhoud melden" bij spellen van anderen, gebruiksregels in
