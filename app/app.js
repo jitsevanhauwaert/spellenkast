@@ -130,8 +130,11 @@ function open(g){
  ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
  <dl><dt>Thema</dt><dd>${esc(g.thema)}</dd><dt>Soort spel</dt><dd>${esc(g.soort)}</dd><dt>Hoe speel je</dt><dd>${esc(g.mechanismen)}</dd>
  <dt>Moeilijkheid</dt><dd>${['','Snel uitgelegd','Wat uitleg nodig','Echte uitdaging'][g.w]||''}</dd>${g.coop?'<dt>Samen</dt><dd>Iedereen speelt samen tegen het spel</dd>':''}</dl></div>
+ ${SK.owner&&!g._eig&&(SK.CAT.find(x=>x.nr===g.nr)||{}).door!==SK.uid?`<div class="hbody"><p class="adm-note" id="repw"><button class="lnk" id="shrep">Fout of ongepaste inhoud melden</button></p></div>`:''}
  <div class="close"><button class="btn" id="shc">Sluiten</button></div>`);
- $('shc').onclick=close;$('shx').onclick=close;$('shx').focus();
+ $('shc').onclick=close;
+ if($('shrep'))$('shrep').onclick=()=>{$('repw').innerHTML=`<label>Wat is er mis met dit spel?<textarea id="reptxt" rows="3" maxlength="400"></textarea></label><button class="btn sec" id="repgo">Melding versturen</button>`;$('reptxt').focus();
+  $('repgo').onclick=async()=>{const t=$('reptxt').value.trim();if(!t)return;$('repgo').disabled=true;try{await SK.melding(g.nr,('Melding: '+t).slice(0,500));$('repw').textContent='Bedankt, je melding is doorgestuurd naar de beheerder.'}catch(e){$('repgo').disabled=false;toast('Versturen lukte niet. Probeer het opnieuw.')}}};$('shx').onclick=close;$('shx').focus();
  if(g._eig&&window.VR)VR.bind(g);
  $('sh').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(G.find(x=>x.nr==b.dataset.go)));
  $('shfav').onclick=()=>{toggleFav(g);const on=isFav(g);$('shfav').classList.toggle('on',on);$('shfav').setAttribute('aria-pressed',on);$('shfav').querySelector('span').textContent=on?'Favoriet':'Bewaar als favoriet';if(!$('v-alle').hidden)renderAll();};
@@ -445,7 +448,7 @@ function edit(g){
   const vibe=v('vibe');
   const ng={...(g||{}),nr:g?g.nr:Math.max(0,...G.map(x=>x.nr))+1,naam,speltype:v('speltype'),pmin,pmax,tmin,tmax,age,
    spelers:pmin===pmax?String(pmin):pmin+'-'+pmax,tijd:tmin===tmax?String(tmin):tmin+'-'+tmax,leeftijd:age+'+',
-   thema:v('thema'),soort:v('soort'),mechanismen:v('mechanismen'),beschrijving:v('beschrijving'),regels:v('regels').split('\n').map(x=>x.trim()).filter(Boolean),
+   thema:v('thema').slice(0,80),soort:v('soort').slice(0,60),mechanismen:v('mechanismen').slice(0,200),beschrijving:v('beschrijving').slice(0,1000),regels:v('regels').split('\n').map(x=>x.trim().slice(0,400)).filter(Boolean).slice(0,12),
    uitgeleend:v('uitgeleend'),uitgeleendOp:v('uitgeleend')?(v('uitgeleendOp')||new Date().toISOString().slice(0,10)):'',
    w:num(v('w'),1),vibe,coop:vibe==='samen',teams:f.elements.teams.checked,img:newImg};
   if(v('uitbreidingVan'))ng.uitbreidingVan=Number(v('uitbreidingVan'));else delete ng.uitbreidingVan;

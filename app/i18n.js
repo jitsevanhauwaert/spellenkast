@@ -148,6 +148,13 @@ const W=[
 ["Geen aankoop gevonden op dit Google-account.","No purchase found on this Google account.","Aucun achat trouvé sur ce compte Google."],
 ["Herstellen lukte niet. Probeer het later opnieuw.","Restoring failed. Please try again later.","La restauration a échoué. Réessaie plus tard."],
 ["Je hebt de volledige versie al.","You already have the full version.","Tu as déjà la version complète."],
+// melden en gebruiksregels
+["Fout of ongepaste inhoud melden","Report an error or inappropriate content","Signaler une erreur ou un contenu inapproprié"],
+["Wat is er mis met dit spel?","What is wrong with this game?","Qu'est-ce qui ne va pas avec ce jeu ?"],["Melding versturen","Send report","Envoyer le signalement"],
+["Bedankt, je melding is doorgestuurd naar de beheerder.","Thanks, your report was sent to the administrator.","Merci, ton signalement a été envoyé à l'administrateur."],
+["Versturen lukte niet. Probeer het opnieuw.","Sending failed. Please try again.","L'envoi a échoué. Réessaie."],
+["Door in te loggen ga je akkoord met de","By signing in you agree to the","En te connectant, tu acceptes les"],
+["gebruiksregels en de privacyverklaring","terms of use and the privacy policy","conditions d'utilisation et la politique de confidentialité"],
 ];
 const D=new Map(W.map(r=>[r[0],E?r[1]:r[2]]));
 const tr=s=>D.has(s)?D.get(s):null;

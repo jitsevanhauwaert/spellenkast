@@ -41,6 +41,23 @@ service cloud.firestore {
         && d.age is int && d.age >= 0 && d.age <= 21
         && d.beschrijving is string && d.beschrijving.size() <= 1000;
     }
+    // Spellen van gewone gebruikers: alleen gekende velden, met maximale lengtes
+    function kort(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+    function regel(d, i) { return d.regels.size() <= i || (d.regels[i] is string && d.regels[i].size() <= 400); }
+    function regelsOk(d) {
+      return !('regels' in d) || (d.regels is list && d.regels.size() <= 12
+        && regel(d,0) && regel(d,1) && regel(d,2) && regel(d,3) && regel(d,4) && regel(d,5)
+        && regel(d,6) && regel(d,7) && regel(d,8) && regel(d,9) && regel(d,10) && regel(d,11));
+    }
+    function userGame(d) {
+      return validGame(d) && d.nr is int
+        && d.keys().hasOnly(['nr','naam','speltype','pmin','pmax','tmin','tmax','age','thema','soort',
+             'mechanismen','beschrijving','regels','w','vibe','coop','teams','uitbreidingVan',
+             'spelers','tijd','leeftijd','door','t'])
+        && kort(d,'speltype',40) && kort(d,'thema',80) && kort(d,'soort',60) && kort(d,'mechanismen',200)
+        && kort(d,'spelers',20) && kort(d,'tijd',20) && kort(d,'leeftijd',20) && kort(d,'vibe',20)
+        && regelsOk(d);
+    }
     function validKast(d, uid) {
       return d.spellen is list && d.spellen.size() <= 2000
         && (d.spellen.size() <= 15 || isPremium(uid))
@@ -50,12 +67,12 @@ service cloud.firestore {
     // Gedeelde bibliotheek
     match /games/{gameId} {
       allow read: if true;
-      allow create: if signedIn() && validGame(request.resource.data)
-        && request.resource.data.door == request.auth.uid;
+      allow create: if (isAdmin() && validGame(request.resource.data))
+        || (signedIn() && userGame(request.resource.data) && request.resource.data.door == request.auth.uid);
       allow update: if isAdmin()
         || (signedIn() && resource.data.door == request.auth.uid
             && request.resource.data.door == resource.data.door
-            && validGame(request.resource.data));
+            && userGame(request.resource.data));
       allow delete: if isAdmin();
     }
 
@@ -68,7 +85,8 @@ service cloud.firestore {
 
     // Kast van een gebruiker
     match /kasten/{uid} {
-      allow read: if true;
+      allow get: if true;      // één kast openen (QR-code, vrienden) mag
+      allow list: if isAdmin(); // de lijst van alle kasten opvragen niet
       allow create, update: if isOwner(uid) && validKast(request.resource.data, uid);
       allow delete: if isOwner(uid);
       match /prive/{doc=**} {
@@ -92,10 +110,12 @@ service cloud.firestore {
         // lid worden via de uitnodigingslink
         || (!(request.auth.uid in resource.data.leden)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leden', 'namen'])
+          && request.resource.data.namen.diff(resource.data.namen).affectedKeys().hasOnly([request.auth.uid])
           && request.resource.data.leden.toSet() == resource.data.leden.toSet().union([request.auth.uid].toSet()))
         // zelf vertrekken
         || ((request.auth.uid in resource.data.leden)
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['leden', 'namen'])
+          && request.resource.data.namen.diff(resource.data.namen).affectedKeys().hasOnly([request.auth.uid])
           && request.resource.data.leden.toSet() == resource.data.leden.toSet().difference([request.auth.uid].toSet()))
       );
       allow delete: if signedIn() && resource.data.maker == request.auth.uid;

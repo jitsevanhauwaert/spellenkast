@@ -58,6 +58,10 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-07 – veiligheidscontrole voor Play: regels strenger (lijst van alle kasten niet meer opvraagbaar,
+  spellen van gebruikers alleen gekende velden met max. lengtes, bij lid worden/vertrekken enkel je eigen
+  naam aanpassen). App: knop "Fout of ongepaste inhoud melden" bij spellen van anderen, gebruiksregels in
+  privacy.html (+ aankopen), zin bij inloggen. Betalen staat mee op main maar is nog uit (PAY_URL leeg).
 - 2026-12-05 – betalen voor de volledige versie gebouwd: scherm "Volledige versie" (knop in Mijn kast, bij de
   grens van 15 en bij groep maken), kopen/herstellen via Google Play, controle-server `server/worker.js`
   (getest met nagebootste Google/Firebase). Open: product `volledige_versie` in Play Console, serviceaccount,
