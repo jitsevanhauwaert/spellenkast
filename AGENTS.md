@@ -58,6 +58,11 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-07 – Play Console klaar en ingediend: app-inhoud (doelgroep 13+, gegevensveiligheid, inlog voor Google =
+  jitse518@gmail.com met premium `review-google`), winkelvermelding EN/NL/FR (icoon en banner gelabeld als AI),
+  gesloten test "Alpha" (BE/NL/FR, lijst "Testers Shelf & Share", feedback games.jitse.firebase@gmail.com), versie 1
+  (1.0.0.0). assetlinks.json bevat nu ook de vingerafdruk van Play App Signing (78:F0:…). Open: 12 testers × 14 dagen,
+  daarna productie aanvragen; betalen (product, serviceaccount, Cloudflare).
 - 2026-12-07 – Play Console: app aangemaakt (Shelf & Share – Board Games, id 4972361332062130722). Ingevuld: privacybeleid,
   geen advertenties, inhoudsclassificatie (PEGI 3), geen advertentie-ID, geen overheid/financieel/gezondheid,
   gegevensveiligheid (concept). Drankspellen (`drink:true`) tonen enkel nog aan wie ze toevoegde (index.html), voor de
