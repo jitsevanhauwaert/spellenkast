@@ -106,7 +106,9 @@ function toGame(c,eigenaar,prive,weg){
 
 async function start(user){
  gate('<h2>Je kast wordt geladen…</h2>');
- const CAT=(await getDocs(collection(db,'games'))).docs.map(d=>d.data());
+ const uidNu=gast||(user&&user.uid);
+ /* drankspellen alleen tonen aan wie ze zelf toevoegde (leeftijdsclassificatie in de Play Store) */
+ const CAT=(await getDocs(collection(db,'games'))).docs.map(d=>d.data()).filter(c=>!c.drink||c.door===uidNu);
  const byNr=new Map(CAT.map(c=>[c.nr,c]));
  const uid=gast||user.uid, owner=!!user&&user.uid===uid;
  const kref=doc(db,'kasten',uid);

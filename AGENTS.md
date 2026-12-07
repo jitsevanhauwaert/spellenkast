@@ -58,6 +58,11 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2026-12-07 – Play Console: app aangemaakt (Shelf & Share – Board Games, id 4972361332062130722). Ingevuld: privacybeleid,
+  geen advertenties, inhoudsclassificatie (PEGI 3), geen advertentie-ID, geen overheid/financieel/gezondheid,
+  gegevensveiligheid (concept). Drankspellen (`drink:true`) tonen enkel nog aan wie ze toevoegde (index.html), voor de
+  leeftijdsclassificatie. Ankers in privacy.html: #verwijderen/#delete/#supprimer. Open: testaccount voor Google (inlog),
+  doelgroep, winkelvermelding, gesloten test.
 - 2026-12-07 – gratis grens van 15 naar 25 spellen (app.js FREE, i18n, betalen.js, regels `validKast`, PLAYSTORE.md).
 - 2026-12-07 – veiligheidscontrole voor Play: regels strenger (lijst van alle kasten niet meer opvraagbaar,
   spellen van gebruikers alleen gekende velden met max. lengtes, bij lid worden/vertrekken enkel je eigen
