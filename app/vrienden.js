@@ -26,7 +26,7 @@ const dagenTeLaat=tot=>tot?Math.floor((new Date(vandaag()+'T12:00')-new Date(tot
 async function laad(){
  [GR,REQ]=await Promise.all([SK.groepen(),SK.aanvragen()]);
  const leden=new Map();GR.forEach(g=>g.leden.forEach(u=>{if(u!==SK.uid&&!leden.has(u))leden.set(u,{groep:g.id,naam:(g.namen||{})[u]||'Vriend'})}));
- const kasten=await Promise.all([...leden.keys()].map(async u=>[u,await SK.kastVan(u)]));
+ const kasten=await Promise.all([...leden.keys()].map(async u=>[u,await SK.kastVan(u,leden.get(u).groep)]));
  await SK.gamesFor([...kasten.flatMap(([,k])=>k?.spellen||[]),...REQ.map(r=>r.nr)]);
  FG=[];
  for(const [u,k] of kasten){if(!k)continue;const info=leden.get(u);
@@ -68,6 +68,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#frtog,.frtog2')){e.p
 
 /* ---- knop in het detailscherm van een spel van een vriend ---- */
 window.VR={
+ available(nr){return FG.filter(g=>g.nr===nr&&!g._weg).map(g=>g._eigNaam)},
  toggleHtml(){const n=uniek().length;return n?`<button class="lnk exp-toggle frtog2">${MIX?'Enkel mijn spellen':`Ook spellen van vrienden (${n})`}</button>`:''},
  knop(g){const [s,t]=statusVan(g);return s==='vrij'?'<button class="btn" id="shborrow">Vraag te lenen</button>':`<p class="adm-note"><b>${t}</b></p>`},
  bind(g){const b=$('shborrow');if(b)b.onclick=()=>{close();vraag(g)}}};

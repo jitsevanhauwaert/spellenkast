@@ -60,11 +60,13 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Openstaande wensen
-- Fase 1: automatische vertaalvoorstellen, beperkte Firebase-lezingen, offline lezen en foutmeldingen (testbranch). Praktijktest Android, echte Argos/Firestore-workflow en publicatie na akkoord nog nodig.
-- Daarna: synchronisatie van favorieten/gespeeld, privacy-instellingen en beveiligingscontrole, rondleiding.
-- Later: samen kiezen/stemmen, barcodes, aanbevelingen en verlanglijst; native Android alleen als de PWA-beperkingen het verantwoorden.
+- Fase 1 live (02/01/2027); echte vertaalworkflow nog controleren. 
+- Fase 2–4 in afzonderlijke testbranch: per-account voorkeuren, zichtbaarheid, gezamenlijke stemronde, barcode-index, verlanglijst, aanbevelingen en eerste-schermuitleg. Eerst browser- en Firestore-emulatorchecks, daarna anonieme auth en Firebase-regels publiceren, pas dan app mergen na akkoord van Jitse.
+- Controleer de echte Android-camera, aankoop- en uitleenstromen vóór productie.
+- Later: uitgebreider spelhistoriek/scorebord, extra talen en eventueel native Android als de PWA-beperkingen het verantwoorden.
 
 ## Logboek
+- 2027-01-02 – Fase 1 gepubliceerd na akkoord (Pages deployment succesvol). Fase 2–4 voorbereid op testbranch: synchronisatie met per-veld arraywijzigingen en offline wachtrij; kast link/vrienden/privé met serverregels en actuele groepskopieën; tijdelijke stemlink met anonieme gastauth en hosttellingen; gratis gedeelde GTIN-index (camera + handmatig); wishlist en uitlegbare aanraders; instappagina, feedbacklink en versienummer. Cache ss-v9. Lokale node/Python-mocks geslaagd; echte Chromium- en Firebase-emulatortest via GitHub Actions, echte Android-praktijktest en werkende anonieme auth nog verifiëren. Niet live gezet.
 - 2027-01-01 – Fase 1 voorbereid: eigen kast en vriendenspellen per benodigde ID, gedeelde bibliotheek pas ophalen bij gebruik; offline leesbare lokale kopie zonder privéfoto’s/leennamen, uitschakelbaar; duidelijke foutmeldingen NL/EN/FR; Argos-voorstellen met bronvingerafdrukken en afzonderlijke review-PR. Cache ss-v8. Tests met mock-Firebase en vertaalbronnen; fysieke Android- en echte workflowtest nog open. Niet live gezet.
 - 2027-01-01 – Op feedback uit de gesloten Play Store-test ook spelregels, thema's, spelsoorten, mechanismen en beschrijvingen van de persoonlijke lijst vertaald (250 spellen totaal, 400 regelpunten per taal); cacheversie ss-v7. Test omvat de daadwerkelijk gerenderde Agricola-detailkaart en alle vertaalrecords. Firebase-gegevens blijven origineel. Open: praktijktest Android, toekomstige zelf toegevoegde spellen hebben nog geen vertalingen.
 - 2027-01-01 – Vertalingen van 147 bibliotheekspellen gekoppeld in Shelf & Share, enkel weergave; taalkeuze en zoekfunctie behouden oorspronkelijke Firebase-gegevens. Cacheversie ss-v6. Automatische controle: `node tests/vertalingen.mjs`. Gepubliceerd op main na akkoord; feedback Android verwerkt in volgende wijziging.

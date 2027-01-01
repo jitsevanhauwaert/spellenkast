@@ -52,15 +52,17 @@ document.body.insertAdjacentHTML('afterbegin',`
   <button class="btn" id="bieb">+ Uit de bibliotheek</button>
   <button class="btn sec" id="add">+ Nieuw spel</button>
   <button class="btn sec" id="showqr">QR-code tonen</button>
+  <button class="btn sec" id="ssscan">Barcode scannen</button><button class="btn sec" id="sswish">Verlanglijstje</button>
   <input class="search" id="aq" type="search" placeholder="Zoek in de lijst…" aria-label="Zoek in de beheerlijst">
  </div>
+ <label class="adm-name">Wie mag mijn kast zien?<select id="ssvisibility" class="langsel"><option value="link">Iedereen met de link of QR-code</option><option value="vrienden">Alleen mijn vriendengroepen</option><option value="prive">Alleen ik</option></select></label><p class="adm-note" id="ssprivstatus" role="status"></p><p class="adm-note" id="sssync" role="status"></p><button class="lnk" id="sslegacy" hidden>Oude voorkeuren van dit toestel importeren</button>
  <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
  <p class="adm-note"><span id="astat"></span> <button class="lnk" id="fullv" hidden>Volledige versie</button></p>
  ${window.langPicker?langPicker():''}
  <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
  <div id="alist" class="alist"></div>
- <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
- <div id="admin" hidden></div>
+ <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
+ <p class="adm-note">Versie ss-v9</p><div id="admin" hidden></div>
 </main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh" id="sh"></div></div>
@@ -95,18 +97,13 @@ const sortG=()=>G.sort((a,b)=>spelSort(a,b));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
 const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
 /* Favorieten en 'gespeeld' blijven op dit toestel bewaard (geen account, geen GitHub-opslag). */
-const FAV=new Set(store.get('fav',[]));
-const PLAYED=new Set(store.get('played',[]));
-const isFav=g=>FAV.has(g.nr);
-const isPlayed=g=>PLAYED.has(g.nr);
-function toggleFav(g){
- if(isFav(g))FAV.delete(g.nr);else FAV.add(g.nr);
- store.set('fav',[...FAV]);
-}
-function togglePlayed(g){
- if(isPlayed(g))PLAYED.delete(g.nr);else PLAYED.add(g.nr);
- store.set('played',[...PLAYED]);
-}
+const prefs=SK.prefs;
+const FAV=prefs?.sets.fav||new Set(store.get('fav',[])),PLAYED=prefs?.sets.played||new Set(store.get('played',[]));
+const WISH=prefs?.sets.wish||new Set();
+const isFav=g=>FAV.has(g.nr),isPlayed=g=>PLAYED.has(g.nr),isWish=g=>WISH.has(g.nr);
+function toggleFav(g){const on=!isFav(g);if(prefs)prefs.set('fav',g.nr,on);else{on?FAV.add(g.nr):FAV.delete(g.nr);store.set('fav',[...FAV])}}
+function togglePlayed(g){const on=!isPlayed(g);if(prefs)prefs.set('played',g.nr,on);else{on?PLAYED.add(g.nr):PLAYED.delete(g.nr);store.set('played',[...PLAYED])}}
+function toggleWish(g){prefs?.set('wish',g.nr,!isWish(g))}
 /* Uitbreidingen: een uitbreiding verwijst met uitbreidingVan naar het nummer van het basisspel. */
 const isExp=g=>!!(g.uitbreidingVan&&Number(g.uitbreidingVan)>0);
 const baseOf=g=>isExp(g)?G.find(x=>x.nr==g.uitbreidingVan):null;
@@ -128,6 +125,7 @@ function open(g){
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(spelNaam(g))}</h2>
  <div class="hbtns">
   <button class="favbtn${isFav(g)?' on':''}" id="shfav" aria-pressed="${isFav(g)}">${I.heart}<span>${isFav(g)?'Favoriet':'Bewaar als favoriet'}</span></button>
+  ${SK.owner&&!OWN().some(x=>x.nr===g.nr)?`<button class="favbtn" id="shwish" aria-pressed="${isWish(g)}">${isWish(g)?'Op verlanglijst':'Op verlanglijst zetten'}</button>`:''}
   <button class="favbtn playedbtn${isPlayed(g)?' on':''}" id="shplayed" aria-pressed="${isPlayed(g)}">${I.check}<span>${isPlayed(g)?'Al gespeeld':'Markeer als gespeeld'}</span></button>
  </div>
  ${g._eig?`<div class="borrow"><p class="lentbar">${I.users}<span>van ${esc(g._eigNaam)}</span></p>${window.VR?VR.knop(g):''}</div>`:lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
@@ -146,6 +144,7 @@ function open(g){
   $('repgo').onclick=async()=>{const t=$('reptxt').value.trim();if(!t)return;$('repgo').disabled=true;try{await SK.melding(g.nr,('Melding: '+t).slice(0,500));$('repw').textContent='Bedankt, je melding is doorgestuurd naar de beheerder.'}catch(e){$('repgo').disabled=false;toast('Versturen lukte niet. Probeer het opnieuw.')}}};$('shx').onclick=close;$('shx').focus();
  if(g._eig&&window.VR)VR.bind(g);
  $('sh').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>open(G.find(x=>x.nr==b.dataset.go)));
+ if($('shwish'))$('shwish').onclick=()=>{toggleWish(g);$('shwish').textContent=isWish(g)?'Op verlanglijst':'Op verlanglijst zetten';$('shwish').setAttribute('aria-pressed',isWish(g))};
  $('shfav').onclick=()=>{toggleFav(g);const on=isFav(g);$('shfav').classList.toggle('on',on);$('shfav').setAttribute('aria-pressed',on);$('shfav').querySelector('span').textContent=on?'Favoriet':'Bewaar als favoriet';if(!$('v-alle').hidden)renderAll();};
  $('shplayed').onclick=()=>{togglePlayed(g);const on=isPlayed(g);$('shplayed').classList.toggle('on',on);$('shplayed').setAttribute('aria-pressed',on);$('shplayed').querySelector('span').textContent=on?'Al gespeeld':'Markeer als gespeeld';if(!$('v-alle').hidden)renderAll();};
 }
@@ -308,8 +307,9 @@ function results(){
  <div class="exp-toggle-row">${expToggleHtml()}</div>
  <div class="top">${top.map((g,i)=>`<button class="pick" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div>${art(g)}</div><div><span class="medal">${['Beste keuze','Ook een aanrader','Of probeer'][i]}</span><h3>${esc(spelNaam(g))}</h3><p>${esc(reason(g))}</p></div></button>`).join('')}</div>
  ${rest.length?`<h3 style="margin:24px 0 10px;font-size:22px">Past ook</h3><div class="grid" style="padding:0">${rest.map(cardHtml).join('')}</div>`:''}
- <div class="btnrow"><button class="btn" id="again">Opnieuw kiezen</button>${hist.length?'<button class="btn sec" id="back2">← Vorige vraag</button>':''}</div></section>`;
+ <div class="btnrow">${SK.owner&&R.filter(g=>!g.drink).length>=2?'<button class="btn" id="ssvote">Samen stemmen</button>':''}<button class="btn" id="again">Opnieuw kiezen</button>${hist.length?'<button class="btn sec" id="back2">← Vorige vraag</button>':''}</div></section>`;
  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
+ if($('ssvote'))$('ssvote').onclick=()=>window.ShelfExtra?.startVote(R.filter(g=>!g.drink).slice(0,10));
  $('again').onclick=()=>{A={};F2=new Set();hist=[];renderQ()};
  if($('back2'))$('back2').onclick=back;
  if($('exptog2'))$('exptog2').onclick=toggleExp;
@@ -317,6 +317,7 @@ function results(){
 function back(){const h=hist.pop();if(!h)return;A=h.A;F2=h.F2;renderQ()}
 function renderQ(){
  const v=$('v-kiezen');results.cut=false;
+ if(!G.length){v.innerHTML=SK.owner?'<section class="qcard"><h2>Welkom bij Shelf &amp; Share!</h2><p>Voeg je eerste spellen toe. Kies daarna samen wat jullie spelen en deel je kast met vrienden.</p><button class="btn" id="ssfirst">Voeg je eerste spel toe</button></section>':'<section class="qcard"><h2>Deze kast is nog leeg.</h2></section>';if($('ssfirst'))$('ssfirst').onclick=()=>{show('beheer');bieb()};return}
  const q=nextQ();curQ=q;if(!q)return results();
  const n=pool(A).length,total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const opts=q.o.map(([val,l,s],i)=>({val,l,s,i,c:pool({...A,[q.k]:val}).length}));
@@ -324,10 +325,12 @@ function renderQ(){
  <h2>${q.forced?'Toch even kiezen: ':''}${q.forced?q.t.charAt(0).toLowerCase()+q.t.slice(1):q.t}</h2><p class="hint">Vraag ${hist.length+1} · nog ${n} spellen over${q.h?' · '+q.h:''}</p>
  <div class="opts">${opts.map(o=>`<button class="opt${q.num?' num':''}" data-i="${o.i}"${o.c?'':' disabled'}><b>${o.l}</b>${o.s?`<span>${o.s}</span>`:''}<em class="n">${o.c?o.c+(o.c===1?' spel':' spellen')+(o.c<=MAXR?' · klaar':''):'geen spel'}</em></button>`).join('')}</div>
  <div class="qnav">${hist.length?'<button class="lnk" id="back">← Vorige vraag</button>':'<span></span>'}${hist.length>=2?'<button class="lnk" id="now">Toon de beste 10 nu</button>':'<button class="lnk" id="skip">Ik kijk liever zelf</button>'}</div>
- <div class="exp-toggle-row">${expToggleHtml()}</div></section>
+ <div class="exp-toggle-row">${expToggleHtml()}</div>${SK.owner?'<div class="btnrow"><button class="btn sec" id="ssvoteall">Samen stemmen</button><button class="btn sec" id="ssrecommend">Aanraders voor jou</button></div>':''}</section>
  <h3 class="peek-t">Een greep uit de kast</h3><div class="peek">${PEEK.map(g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}</div><h3>${esc(spelNaam(g))}</h3></button>`).join('')}</div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{hist.push({A:{...A},F2:new Set(F2)});if(q.forced)F2.add(q.k);A[q.k]=q.o[b.dataset.i][0];renderQ();v.scrollIntoView({block:'start'})});
  v.querySelectorAll('.peek .card').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
+ if($('ssvoteall'))$('ssvoteall').onclick=()=>window.ShelfExtra?.startVote(OWN().filter(g=>!lent(g)&&!isExp(g)&&!g.drink));
+ if($('ssrecommend'))$('ssrecommend').onclick=()=>window.ShelfExtra?.recommend();
  if($('back'))$('back').onclick=back;
  if($('skip'))$('skip').onclick=()=>show('alle');
  if($('now'))$('now').onclick=()=>{results.cut=true;results()};
@@ -390,7 +393,8 @@ function photoStudio(bm){
  x.drawImage(fg,0,0);x.restore();
  return c;
 }
-function edit(g){
+function edit(g,barcode=null){
+ SK.pendingBarcode=barcode;
  const isNew=!g;
  const d=g?{...g}:{naam:'',speltype:'Party',pmin:2,pmax:4,tmin:30,tmax:30,age:8,thema:'',soort:'',mechanismen:'',beschrijving:'',w:1,vibe:'luchtig',teams:false,img:''};
  let newImg=d.img;
@@ -484,6 +488,7 @@ async function save(NG,msg){
    if(!o){
     if(!SK.prem&&OWN().length>=FREE)throw{limit:true};
     g.nr=SK.newNr();await SK.createGame(catOf(g),g.nr);await SK.addNrs([g.nr]);
+    if(SK.pendingBarcode){const code=SK.pendingBarcode;SK.pendingBarcode=null;try{await SK.linkBarcode(code,g.nr)}catch(e){extra=' Het spel is toegevoegd, maar de barcode kon niet gekoppeld worden.'}}
    }else if(!same(o,g)){
     if(SK.canEdit(g.nr))await SK.updateGame(catOf(g),g.nr);
     else{await SK.melding(g.nr,'Voorstel tot aanpassing: '+JSON.stringify(catOf(g)).slice(0,450));extra=' Algemene gegevens past enkel de maker aan: je voorstel is doorgestuurd.';Object.assign(g,catOf(o))}
@@ -522,8 +527,8 @@ async function bieb(){
  <div class="alist" id="blist"></div>
  <div class="close erow"><button type="button" class="btn sec" id="bclose">Sluiten</button><button type="button" class="btn" id="bnew">+ Nieuw spel</button></div></div>`);
  const draw=()=>{const q=norm($('bq').value);const L=SK.CAT.filter(x=>!q||[x.naam,spelNaam(x)].some(n=>norm(n).includes(q))).sort((a,b)=>spelSort(a,b)).slice(0,80);
-  $('blist').innerHTML=L.map(x=>{const inK=OWN().some(y=>y.nr===x.nr);return `<div class="arow" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(spelNaam(x)))}</div></div><div class="ainfo"><b>${esc(spelNaam(x))}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<button class="chip" data-addcat="${x.nr}">Toevoegen</button>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
-  $('blist').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)))};
+  $('blist').innerHTML=L.map(x=>{const inK=OWN().some(y=>y.nr===x.nr);return `<div class="arow" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(spelNaam(x)))}</div></div><div class="ainfo"><b>${esc(spelNaam(x))}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<div><button class="chip" data-addcat="${x.nr}">Toevoegen</button> <button class="chip" data-wish="${x.nr}">${isWish(x)?'Op verlanglijst':'Verlanglijst'}</button></div>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
+  $('blist').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)));$('blist').querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>{const x=SK.CAT.find(g=>g.nr===Number(b.dataset.wish));if(x){toggleWish(x);draw()}})};
  $('bq').oninput=draw;draw();$('bq').focus();$('bclose').onclick=close;$('bnew').onclick=()=>edit(null);
 }
 $('bieb').onclick=bieb;
@@ -538,13 +543,15 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'kiezen'))
 renderQ();show(['alle','beheer'].includes(location.hash.slice(1))?location.hash.slice(1):'kiezen');
 
 /* ---------- eigenaar, QR-code en beheer ---------- */
-if(SK.owner){$('offpref').checked=window.ShelfCore.cacheEnabled();$('offpref').onchange=e=>{window.ShelfCore.setCacheEnabled(e.target.checked);if(e.target.checked)SK.cacheSnapshot?.()};$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
+if(SK.owner){$('sslegacy').onclick=()=>{if(confirm(window.tr('Oude voorkeuren aan dit account toevoegen?')))prefs?.importLegacy()};const vis=$('ssvisibility'),qr=$('showqr');const upd=()=>{vis.value=SK.visibility||'link';qr.disabled=vis.value!=='link'};upd();vis.onchange=async()=>{vis.disabled=true;const wanted=vis.value;try{const ok=await SK.setVisibility(wanted);$('ssprivstatus').textContent=ok?'Zichtbaarheid bewaard.':'Zichtbaarheid bewaard; delen met vrienden wordt opnieuw geprobeerd.'}catch(e){$('ssprivstatus').textContent=errText(e,'Zichtbaarheid bewaren lukte niet.')}finally{vis.disabled=false;upd()}};
+ $('ssscan').onclick=()=>window.ShelfExtra?.scan();$('sswish').onclick=()=>window.ShelfExtra?.wishlist();$('offpref').checked=window.ShelfCore.cacheEnabled();$('offpref').onchange=e=>{window.ShelfCore.setCacheEnabled(e.target.checked);if(e.target.checked)SK.cacheSnapshot?.()};$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
  let nt;$('kname').oninput=e=>{clearTimeout(nt);nt=setTimeout(async()=>{try{await SK.setNaam(e.target.value.trim());setSub()}catch(_){toast('Naam bewaren lukte niet.')}},600)}}
 if(SK.owner)$('t-vrienden').hidden=false;
 if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.slice(1));
 /* voor vrienden.js */
-window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent};
-$('showqr').onclick=async()=>{try{$('qrimg').src=await SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()}catch(e){toast(errText(e,'QR-code laden lukte niet. Probeer opnieuw.'))}};
+window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent,isFav,isPlayed,isWish,toggleWish,edit,bieb,addFromCat,baseOf,isExp};
+ if(prefs)prefs.onChange(v=>{if($('sslegacy'))$('sslegacy').hidden=!SK.owner||!prefs.hasLegacy();if($('sssync'))$('sssync').textContent=v.error?'Synchronisatie lukte niet. Je wijzigingen blijven lokaal bewaard.':v.pending?(navigator.onLine===false?'Voorkeuren lokaal bewaard. Synchronisatie volgt bij verbinding.':'Voorkeuren worden gesynchroniseerd…'):'Voorkeuren gesynchroniseerd';if(!$('v-alle').hidden)renderAll()});
+$('showqr').onclick=async()=>{if(SK.visibility&&SK.visibility!=='link')return;try{$('qrimg').src=await SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()}catch(e){toast(errText(e,'QR-code laden lukte niet. Probeer opnieuw.'))}};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
 $('logout2').onclick=()=>SK.logout();
 $('delacct').onclick=()=>{

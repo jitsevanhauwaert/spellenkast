@@ -4,7 +4,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const ownRoute=!query.has('k')&&!query.has('g');
+const ownRoute=!query.has('k')&&!query.has('g')&&!query.has('s');
 const C=window.ShelfCore;
 let mode='loading',running=false;
 function gate(html){if($('gate'))$('gate').innerHTML='<section class="qcard">'+html+'</section>'}
@@ -21,9 +21,9 @@ function banner(offline){
 async function launch(offline){
  if(running)return;running=true;mode=offline?'offline':'online';
  try{
-  await script('app.js?v=12');if(!window.APP)throw Error('App kon niet starten');
+  await script('app.js?v=13');if(!window.APP)throw Error('App kon niet starten');
   $('gate')?.remove();$('gatebar')?.remove();banner(offline);
-  if(!offline){await script('vrienden.js?v=6');await script('betalen.js?v=2')}
+  if(!offline){await script('vrienden.js?v=7');await script('betalen.js?v=2');await script('extra.js?v=1')}
  }catch(e){console.error(e);if($('gate')){mode='loading';running=false;fail(e)}else{const p=document.createElement('p');p.className='ss-status';p.textContent='Een onderdeel kon niet geladen worden. Herlaad de app.';document.body.prepend(p)}}
 }
 async function offline(){
@@ -35,7 +35,7 @@ async function offline(){
  await tr.prepare(s.games);
  if(running)return;
  window.__G=s.games;window.__LOCALIMG={};
- window.SK={owner:false,admin:false,prem:false,naam:'Shelf & Share',CAT:s.games,...tr};
+ window.SK={owner:false,admin:false,prem:false,naam:'Shelf & Share',CAT:s.games,prefs:window.ShelfPrefs.create({uid:s.uid,legacy:true}),...tr};
  await launch(true);
 }
 function fail(e,offer=true){
@@ -46,11 +46,14 @@ function fail(e,offer=true){
  gate('<h2>Laden lukte niet</h2><p id="sswhy"></p><div class="erow"><button class="btn" id="ssreload">Opnieuw</button>'+(can?'<button class="btn sec" id="ssoff">Bekijk bewaarde kast</button>':'')+'</div>');
  $('sswhy').textContent=msg;button('ssreload',()=>location.reload());button('ssoff',offline);
 }
-window.ShelfStart={launch,fail,offline,isOffline:()=>mode==='offline',gate,script};
+window.ShelfStart={launch,fail,offline,markStandalone:()=>{mode='standalone'},isOffline:()=>mode==='offline',gate,script};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline installatie:',e));
-if(navigator.onLine===false&&ownRoute&&C.readSnapshot())offline().catch(e=>{mode='loading';fail(e,false)});
+if(navigator.onLine===false){
+ if(ownRoute&&C.readSnapshot())offline().catch(e=>{mode='loading';fail(e,false)});
+ else fail({code:'unavailable'},false);
+}
 else{
- import('./online.js?v=1').catch(e=>{console.warn(e);fail({code:'unavailable'})});
+ import('./online.js?v=2').catch(e=>{console.warn(e);fail({code:'unavailable'})});
  // Een vastgelopen netwerkaanvraag mag nooit een eindeloos laadscherm veroorzaken.
  setTimeout(()=>{if(mode==='loading'&&$('gate')&& !$('login')){gate('<h2>Het laden duurt langer dan verwacht.</h2><button class="btn" id="ssreload">Opnieuw</button>'+(ownRoute&&C.readSnapshot()?'<button class="btn sec" id="ssoff">Bekijk bewaarde kast</button>':''));button('ssreload',()=>location.reload());button('ssoff',offline)}},15000);
 }
