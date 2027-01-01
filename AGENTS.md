@@ -49,7 +49,8 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   vrienden zitten dan tijdelijk mee in G met `_eig`; gebruik `OWN()` voor enkel de eigen kast.
 - Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
   **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
-  Beschrijvingen en spelregels van spellen worden niet vertaald.
+  Beschrijvingen van 147 bibliotheekspellen en beschikbare vertaalde titels staan in `data/vertalingen.json`.
+  Gebruik `SK.spelNaam`/`SK.spelTekst` enkel voor weergave, niet voor opslaan. Spelregels blijven origineel.
 - Betalen (`app/betalen.js` + `server/`): volledige versie via Google Play Billing (Digital Goods API, alleen in
   de Android-app). Een Cloudflare Worker (`server/worker.js`) controleert de aankoop en schrijft `premium/{uid}`;
   de app zelf nooit. Instellen: zie `server/LEESMIJ.md`. Zolang `PAY_URL` leeg is, zegt de app "komt binnenkort".
@@ -58,6 +59,7 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
+- 2027-01-01 – Vertalingen van 147 bibliotheekspellen gekoppeld in Shelf & Share, enkel weergave; taalkeuze en zoekfunctie behouden oorspronkelijke Firebase-gegevens. Cacheversie ss-v6. Automatische controle: `node tests/vertalingen.mjs`. Open: testen op Android en na akkoord publiceren op main.
 - 2026-12-07 – Play Console klaar en ingediend: app-inhoud (doelgroep 13+, gegevensveiligheid, inlog voor Google =
   jitse518@gmail.com met premium `review-google`), winkelvermelding EN/NL/FR (icoon en banner gelabeld als AI),
   gesloten test "Alpha" (BE/NL/FR, lijst "Testers Shelf & Share", feedback games.jitse.firebase@gmail.com), versie 1
