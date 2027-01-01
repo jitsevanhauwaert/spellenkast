@@ -7,6 +7,9 @@
 {
 const {esc,art,pl,open,openSheet,close,toast,show,K}=window.APP;
 const SK=window.SK,G=window.APP.G,$=id=>document.getElementById(id),tr=window.tr||(s=>s);
+const spelNaam=SK.spelNaam||(g=>g.naam||'');
+const spelZoek=SK.spelZoek||(g=>[g.naam,g.beschrijving].filter(Boolean).join(' '));
+const spelSort=SK.spelSort||((a,b)=>spelNaam(a).localeCompare(spelNaam(b),'nl',{sensitivity:'base'}));
 const STATUS={gevraagd:'Gevraagd',ja:'Uitgeleend',nee:'Geweigerd',terug:'Teruggebracht',geannuleerd:'Geannuleerd'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch(e){}}};
 let GR=[],REQ=[],FG=[],busy=false,laden=null,MIX=!!store.get('vr',false);
@@ -28,7 +31,7 @@ async function laad(){
  for(const [u,k] of kasten){if(!k)continue;const info=leden.get(u);
   for(const nr of k.spellen||[]){const c=SK.CAT.find(x=>x.nr===nr);if(!c)continue;
    FG.push({...SK.spelVan(c,u,k.weg||[]),_eig:u,_eigNaam:info.naam,_groep:info.groep,_weg:(k.weg||[]).includes(nr)})}}
- FG.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'})||a._eigNaam.localeCompare(b._eigNaam));
+ FG.sort((a,b)=>spelSort(a,b)||a._eigNaam.localeCompare(b._eigNaam));
  badge();if(MIX)meng();else knoppen();
 }
 const inkomend=()=>REQ.filter(r=>r.eigenaar===SK.uid&&r.status==='gevraagd');
@@ -93,7 +96,7 @@ function teken(){
  ${L1.length||L2.length||L3.length?`<div class="alist">
   ${L1.map(r=>rij(teLaat(r)?' late':'',`<b>${esc(naam(r.nr))}</b><span>geleend van ${esc(r.eigenaarNaam||'een vriend')} · sinds ${toon(tsDag(r.t2))}${datumTekst(r)}</span>`)).join('')}
   ${L2.map(r=>rij(teLaat(r)?' late':'',`<b>${esc(naam(r.nr))}</b><span>uitgeleend aan ${esc(r.lenerNaam)} · sinds ${toon(tsDag(r.t2))}${datumTekst(r)}</span>`,(teLaat(r)&&navigator.share?`<button class="chip" data-herinner="${r.id}">Herinneren</button>`:'')+`<button class="chip" data-terug="${r.id}">Is terug</button>`)).join('')}
-  ${L3.map(g=>rij('',`<b>${esc(g.naam)}</b><span>uitgeleend aan ${esc(g.uitgeleend)}${g.uitgeleendOp?' · sinds '+toon(g.uitgeleendOp):''}</span>`,`<button class="chip" data-terugzelf="${g.nr}">Is terug</button>`)).join('')}
+  ${L3.map(g=>rij('',`<b>${esc(spelNaam(g))}</b><span>uitgeleend aan ${esc(g.uitgeleend)}${g.uitgeleendOp?' · sinds '+toon(g.uitgeleendOp):''}</span>`,`<button class="chip" data-terugzelf="${g.nr}">Is terug</button>`)).join('')}
  </div>`:'<p class="adm-note">Niets uitgeleend en niets geleend.</p>'}
  ${mijnVragen.length?`<div class="alist" style="margin-top:8px">${mijnVragen.map(r=>rij('',`<b>${esc(naam(r.nr))}</b><span>van ${esc(r.eigenaarNaam||'een vriend')} · ${STATUS[r.status]}</span>`,r.status==='gevraagd'?`<button class="chip" data-annuleer="${r.id}">Annuleren</button>`:'')).join('')}</div>`:''}
  </section>
@@ -109,13 +112,13 @@ function teken(){
  if($('vq')){$('vq').oninput=lijst;lijst()}
  $('vnew').onclick=nieuweGroep;
 }
-const naam=nr=>(SK.CAT.find(x=>x.nr===nr)||{}).naam||'een spel';
+const naam=nr=>spelNaam(SK.CAT.find(x=>x.nr===nr)||{})||'een spel';
 const groepNaam=id=>(GR.find(g=>g.id===id)||{}).naam||'';
 function lijst(){
  const q=($('vq').value||'').toLowerCase();
- const L=FG.filter(g=>!q||(g.naam+' '+g._eigNaam).toLowerCase().includes(q)).slice(0,150);
+ const L=FG.filter(g=>!q||(spelZoek(g)+' '+g._eigNaam).toLowerCase().includes(q)).slice(0,150);
  $('vlist').innerHTML=L.map(g=>{const [s,t]=statusVan(g),i=FG.indexOf(g);
-  return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><button class="athumb" data-i="${i}" aria-label="Info over ${esc(g.naam)}">${art(g)}</button><div class="ainfo"><b>${esc(g.naam)}</b><span>van ${esc(g._eigNaam)} · ${pl(g)} spelers · ${esc(g.tijd)}′</span></div>${s==='vrij'?`<button class="chip" data-vraag="${i}">Vraag te lenen</button>`:`<em class="vstat ${s}">${t}</em>`}</div>`}).join('')
+  return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><button class="athumb" data-i="${i}" aria-label="${esc(tr('Info over')+' '+spelNaam(g))}">${art(g)}</button><div class="ainfo"><b>${esc(spelNaam(g))}</b><span>van ${esc(g._eigNaam)} · ${pl(g)} spelers · ${esc(g.tijd)}′</span></div>${s==='vrij'?`<button class="chip" data-vraag="${i}">Vraag te lenen</button>`:`<em class="vstat ${s}">${t}</em>`}</div>`}).join('')
   ||'<p class="empty">Je vrienden hebben nog geen spellen in hun kast.</p>'}
 
 async function doe(fn,ok){if(busy)return;busy=true;try{await fn();if(ok)toast(ok);laden=laad();await laden;if(!$('v-vrienden').hidden)teken()}catch(e){console.error(e);toast('Dat lukte niet. Probeer het opnieuw.')}finally{busy=false}}

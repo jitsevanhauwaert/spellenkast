@@ -1,12 +1,13 @@
 /* Talen: Nederlands (zoals geschreven), Engels en Frans.
    De app is in het Nederlands gebouwd. Dit bestand vertaalt elke schermtekst op het moment dat hij
    verschijnt: vaste zinnen via de tabel W, zinnen met getallen of namen via de patronen P.
-   Beschrijvingen en spelregels van spellen worden NIET vertaald (die staan in .desc en .rules).
+   Spelbeschrijvingen worden afzonderlijk vertaald via data/vertalingen.json; spelregels blijven origineel.
    Taal: eigen keuze (pk_lang) of anders de taal van de gsm. Nieuwe tekst in de app? Voeg hem hier toe. */
 (function(){
 const store={get(){try{return localStorage.getItem('pk_lang')}catch(e){return null}},set(v){try{localStorage.setItem('pk_lang',v)}catch(e){}}};
 const nav=(navigator.language||'en').slice(0,2).toLowerCase();
-const LANG=store.get()||(['nl','fr','en'].includes(nav)?nav:'en');
+const gekozen=store.get();
+const LANG=['nl','fr','en'].includes(gekozen)?gekozen:(['nl','fr','en'].includes(nav)?nav:'en');
 window.LANG=LANG;document.documentElement.lang=LANG;
 window.setLang=v=>{store.set(v);location.reload()};
 window.langPicker=()=>`<label class="adm-name">Taal · Language · Langue<select id="langsel" class="langsel">${[['nl','Nederlands'],['en','English'],['fr','Français']].map(([k,l])=>`<option value="${k}"${k===LANG?' selected':''}>${l}</option>`).join('')}</select></label>`;
@@ -17,6 +18,8 @@ const E=LANG==='en';
 
 /* [Nederlands, English, Français] */
 const W=[
+["Je bewerkt de oorspronkelijke spelgegevens.","You are editing the original game details.","Tu modifies les données originales du jeu."],
+["Info over","Info about","Infos sur"],
 // algemeen en tabs
 ["Help me kiezen","Help me choose","Aide-moi à choisir"],["Alle spellen","All games","Tous les jeux"],["Vrienden","Friends","Amis"],["Mijn kast","My shelf","Mon armoire"],
 ["Sluiten","Close","Fermer"],["Annuleren","Cancel","Annuler"],["Opslaan","Save","Enregistrer"],["Opslaan…","Saving…","Enregistrement…"],["Verwijderen","Remove","Supprimer"],
@@ -213,7 +216,7 @@ function T(s){
  for(const [re,f] of P){const m=s.match(re);if(m)return f(m)}
  if(s.includes(' · ')){const parts=s.split(' · ');const out=parts.map(p=>T(p)??p);if(out.some((x,i)=>x!==parts[i]))return out.join(' · ')}
  return null}
-const SKIP='.desc,.rules,input,textarea,script,style,.cb h3,.pick h3,#sh-t';
+const SKIP='.desc,.rules li,input,textarea,script,style,.cb h3,.pick h3,#sh-t';
 function textNode(node){
  const p=node.parentElement;if(!p||p.closest(SKIP))return;
  const raw=node.nodeValue,s=raw.trim();if(!s||!/[A-Za-zÀ-ÿ]/.test(s))return;

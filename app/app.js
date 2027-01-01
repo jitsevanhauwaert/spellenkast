@@ -68,6 +68,11 @@ document.body.insertAdjacentHTML('afterbegin',`
 
 let G=Array.isArray(window.__G)?window.__G:[];
 const SK=window.SK;const FREE=25;
+/* Enkel weergave en zoeken gebruiken vertalingen. Formulieren en opslaan houden de oorspronkelijke gegevens. */
+const spelNaam=SK.spelNaam||(g=>g.naam||'');
+const spelTekst=SK.spelTekst||((g,k)=>g[k]??'');
+const spelZoek=SK.spelZoek||(g=>[g.naam,g.beschrijving].filter(Boolean).join(' '));
+const spelSort=SK.spelSort||((a,b)=>spelNaam(a).localeCompare(spelNaam(b),'nl',{sensitivity:'base'}));
 /* Spellen van vrienden kunnen tijdelijk mee in G zitten (veld _eig = eigenaar). OWN() = enkel mijn kast. */
 const OWN=()=>G.filter(g=>!g._eig);
 const GH={owner:'jitsevanhauwaert',repo:'spellenkast',branch:'main'};
@@ -82,9 +87,9 @@ const tm=g=>(g.tmin===g.tmax?g.tmin:g.tmin+'–'+g.tmax)+' min';
 const ini=n=>String(n).replace(/[^\p{L}\p{N} ]/gu,'').split(' ').filter(Boolean).slice(0,2).map(w=>/^\d+$/.test(w)?w:w[0]).join('').replace(/^(\d+).*/,'$1').toUpperCase();
 const okImg=u=>typeof u==='string'&&(/^\.\.\/img\/[\w.-]+$/.test(u)||(/^foto:/.test(u)&&!!LOCALIMG[u]));
 const imgSrc=g=>LOCALIMG[g.img]||g.img;
-const art=g=>LOCALIMG[g.img]?`<img src="${LOCALIMG[g.img]}" alt="">`:!okImg(g.img)?`<div class="ph">${esc(ini(g.naam))}</div>`:`<img src="${esc(g.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>${esc(ini(g.naam))}</div>'">`;
+const art=g=>LOCALIMG[g.img]?`<img src="${LOCALIMG[g.img]}" alt="">`:!okImg(g.img)?`<div class="ph">${esc(ini(spelNaam(g)))}</div>`:`<img src="${esc(g.img)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=ph>${esc(ini(spelNaam(g)))}</div>'">`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sk_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sk_'+k,JSON.stringify(v))}catch(e){}}};
-const sortG=()=>G.sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}));
+const sortG=()=>G.sort((a,b)=>spelSort(a,b));
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3500)}
 const lent=g=>!!(g.uitgeleend&&String(g.uitgeleend).trim());
 /* Favorieten en 'gespeeld' blijven op dit toestel bewaard (geen account, geen GitHub-opslag). */
@@ -117,16 +122,16 @@ function open(g){
  const base=baseOf(g),exps=expsOf(g);
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
- <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(g.naam)}</h2>
+ <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(spelNaam(g))}</h2>
  <div class="hbtns">
   <button class="favbtn${isFav(g)?' on':''}" id="shfav" aria-pressed="${isFav(g)}">${I.heart}<span>${isFav(g)?'Favoriet':'Bewaar als favoriet'}</span></button>
   <button class="favbtn playedbtn${isPlayed(g)?' on':''}" id="shplayed" aria-pressed="${isPlayed(g)}">${I.check}<span>${isPlayed(g)?'Al gespeeld':'Markeer als gespeeld'}</span></button>
  </div>
  ${g._eig?`<div class="borrow"><p class="lentbar">${I.users}<span>van ${esc(g._eigNaam)}</span></p>${window.VR?VR.knop(g):''}</div>`:lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
- <p class="desc">${esc(g.beschrijving)}</p>
- ${base?`<p class="expbar">${I.grid}<span><b>Uitbreiding</b> van <button class="lnk" data-go="${base.nr}">${esc(base.naam)}</button></span></p>`:''}
- ${exps.length?`<section class="expans"><h3>Uitbreidingen bij dit spel</h3><div class="expchips">${exps.map(x=>`<button class="chip" data-go="${x.nr}">${esc(x.naam)}${lent(x)?' · uitgeleend':''}</button>`).join('')}</div><p class="adm-note">Tik op een uitbreiding voor de uitleg.</p></section>`:''}
+ <p class="desc">${esc(spelTekst(g,'beschrijving'))}</p>
+ ${base?`<p class="expbar">${I.grid}<span><b>Uitbreiding</b> van <button class="lnk" data-go="${base.nr}">${esc(spelNaam(base))}</button></span></p>`:''}
+ ${exps.length?`<section class="expans"><h3>Uitbreidingen bij dit spel</h3><div class="expchips">${exps.map(x=>`<button class="chip" data-go="${x.nr}">${esc(spelNaam(x))}${lent(x)?' · uitgeleend':''}</button>`).join('')}</div><p class="adm-note">Tik op een uitbreiding voor de uitleg.</p></section>`:''}
  ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
  <dl><dt>Thema</dt><dd>${esc(g.thema)}</dd><dt>Soort spel</dt><dd>${esc(g.soort)}</dd><dt>Hoe speel je</dt><dd>${esc(g.mechanismen)}</dd>
  <dt>Moeilijkheid</dt><dd>${['','Snel uitgelegd','Wat uitleg nodig','Echte uitdaging'][g.w]||''}</dd>${g.coop?'<dt>Samen</dt><dd>Iedereen speelt samen tegen het spel</dd>':''}</dl></div>
@@ -154,7 +159,7 @@ function chips(id,items,isOn,toggle,dot){const el=$(id);el.querySelectorAll('.ch
   if(dot){b.style.setProperty('--c',K[v]);b.innerHTML='<i class="dot"></i>'}b.append(l);b.onclick=()=>{toggle(v);renderAll()};el.append(b)})}
 function match(g){
  if(!EXP&&isExp(g))return false;
- if(F.q){const q=F.q.toLowerCase();const hay=(g.naam+' '+g.thema+' '+g.soort+' '+(g.mechanismen||'')+' '+(g.beschrijving||'')).toLowerCase();if(!hay.includes(q))return false}
+ if(F.q){const q=F.q.toLowerCase();const hay=(spelZoek(g)+' '+g.thema+' '+g.soort+' '+(g.mechanismen||'')).toLowerCase();if(!hay.includes(q))return false}
  if(F.p&&(F.p<g.pmin||F.p>g.pmax))return false;
  if(F.t&&g.tmin>F.t)return false;
  if(F.types.length&&!F.types.includes(g.speltype))return false;
@@ -168,7 +173,7 @@ function match(g){
  if(F.ex.includes('teams')&&!g.teams)return false;
  if(F.ex.includes('easy')&&g.w!==1)return false;
  return true}
-const cardHtml=g=>`<button class="card${lent(g)?' islent':''}${isPlayed(g)?' isplayed':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(g.naam)}${isPlayed(g)?' <span class="playedmark" title="Al gespeeld">✓</span>':''}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div>${g._eig?`<p class="owner">van ${esc(g._eigNaam)}</p>`:''}</div></button>`;
+const cardHtml=g=>`<button class="card${lent(g)?' islent':''}${isPlayed(g)?' isplayed':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(spelNaam(g))}${isPlayed(g)?' <span class="playedmark" title="Al gespeeld">✓</span>':''}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div>${g._eig?`<p class="owner">van ${esc(g._eigNaam)}</p>`:''}</div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
  $('sort').value=F.sort||'naam';
@@ -180,7 +185,7 @@ function renderAll(){
   F.ex=F.ex.includes(v)?F.ex.filter(x=>x!==v):[...F.ex.filter(x=>v==='played'?x!=='new':v==='new'?x!=='played':true),v];
  });
  let L=G.filter(match);
- const S={naam:(a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'}),kort:(a,b)=>a.tmin-b.tmin||a.tmax-b.tmax||S.naam(a,b),lang:(a,b)=>b.tmax-a.tmax||b.tmin-a.tmin||S.naam(a,b),spelers:(a,b)=>b.pmax-a.pmax||b.pmin-a.pmin||S.naam(a,b),nieuw:(a,b)=>b.nr-a.nr};
+ const S={naam:(a,b)=>spelSort(a,b),kort:(a,b)=>a.tmin-b.tmin||a.tmax-b.tmax||S.naam(a,b),lang:(a,b)=>b.tmax-a.tmax||b.tmin-a.tmin||S.naam(a,b),spelers:(a,b)=>b.pmax-a.pmax||b.pmin-a.pmin||S.naam(a,b),nieuw:(a,b)=>b.nr-a.nr};
  L=L.slice().sort(S[F.sort]||S.naam);
  const total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const nf=(F.p?1:0)+(F.t?1:0)+F.types.length+(F.age?1:0)+F.ex.length;$('fcount').textContent=nf||'';$('reset').hidden=!nf&&!F.q;
@@ -297,7 +302,7 @@ function results(){
  v.innerHTML=`<section class="qcard res"><h2>${R.length===1?'Dit spel past perfect':'Deze '+R.length+' spellen passen'}</h2>
  <p class="why">${esc(summary())} ${R.length>3?'Onze drie favorieten staan bovenaan.':''} Tik op een spel voor meer uitleg.</p>
  <div class="exp-toggle-row">${expToggleHtml()}</div>
- <div class="top">${top.map((g,i)=>`<button class="pick" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div>${art(g)}</div><div><span class="medal">${['Beste keuze','Ook een aanrader','Of probeer'][i]}</span><h3>${esc(g.naam)}</h3><p>${esc(reason(g))}</p></div></button>`).join('')}</div>
+ <div class="top">${top.map((g,i)=>`<button class="pick" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div>${art(g)}</div><div><span class="medal">${['Beste keuze','Ook een aanrader','Of probeer'][i]}</span><h3>${esc(spelNaam(g))}</h3><p>${esc(reason(g))}</p></div></button>`).join('')}</div>
  ${rest.length?`<h3 style="margin:24px 0 10px;font-size:22px">Past ook</h3><div class="grid" style="padding:0">${rest.map(cardHtml).join('')}</div>`:''}
  <div class="btnrow"><button class="btn" id="again">Opnieuw kiezen</button>${hist.length?'<button class="btn sec" id="back2">← Vorige vraag</button>':''}</div></section>`;
  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
@@ -316,7 +321,7 @@ function renderQ(){
  <div class="opts">${opts.map(o=>`<button class="opt${q.num?' num':''}" data-i="${o.i}"${o.c?'':' disabled'}><b>${o.l}</b>${o.s?`<span>${o.s}</span>`:''}<em class="n">${o.c?o.c+(o.c===1?' spel':' spellen')+(o.c<=MAXR?' · klaar':''):'geen spel'}</em></button>`).join('')}</div>
  <div class="qnav">${hist.length?'<button class="lnk" id="back">← Vorige vraag</button>':'<span></span>'}${hist.length>=2?'<button class="lnk" id="now">Toon de beste 10 nu</button>':'<button class="lnk" id="skip">Ik kijk liever zelf</button>'}</div>
  <div class="exp-toggle-row">${expToggleHtml()}</div></section>
- <h3 class="peek-t">Een greep uit de kast</h3><div class="peek">${PEEK.map(g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}</div><h3>${esc(g.naam)}</h3></button>`).join('')}</div>`;
+ <h3 class="peek-t">Een greep uit de kast</h3><div class="peek">${PEEK.map(g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}</div><h3>${esc(spelNaam(g))}</h3></button>`).join('')}</div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{hist.push({A:{...A},F2:new Set(F2)});if(q.forced)F2.add(q.k);A[q.k]=q.o[b.dataset.i][0];renderQ();v.scrollIntoView({block:'start'})});
  v.querySelectorAll('.peek .card').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
  if($('back'))$('back').onclick=back;
@@ -329,17 +334,17 @@ function renderQ(){
 let busy=false;
 function renderAdmin(){
  const q=($('aq').value||'').toLowerCase();
- const L=OWN().filter(g=>!q||g.naam.toLowerCase().includes(q));
+ const L=OWN().filter(g=>!q||spelZoek(g).toLowerCase().includes(q));
  $('astat').textContent=SK.prem?`${OWN().length} spellen in je kast.`:`${OWN().length} van ${FREE} gratis plaatsen gebruikt.`;
  {const f=$('fullv');if(f){f.hidden=!!SK.prem;f.onclick=()=>window.PAY&&PAY.toon()}}
  $('alist').innerHTML=L.map(g=>{
   const base=baseOf(g);
-  const meta=lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:base?`Uitbreiding van ${esc(base.naam)}`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`;
-  return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(g.naam)}</b><span>${meta}</span></div>${lent(g)?`<button class="chip" data-back="${g.nr}">Terug</button>`:''}<button class="chip" data-e="${g.nr}">Aanpassen</button></div>`;
+  const meta=lent(g)?`<em class="alent">Bij ${esc(g.uitgeleend)}${g.uitgeleendOp?' · '+esc(new Date(g.uitgeleendOp+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</em>`:base?`Uitbreiding van ${esc(spelNaam(base))}`:`${esc(g.speltype)} · ${pl(g)} spelers · ${esc(g.tijd)}′`;
+  return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><div class="athumb">${art(g)}</div><div class="ainfo"><b>${esc(spelNaam(g))}</b><span>${meta}</span></div>${lent(g)?`<button class="chip" data-back="${g.nr}">Terug</button>`:''}<button class="chip" data-e="${g.nr}">Aanpassen</button></div>`;
  }).join('')||'<p class="empty">Geen spel gevonden.</p>';
 }
 $('aq').addEventListener('input',renderAdmin);
-$('alist').addEventListener('click',e=>{const k=e.target.closest('[data-back]');if(k){if(busy)return;const g=G.find(x=>x.nr==k.dataset.back);const ng={...g};delete ng.uitgeleend;delete ng.uitgeleendOp;save(G.map(x=>x.nr===g.nr?ng:x),`${g.naam} staat terug in de kast.`);return}
+$('alist').addEventListener('click',e=>{const k=e.target.closest('[data-back]');if(k){if(busy)return;const g=G.find(x=>x.nr==k.dataset.back);const ng={...g};delete ng.uitgeleend;delete ng.uitgeleendOp;save(G.map(x=>x.nr===g.nr?ng:x),`${spelNaam(g)} staat terug in de kast.`);return}
  const b=e.target.closest('[data-e]');if(b)edit(G.find(g=>g.nr==b.dataset.e))});
 $('add').onclick=()=>edit(null);
 $('copyall').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(G,null,1));toast('De lijst staat op je klembord.')}catch(e){toast('Kopiëren lukte niet in deze weergave.')}};
@@ -386,10 +391,11 @@ function edit(g){
  const d=g?{...g}:{naam:'',speltype:'Party',pmin:2,pmax:4,tmin:30,tmax:30,age:8,thema:'',soort:'',mechanismen:'',beschrijving:'',w:1,vibe:'luchtig',teams:false,img:''};
  let newImg=d.img;
  const opt=(arr,cur)=>arr.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`).join('');
- const bases=OWN().filter(x=>x.nr!==d.nr&&!isExp(x)).sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'})).map(x=>[x.nr,x.naam]);
+ const bases=OWN().filter(x=>x.nr!==d.nr&&!isExp(x)).sort((a,b)=>spelSort(a,b)).map(x=>[x.nr,spelNaam(x)]);
  const baseOpt='<option value="">Nee, dit is een basisspel</option>'+opt(bases,d.uitbreidingVan||'');
  openSheet(K[d.speltype]||'#555',`<form id="ef" class="ef" novalidate>
  <h2 id="sh-t">${isNew?'Spel toevoegen':'Spel aanpassen'}</h2>
+ ${!isNew&&window.LANG!=='nl'?'<p class="adm-note">Je bewerkt de oorspronkelijke spelgegevens.</p>':''}
  <div class="ephoto"><div class="athumb big" id="eimg">${art(d)}</div>
   ${SK.owner?`<label class="chip filebtn">Foto kiezen<input type="file" id="efile" accept="image/*" hidden></label><span class="adm-note" id="ephs"></span>`:''}</div>
  <label>Naam<input name="naam" required value="${esc(d.naam)}"></label>
@@ -414,8 +420,8 @@ function edit(g){
  const f=$('ef');
  f.querySelector('[name=naam]').focus();
  if(isNew)f.elements.naam.addEventListener('input',()=>{const q=norm(f.elements.naam.value);
-  const hit=q.length<3?[]:SK.CAT.filter(x=>!OWN().some(y=>y.nr===x.nr)&&(norm(x.naam).includes(q)||lev(norm(x.naam),q)<=2)).slice(0,3);
-  $('eerr').innerHTML=hit.length?'Staat al in de bibliotheek: '+hit.map(x=>`<button type="button" class="chip" data-addcat="${x.nr}">${esc(x.naam)} toevoegen</button>`).join(' '):'';
+  const hit=q.length<3?[]:SK.CAT.filter(x=>!OWN().some(y=>y.nr===x.nr)&&[x.naam,spelNaam(x)].some(n=>norm(n).includes(q)||lev(norm(n),q)<=2)).slice(0,3);
+  $('eerr').innerHTML=hit.length?'Staat al in de bibliotheek: '+hit.map(x=>`<button type="button" class="chip" data-addcat="${x.nr}">${esc(spelNaam(x))} toevoegen</button>`).join(' '):'';
   $('eerr').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)));});
  f.speltype.onchange=()=>$('sh').style.setProperty('--c',K[f.speltype.value]);
  /* Kies je een basisspel, dan wordt 'soort' automatisch 'Uitbreiding'.
@@ -437,7 +443,7 @@ function edit(g){
   }catch(err){$('ephs').textContent='Uploaden lukte niet. Probeer een andere foto.'}finally{busy=false}};
  if($('edel'))$('edel').onclick=()=>{
   const b=$('edel');if(b.dataset.sure){
-   save(G.filter(x=>x.nr!==g.nr),`${g.naam} is uit je kast gehaald.`);
+   save(G.filter(x=>x.nr!==g.nr),`${spelNaam(g)} is uit je kast gehaald.`);
    return}
   b.dataset.sure='1';b.textContent='Zeker? Tik nog eens';};
  f.onsubmit=e=>{e.preventDefault();if(busy)return;
@@ -498,7 +504,7 @@ function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 async function addFromCat(nr){
  if(busy)return;if(!SK.prem&&OWN().length>=FREE){if(window.PAY)PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);else toast(`De gratis versie houdt ${FREE} spellen bij.`);return}
  const c=SK.CAT.find(x=>x.nr===nr);if(!c)return;busy=true;
- try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();setSub();renderAdmin();close();toast(`${c.naam} staat in je kast.`)}
+ try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();setSub();renderAdmin();close();toast(`${spelNaam(c)} staat in je kast.`)}
  catch(e){console.error(e);toast('Toevoegen lukte niet. Probeer het opnieuw.')}finally{busy=false}}
 function bieb(){
  openSheet('#e8590c',`<div class="ef"><h2 id="sh-t">Bibliotheek</h2>
@@ -506,8 +512,8 @@ function bieb(){
  <input class="search" id="bq" type="search" placeholder="Zoek een spel" aria-label="Zoek in de bibliotheek">
  <div class="alist" id="blist"></div>
  <div class="close erow"><button type="button" class="btn sec" id="bclose">Sluiten</button><button type="button" class="btn" id="bnew">+ Nieuw spel</button></div></div>`);
- const draw=()=>{const q=norm($('bq').value);const L=SK.CAT.filter(x=>!q||norm(x.naam).includes(q)).sort((a,b)=>a.naam.localeCompare(b.naam,'nl',{sensitivity:'base'})).slice(0,80);
-  $('blist').innerHTML=L.map(x=>{const inK=OWN().some(y=>y.nr===x.nr);return `<div class="arow" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(x.naam))}</div></div><div class="ainfo"><b>${esc(x.naam)}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<button class="chip" data-addcat="${x.nr}">Toevoegen</button>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
+ const draw=()=>{const q=norm($('bq').value);const L=SK.CAT.filter(x=>!q||[x.naam,spelNaam(x)].some(n=>norm(n).includes(q))).sort((a,b)=>spelSort(a,b)).slice(0,80);
+  $('blist').innerHTML=L.map(x=>{const inK=OWN().some(y=>y.nr===x.nr);return `<div class="arow" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(spelNaam(x)))}</div></div><div class="ainfo"><b>${esc(spelNaam(x))}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<button class="chip" data-addcat="${x.nr}">Toevoegen</button>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
   $('blist').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)))};
  $('bq').oninput=draw;draw();$('bq').focus();$('bclose').onclick=close;$('bnew').onclick=()=>edit(null);
 }
@@ -545,5 +551,5 @@ if(SK.admin){const a=$('admin');a.hidden=false;
  a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="impb">Populaire spellen in de bibliotheek zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
  $('imp').onclick=async()=>{if(busy)return;busy=true;$('imp').textContent='Bezig met importeren…';try{const n=await SK.importJitse();toast(n+' spellen geïmporteerd. De app laadt opnieuw.');setTimeout(()=>location.reload(),1500)}catch(e){console.error(e);$('imp').textContent='Importeren lukte niet: '+(e.message||e)}finally{busy=false}};
  $('impb').onclick=async()=>{if(busy)return;busy=true;$('impb').textContent='Bezig…';try{const n=await SK.importBieb();$('impb').textContent=n?n+' spellen toegevoegd aan de bibliotheek.':'Alles stond er al in.'}catch(e){console.error(e);$('impb').textContent='Lukte niet: '+(e.message||e)}finally{busy=false}};
- $('mld').onclick=async()=>{const L=await SK.meldingen();$('mlist').innerHTML=L.length?L.map(m=>`<p class="adm-note"><b>${esc((SK.CAT.find(x=>x.nr===m.nr)||{}).naam||m.nr)}</b>: ${esc(m.tekst)}</p>`).join(''):'<p class="adm-note">Geen meldingen.</p>'}}
+ $('mld').onclick=async()=>{const L=await SK.meldingen();$('mlist').innerHTML=L.length?L.map(m=>`<p class="adm-note"><b>${esc(spelNaam(SK.CAT.find(x=>x.nr===m.nr)||{})||m.nr)}</b>: ${esc(m.tekst)}</p>`).join(''):'<p class="adm-note">Geen meldingen.</p>'}}
 }
