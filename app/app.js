@@ -119,7 +119,7 @@ setSub();
 function openSheet(color,html){const sh=$('sh');sh.style.setProperty('--c',color);sh.innerHTML=html;$('sheet').classList.add('show')}
 function open(g){
  const bgimg=okImg(g.img)?`<img class="hbg" src="${esc(imgSrc(g))}" alt="">`:'';
- const base=baseOf(g),exps=expsOf(g);
+ const base=baseOf(g),exps=expsOf(g),regels=spelTekst(g,'regels');
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(spelNaam(g))}</h2>
@@ -132,8 +132,8 @@ function open(g){
  <p class="desc">${esc(spelTekst(g,'beschrijving'))}</p>
  ${base?`<p class="expbar">${I.grid}<span><b>Uitbreiding</b> van <button class="lnk" data-go="${base.nr}">${esc(spelNaam(base))}</button></span></p>`:''}
  ${exps.length?`<section class="expans"><h3>Uitbreidingen bij dit spel</h3><div class="expchips">${exps.map(x=>`<button class="chip" data-go="${x.nr}">${esc(spelNaam(x))}${lent(x)?' · uitgeleend':''}</button>`).join('')}</div><p class="adm-note">Tik op een uitbreiding voor de uitleg.</p></section>`:''}
- ${Array.isArray(g.regels)&&g.regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${g.regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
- <dl><dt>Thema</dt><dd>${esc(g.thema)}</dd><dt>Soort spel</dt><dd>${esc(g.soort)}</dd><dt>Hoe speel je</dt><dd>${esc(g.mechanismen)}</dd>
+ ${Array.isArray(regels)&&regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
+ <dl><dt>Thema</dt><dd class="gdata">${esc(spelTekst(g,'thema'))}</dd><dt>Soort spel</dt><dd class="gdata">${esc(spelTekst(g,'soort'))}</dd><dt>Hoe speel je</dt><dd class="gdata">${esc(spelTekst(g,'mechanismen'))}</dd>
  <dt>Moeilijkheid</dt><dd>${['','Snel uitgelegd','Wat uitleg nodig','Echte uitdaging'][g.w]||''}</dd>${g.coop?'<dt>Samen</dt><dd>Iedereen speelt samen tegen het spel</dd>':''}</dl></div>
  ${SK.owner&&!g._eig&&(SK.CAT.find(x=>x.nr===g.nr)||{}).door!==SK.uid?`<div class="hbody"><p class="adm-note" id="repw"><button class="lnk" id="shrep">Fout of ongepaste inhoud melden</button></p></div>`:''}
  <div class="close"><button class="btn" id="shc">Sluiten</button></div>`);

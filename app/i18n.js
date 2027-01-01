@@ -1,7 +1,7 @@
 /* Talen: Nederlands (zoals geschreven), Engels en Frans.
    De app is in het Nederlands gebouwd. Dit bestand vertaalt elke schermtekst op het moment dat hij
    verschijnt: vaste zinnen via de tabel W, zinnen met getallen of namen via de patronen P.
-   Spelbeschrijvingen worden afzonderlijk vertaald via data/vertalingen.json; spelregels blijven origineel.
+   Spelbeschrijvingen, spelregels, thema's, soorten en mechanismen worden afzonderlijk vertaald via data/vertalingen.json.
    Taal: eigen keuze (pk_lang) of anders de taal van de gsm. Nieuwe tekst in de app? Voeg hem hier toe. */
 (function(){
 const store={get(){try{return localStorage.getItem('pk_lang')}catch(e){return null}},set(v){try{localStorage.setItem('pk_lang',v)}catch(e){}}};
@@ -216,7 +216,7 @@ function T(s){
  for(const [re,f] of P){const m=s.match(re);if(m)return f(m)}
  if(s.includes(' · ')){const parts=s.split(' · ');const out=parts.map(p=>T(p)??p);if(out.some((x,i)=>x!==parts[i]))return out.join(' · ')}
  return null}
-const SKIP='.desc,.rules li,input,textarea,script,style,.cb h3,.pick h3,#sh-t';
+const SKIP='.desc,.rules li,.gdata,input,textarea,script,style,.cb h3,.pick h3,#sh-t';
 function textNode(node){
  const p=node.parentElement;if(!p||p.closest(SKIP))return;
  const raw=node.nodeValue,s=raw.trim();if(!s||!/[A-Za-zÀ-ÿ]/.test(s))return;
