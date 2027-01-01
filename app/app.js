@@ -1,5 +1,5 @@
 /* Spellenkast (meerdere gebruikers): zelfde app als ../app.js, maar de spellen komen uit Firebase.
-   De brug naar Firebase (inloggen, opslaan) staat in index.html als window.SK. */
+   De brug naar Firebase (inloggen, opslaan) staat in online.js als window.SK. */
 {
 /* ---------- markup ---------- */
 const I={
@@ -57,6 +57,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
  <p class="adm-note"><span id="astat"></span> <button class="lnk" id="fullv" hidden>Volledige versie</button></p>
  ${window.langPicker?langPicker():''}
+ <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
  <div id="alist" class="alist"></div>
  <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
  <div id="admin" hidden></div>
@@ -68,6 +69,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 
 let G=Array.isArray(window.__G)?window.__G:[];
 const SK=window.SK;const FREE=25;
+const errText=(e,msg)=>window.ShelfCore?.errorText(e,msg)||msg;
 /* Enkel weergave en zoeken gebruiken vertalingen. Formulieren en opslaan houden de oorspronkelijke gegevens. */
 const spelNaam=SK.spelNaam||(g=>g.naam||'');
 const spelTekst=SK.spelTekst||((g,k)=>g[k]??'');
@@ -120,6 +122,7 @@ function openSheet(color,html){const sh=$('sh');sh.style.setProperty('--c',color
 function open(g){
  const bgimg=okImg(g.img)?`<img class="hbg" src="${esc(imgSrc(g))}" alt="">`:'';
  const base=baseOf(g),exps=expsOf(g),regels=spelTekst(g,'regels');
+ const automatic=['beschrijving','regels','thema','soort','mechanismen'].some(k=>SK.spelStatus?.(g,k)==='automatisch');
  openSheet(K[g.speltype]||'#555',`<div class="handle"></div><button class="x" id="shx" aria-label="Sluiten">${I.close}</button>
  <div class="hero">${bgimg}<div class="hart">${art(g)}</div></div>
  <div class="hbody"><span class="badge">${esc(g.speltype)}</span><h2 id="sh-t">${esc(spelNaam(g))}</h2>
@@ -130,6 +133,7 @@ function open(g){
  ${g._eig?`<div class="borrow"><p class="lentbar">${I.users}<span>van ${esc(g._eigNaam)}</span></p>${window.VR?VR.knop(g):''}</div>`:lent(g)?`<p class="lentbar">${I.users}<span>${esc(lentTxt(g))}</span></p>`:''}
  <div class="facts"><div>${I.users}<b>${pl(g)}</b><span>spelers</span></div><div>${I.clock}<b>${esc(g.tijd)}′</b><span>minuten</span></div><div>${I.age}<b>${esc(g.leeftijd)}</b><span>leeftijd</span></div></div>
  <p class="desc">${esc(spelTekst(g,'beschrijving'))}</p>
+ ${automatic?'<p class="adm-note">Een deel van deze spelinformatie is automatisch vertaald.</p>':''}
  ${base?`<p class="expbar">${I.grid}<span><b>Uitbreiding</b> van <button class="lnk" data-go="${base.nr}">${esc(spelNaam(base))}</button></span></p>`:''}
  ${exps.length?`<section class="expans"><h3>Uitbreidingen bij dit spel</h3><div class="expchips">${exps.map(x=>`<button class="chip" data-go="${x.nr}">${esc(spelNaam(x))}${lent(x)?' · uitgeleend':''}</button>`).join('')}</div><p class="adm-note">Tik op een uitbreiding voor de uitleg.</p></section>`:''}
  ${Array.isArray(regels)&&regels.length?`<section class="rules"><h3>Spelregels in het kort</h3><ol>${regels.map(r=>{const m=String(r).match(/^([^:]{2,22}):\s*(.*)$/);return `<li>${m?`<b>${esc(m[1])}</b> ${esc(m[2])}`:esc(r)}</li>`}).join('')}</ol></section>`:''}
@@ -419,10 +423,10 @@ function edit(g){
  </form>`);
  const f=$('ef');
  f.querySelector('[name=naam]').focus();
- if(isNew)f.elements.naam.addEventListener('input',()=>{const q=norm(f.elements.naam.value);
+ if(isNew){SK.loadCatalog?.().then(()=>{if(f.isConnected&&f.elements.naam.value)f.elements.naam.dispatchEvent(new Event('input'))}).catch(e=>console.warn('Bibliotheek:',e));f.elements.naam.addEventListener('input',()=>{const q=norm(f.elements.naam.value);
   const hit=q.length<3?[]:SK.CAT.filter(x=>!OWN().some(y=>y.nr===x.nr)&&[x.naam,spelNaam(x)].some(n=>norm(n).includes(q)||lev(norm(n),q)<=2)).slice(0,3);
   $('eerr').innerHTML=hit.length?'Staat al in de bibliotheek: '+hit.map(x=>`<button type="button" class="chip" data-addcat="${x.nr}">${esc(spelNaam(x))} toevoegen</button>`).join(' '):'';
-  $('eerr').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)));});
+  $('eerr').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)));});}
  f.speltype.onchange=()=>$('sh').style.setProperty('--c',K[f.speltype.value]);
  /* Kies je een basisspel, dan wordt 'soort' automatisch 'Uitbreiding'.
     Haal je die keuze weg, dan komt de vorige tekst terug. */
@@ -491,10 +495,10 @@ async function save(NG,msg){
  }catch(e){
   busy=false;lock(false);
   if(e&&e.limit&&window.PAY){PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);return}
-  const t=e&&e.limit?`De gratis versie houdt ${FREE} spellen bij.`:!navigator.onLine?'Je bent offline. Opslaan lukt pas met internet.':'Opslaan lukte niet. Probeer het zo meteen opnieuw.';
+  const t=e&&e.limit?`De gratis versie houdt ${FREE} spellen bij.`:!navigator.onLine?'Je bent offline. Opslaan lukt pas met internet.':errText(e,'Opslaan lukte niet. Probeer het zo meteen opnieuw.');
   console.error(e);if(err)err.textContent=t;else toast(t);return}
  busy=false;lock(false);
- G.length=0;G.push(...NG);sortG();
+ G.length=0;G.push(...NG);sortG();SK.cacheSnapshot?.();
  close();setSub();renderAdmin();if(!$('v-alle').hidden)renderAll();toast(msg+extra);
 }
 
@@ -504,9 +508,14 @@ function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 async function addFromCat(nr){
  if(busy)return;if(!SK.prem&&OWN().length>=FREE){if(window.PAY)PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);else toast(`De gratis versie houdt ${FREE} spellen bij.`);return}
  const c=SK.CAT.find(x=>x.nr===nr);if(!c)return;busy=true;
- try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();setSub();renderAdmin();close();toast(`${spelNaam(c)} staat in je kast.`)}
- catch(e){console.error(e);toast('Toevoegen lukte niet. Probeer het opnieuw.')}finally{busy=false}}
-function bieb(){
+ try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();SK.cacheSnapshot?.();setSub();renderAdmin();close();toast(`${spelNaam(c)} staat in je kast.`)}
+ catch(e){console.error(e);toast(errText(e,'Toevoegen lukte niet. Probeer het opnieuw.'))}finally{busy=false}}
+async function bieb(){
+ if(busy)return;busy=true;
+ openSheet('#e8590c','<div class="ef"><h2 id="sh-t">Bibliotheek</h2><p>Laden…</p><button class="btn sec" id="bloadingclose">Sluiten</button></div>');
+ $('bloadingclose').onclick=close;
+ try{await SK.loadCatalog()}catch(e){if($('bloadingclose')){const p=document.querySelector('#sh p');p.textContent=errText(e,'Laden lukte niet. Probeer opnieuw.');$('bloadingclose').textContent='Sluiten'}return}finally{busy=false}
+ if(!$('bloadingclose')||!$('sheet').classList.contains('show'))return;
  openSheet('#e8590c',`<div class="ef"><h2 id="sh-t">Bibliotheek</h2>
  <p class="adm-note">Alle spellen die gebruikers samen toevoegen. Tik op een spel om het in je kast te zetten.</p>
  <input class="search" id="bq" type="search" placeholder="Zoek een spel" aria-label="Zoek in de bibliotheek">
@@ -529,13 +538,13 @@ window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'kiezen'))
 renderQ();show(['alle','beheer'].includes(location.hash.slice(1))?location.hash.slice(1):'kiezen');
 
 /* ---------- eigenaar, QR-code en beheer ---------- */
-if(SK.owner){$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
+if(SK.owner){$('offpref').checked=window.ShelfCore.cacheEnabled();$('offpref').onchange=e=>{window.ShelfCore.setCacheEnabled(e.target.checked);if(e.target.checked)SK.cacheSnapshot?.()};$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
  let nt;$('kname').oninput=e=>{clearTimeout(nt);nt=setTimeout(async()=>{try{await SK.setNaam(e.target.value.trim());setSub()}catch(_){toast('Naam bewaren lukte niet.')}},600)}}
 if(SK.owner)$('t-vrienden').hidden=false;
 if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.slice(1));
 /* voor vrienden.js */
 window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent};
-$('showqr').onclick=()=>{$('qrimg').src=SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()};
+$('showqr').onclick=async()=>{try{$('qrimg').src=await SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()}catch(e){toast(errText(e,'QR-code laden lukte niet. Probeer opnieuw.'))}};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
 $('logout2').onclick=()=>SK.logout();
 $('delacct').onclick=()=>{
@@ -551,5 +560,5 @@ if(SK.admin){const a=$('admin');a.hidden=false;
  a.innerHTML=`<h3>Beheerder</h3><p class="adm-note"><button class="lnk" id="imp">Mijn lijst (data/games.json) in de bibliotheek en mijn kast zetten</button> · <button class="lnk" id="impb">Populaire spellen in de bibliotheek zetten</button> · <button class="lnk" id="mld">Meldingen bekijken</button></p><div id="mlist"></div>`;
  $('imp').onclick=async()=>{if(busy)return;busy=true;$('imp').textContent='Bezig met importeren…';try{const n=await SK.importJitse();toast(n+' spellen geïmporteerd. De app laadt opnieuw.');setTimeout(()=>location.reload(),1500)}catch(e){console.error(e);$('imp').textContent='Importeren lukte niet: '+(e.message||e)}finally{busy=false}};
  $('impb').onclick=async()=>{if(busy)return;busy=true;$('impb').textContent='Bezig…';try{const n=await SK.importBieb();$('impb').textContent=n?n+' spellen toegevoegd aan de bibliotheek.':'Alles stond er al in.'}catch(e){console.error(e);$('impb').textContent='Lukte niet: '+(e.message||e)}finally{busy=false}};
- $('mld').onclick=async()=>{const L=await SK.meldingen();$('mlist').innerHTML=L.length?L.map(m=>`<p class="adm-note"><b>${esc(spelNaam(SK.CAT.find(x=>x.nr===m.nr)||{})||m.nr)}</b>: ${esc(m.tekst)}</p>`).join(''):'<p class="adm-note">Geen meldingen.</p>'}}
+ $('mld').onclick=async()=>{const L=await SK.meldingen();await SK.gamesFor(L.map(m=>m.nr));$('mlist').innerHTML=L.length?L.map(m=>`<p class="adm-note"><b>${esc(spelNaam(SK.CAT.find(x=>x.nr===m.nr)||{})||m.nr)}</b>: ${esc(m.tekst)}</p>`).join(''):'<p class="adm-note">Geen meldingen.</p>'}}
 }

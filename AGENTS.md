@@ -36,7 +36,7 @@ Push naar de standaardbranch → GitHub Pages zet het online (`.nojekyll` blijft
 ## Meergebruikersversie "Shelf & Share" (map `app/`, in opbouw)
 Internationale naam: **Shelf & Share – Board Games**. Aparte app op https://jitsevanhauwaert.github.io/spellenkast/app/ waarin iedereen met een Google-account een
 eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aangepaste kopie van `app.js`,
-`app/index.html` bevat de brug naar Firebase (`window.SK`). De gewone app hierboven blijft ongewijzigd werken.
+`app/online.js` bevat de brug naar Firebase (`window.SK`); `app/start.js` start online of offline en `app/kern.js` deelt de vertaal- en cachelogica. De gewone app hierboven blijft ongewijzigd werken.
 - Firebase-project `spellenkast-e8fe4` op account games.jitse.firebase@gmail.com (= beheerder).
 - Regels: zie `FIRESTORE-REGELS.md`. Gratis = max. 25 spellen; `premium/{uid}` geeft onbeperkt.
 - Beheerder: in "Mijn kast" onderaan "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
@@ -50,6 +50,7 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
 - Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
   **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
   `data/vertalingen.json` bevat EN/FR-vertalingen voor de 147 bibliotheekspellen en de 103 spellen uit de persoonlijke lijst, inclusief beschrijvingen, thema, soort, mechanismen en alle 400 bestaande spelregelpunten. Titels worden vertaald waar passend.
+  `data/vertaling-bronnen.json` koppelt gecontroleerde vertalingen aan de exacte originele tekst. `data/auto-vertalingen.json` bevat afzonderlijke automatische voorstellen; zie VERTALINGEN.md.
   Gebruik `SK.spelNaam`/`SK.spelTekst` enkel voor weergave, niet voor opslaan. Onbekende spellen en ontbrekende vertalingen behouden de originele tekst.
 - Betalen (`app/betalen.js` + `server/`): volledige versie via Google Play Billing (Digital Goods API, alleen in
   de Android-app). Een Cloudflare Worker (`server/worker.js`) controleert de aankoop en schrijft `premium/{uid}`;
@@ -58,7 +59,13 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Beheerder zet ze in Firebase met "Populaire spellen in de bibliotheek zetten" onderaan Mijn kast.
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
+## Openstaande wensen
+- Fase 1: automatische vertaalvoorstellen, beperkte Firebase-lezingen, offline lezen en foutmeldingen (testbranch). Praktijktest Android, echte Argos/Firestore-workflow en publicatie na akkoord nog nodig.
+- Daarna: synchronisatie van favorieten/gespeeld, privacy-instellingen en beveiligingscontrole, rondleiding.
+- Later: samen kiezen/stemmen, barcodes, aanbevelingen en verlanglijst; native Android alleen als de PWA-beperkingen het verantwoorden.
+
 ## Logboek
+- 2027-01-01 – Fase 1 voorbereid: eigen kast en vriendenspellen per benodigde ID, gedeelde bibliotheek pas ophalen bij gebruik; offline leesbare lokale kopie zonder privéfoto’s/leennamen, uitschakelbaar; duidelijke foutmeldingen NL/EN/FR; Argos-voorstellen met bronvingerafdrukken en afzonderlijke review-PR. Cache ss-v8. Tests met mock-Firebase en vertaalbronnen; fysieke Android- en echte workflowtest nog open. Niet live gezet.
 - 2027-01-01 – Op feedback uit de gesloten Play Store-test ook spelregels, thema's, spelsoorten, mechanismen en beschrijvingen van de persoonlijke lijst vertaald (250 spellen totaal, 400 regelpunten per taal); cacheversie ss-v7. Test omvat de daadwerkelijk gerenderde Agricola-detailkaart en alle vertaalrecords. Firebase-gegevens blijven origineel. Open: praktijktest Android, toekomstige zelf toegevoegde spellen hebben nog geen vertalingen.
 - 2027-01-01 – Vertalingen van 147 bibliotheekspellen gekoppeld in Shelf & Share, enkel weergave; taalkeuze en zoekfunctie behouden oorspronkelijke Firebase-gegevens. Cacheversie ss-v6. Automatische controle: `node tests/vertalingen.mjs`. Gepubliceerd op main na akkoord; feedback Android verwerkt in volgende wijziging.
 - 2026-12-07 – Play Console klaar en ingediend: app-inhoud (doelgroep 13+, gegevensveiligheid, inlog voor Google =
