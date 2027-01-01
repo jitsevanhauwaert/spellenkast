@@ -18,6 +18,22 @@ const E=LANG==='en';
 
 /* [Nederlands, English, Français] */
 const W=[
+["Een deel van deze spelinformatie is automatisch vertaald.","Some of this game information is machine-translated.","Une partie de ces informations a été traduite automatiquement."],
+["Bewaar mijn spellenkast voor offline gebruik","Save my shelf for offline use","Enregistrer mon armoire pour une utilisation hors ligne"],
+["Offline · alleen bekijken", "Offline · view only", "Hors ligne · consultation uniquement"],
+["Je ziet je laatst bewaarde spellenkast. Wijzigingen en lenen zijn pas mogelijk met internet.", "You are viewing your last saved shelf. Changes and borrowing require internet access.", "Tu consultes ta dernière armoire enregistrée. Les modifications et les prêts nécessitent Internet."],
+["Opnieuw verbinden", "Reconnect", "Se reconnecter"],
+["Lokale kopie wissen", "Clear local copy", "Effacer la copie locale"],
+["Geen verbinding", "No connection", "Pas de connexion"],
+["Je kunt nog een spel kiezen. Opslaan en lenen vereisen internet.", "You can still choose a game. Saving and borrowing require internet access.", "Tu peux encore choisir un jeu. Enregistrer et emprunter nécessitent Internet."],
+["Geen verbinding. Controleer je internet en probeer opnieuw.", "No connection. Check your internet and try again.", "Pas de connexion. Vérifie ta connexion Internet et réessaie."],
+["Je hebt geen toegang. Log opnieuw in of controleer je rechten.", "Access denied. Sign in again or check your permissions.", "Accès refusé. Reconnecte-toi ou vérifie tes autorisations."],
+["De dienst is tijdelijk te druk. Probeer het later opnieuw.", "The service is temporarily busy. Try again later.", "Le service est temporairement surchargé. Réessaie plus tard."],
+["Laden lukte niet. Probeer opnieuw.", "Could not load. Try again.", "Échec du chargement. Réessaie."],
+["Bekijk bewaarde kast", "View saved shelf", "Consulter l’armoire enregistrée"],
+["Het laden duurt langer dan verwacht.", "Loading is taking longer than expected.", "Le chargement prend plus de temps que prévu."],
+["Een onderdeel kon niet geladen worden. Herlaad de app.", "A component could not load. Reload the app.", "Un composant n’a pas pu être chargé. Recharge l’application."],
+["QR-code laden lukte niet. Probeer opnieuw.", "Could not load the QR code. Try again.", "Impossible de charger le code QR. Réessaie."],
 ["Je bewerkt de oorspronkelijke spelgegevens.","You are editing the original game details.","Tu modifies les données originales du jeu."],
 ["Info over","Info about","Infos sur"],
 // algemeen en tabs

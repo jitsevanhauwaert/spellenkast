@@ -24,9 +24,10 @@ const dagenTeLaat=tot=>tot?Math.floor((new Date(vandaag()+'T12:00')-new Date(tot
 
 /* ---- alles ophalen: mijn groepen, de kasten van de leden en de leenaanvragen ---- */
 async function laad(){
- GR=await SK.groepen();REQ=await SK.aanvragen();
+ [GR,REQ]=await Promise.all([SK.groepen(),SK.aanvragen()]);
  const leden=new Map();GR.forEach(g=>g.leden.forEach(u=>{if(u!==SK.uid&&!leden.has(u))leden.set(u,{groep:g.id,naam:(g.namen||{})[u]||'Vriend'})}));
  const kasten=await Promise.all([...leden.keys()].map(async u=>[u,await SK.kastVan(u)]));
+ await SK.gamesFor([...kasten.flatMap(([,k])=>k?.spellen||[]),...REQ.map(r=>r.nr)]);
  FG=[];
  for(const [u,k] of kasten){if(!k)continue;const info=leden.get(u);
   for(const nr of k.spellen||[]){const c=SK.CAT.find(x=>x.nr===nr);if(!c)continue;
@@ -78,7 +79,7 @@ function vraag(g){
 /* ---- het Vrienden-scherm ---- */
 window.renderVrienden=async function(){
  const v=$('v-vrienden');
- if(!laden){v.innerHTML='<p class="empty">Laden…</p>';laden=laad().catch(e=>{console.error(e);v.innerHTML='<p class="empty">Laden lukte niet. Controleer je internet.</p>';laden=null;throw e})}
+ if(!laden){v.innerHTML='<p class="empty">Laden…</p>';laden=laad().catch(e=>{console.error(e);v.innerHTML='<p class="empty" id="vrerr"></p><button class="btn sec" id="vrretry">Opnieuw</button>';$('vrerr').textContent=window.ShelfCore.errorText(e,'Laden lukte niet. Controleer je internet.');$('vrretry').onclick=window.renderVrienden;laden=null;throw e})}
  try{await laden}catch(e){return}
  teken();
 };
@@ -121,7 +122,7 @@ function lijst(){
   return `<div class="arow" style="--c:${K[g.speltype]||'#555'}"><button class="athumb" data-i="${i}" aria-label="${esc(tr('Info over')+' '+spelNaam(g))}">${art(g)}</button><div class="ainfo"><b>${esc(spelNaam(g))}</b><span>van ${esc(g._eigNaam)} · ${pl(g)} spelers · ${esc(g.tijd)}′</span></div>${s==='vrij'?`<button class="chip" data-vraag="${i}">Vraag te lenen</button>`:`<em class="vstat ${s}">${t}</em>`}</div>`}).join('')
   ||'<p class="empty">Je vrienden hebben nog geen spellen in hun kast.</p>'}
 
-async function doe(fn,ok){if(busy)return;busy=true;try{await fn();if(ok)toast(ok);laden=laad();await laden;if(!$('v-vrienden').hidden)teken()}catch(e){console.error(e);toast('Dat lukte niet. Probeer het opnieuw.')}finally{busy=false}}
+async function doe(fn,ok){if(busy)return;busy=true;try{await fn();if(ok)toast(ok);laden=laad();await laden;if(!$('v-vrienden').hidden)teken()}catch(e){console.error(e);toast(window.ShelfCore.errorText(e,'Dat lukte niet. Probeer het opnieuw.'))}finally{busy=false}}
 
 $('v-vrienden').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -155,7 +156,7 @@ async function zetUit(nr,wie){
  const op=wie?vandaag():'';
  await SK.setLent(nr,wie,op);
  const g=G.find(x=>x.nr===nr&&!x._eig);if(g){g.uitgeleend=wie;g.uitgeleendOp=op}
- window.APP.renderAdmin();
+ SK.cacheSnapshot?.();window.APP.renderAdmin();
 }
 
 function nieuweGroep(){

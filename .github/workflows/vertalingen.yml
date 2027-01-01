@@ -1,0 +1,55 @@
+name: Gratis vertaalvoorstellen
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 3 * * *'
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: automatische-vertalingen
+  cancel-in-progress: false
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Controle op open vertaalvoorstellen
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh pr list --state open --head automation/vertalingen --json number --jq length)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        if: steps.open.outputs.count == '0'
+        with:
+          python-version: '3.11'
+      - name: Vertaal ontbrekende openbare teksten
+        if: steps.open.outputs.count == '0'
+        run: |
+          python -m pip install argostranslate langdetect
+          python scripts/translate_catalog.py
+          python -m unittest discover -s tests -p 'test_*.py'
+          node tests/kern.mjs
+          node tests/opstart.mjs
+          node tests/offline.mjs
+          node tests/vertalingen.mjs
+      - name: Maak een voorstel, publiceer niet rechtstreeks
+        if: steps.open.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/auto-vertalingen.json; then
+            echo "Geen nieuwe vertaalvoorstellen."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/auto-vertalingen.json
+          git commit -m "Automatische vertaalvoorstellen"
+          git push origin HEAD:refs/heads/automation/vertalingen
+          gh pr create --head automation/vertalingen --base main --title "Nieuwe automatische vertaalvoorstellen" --body "Alleen automatisch gegenereerde vertaalvoorstellen; handmatige vertalingen blijven intact. Controleer de spelregels vóór publicatie."
