@@ -20,7 +20,7 @@ app="export const initializeApp=x=>x;"
 auth="""const user={uid:'owner',email:'tester@example.invalid',displayName:'Test',emailVerified:true};
 export const getAuth=()=>({currentUser:user});export class GoogleAuthProvider{setCustomParameters(){}}
 export const onAuthStateChanged=(a,cb)=>queueMicrotask(()=>cb(localStorage.getItem('mock_logout')?null:user));
-export const signInWithPopup=async()=>{};export const signOut=async()=>localStorage.setItem('mock_logout','1');export const deleteUser=async()=>{};export const reauthenticateWithPopup=async()=>{};"""
+export const signInWithPopup=async()=>({user});export const signInAnonymously=async()=>({user:{uid:'anon',isAnonymous:true}});export const signOut=async()=>localStorage.setItem('mock_logout','1');export const deleteUser=async()=>{};export const reauthenticateWithPopup=async()=>{};"""
 firestore="const games="+json.dumps(fixture,ensure_ascii=False)+";\n"+"""
 window.__reads=[];
 const snap=(d,id='')=>({exists:()=>!!d,data:()=>d,id});
@@ -44,12 +44,12 @@ export const getDocs=async q=>{
  if(q.path==='groepen')return docs([{id:'group',leden:['owner','friend'],namen:{friend:'Test friend'},maker:'owner',naam:'Game night'}]);
  return docs([]);
 };
-export const setDoc=async()=>{};export const updateDoc=async()=>{};export const addDoc=async()=>({id:'new'});
+export const onSnapshot=(q,fn)=>{queueMicrotask(()=>fn(q.path.endsWith('voorkeuren')?snap(null):docs([])));return ()=>{}};export const setDoc=async()=>{};export const updateDoc=async()=>{};export const addDoc=async()=>({id:'new'});
 export const deleteDoc=async()=>{};export const arrayUnion=(...a)=>a;export const arrayRemove=(...a)=>a;
 export const serverTimestamp=()=>0;export const deleteField=()=>null;export const writeBatch=()=>({set(){},commit:async()=>{}});
 """
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
+    browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'])
     ctx=browser.new_context(locale='en-GB',viewport={"width":390,"height":844},service_workers='allow')
     ctx.route('https://www.gstatic.com/firebasejs/**',lambda r:r.fulfill(status=200,content_type='application/javascript',headers={'Access-Control-Allow-Origin':'*'},body=app if r.request.url.endswith('firebase-app.js') else auth if r.request.url.endswith('firebase-auth.js') else firestore))
     ctx.route('https://fonts.googleapis.com/**',lambda r:r.fulfill(status=200,content_type='text/css',body=''))
@@ -78,6 +78,33 @@ with sync_playwright() as p:
     expect(page.locator('#bq')).to_be_visible()
     page.locator('#bclose').click()
     assert sum(1 for r in page.evaluate("window.__reads") if isinstance(r,dict) and r['path']=='games' and not r['w'])==1
+    # New phase 2–4 screens, all backed by the local mock.
+    page.locator('#ssvisibility').select_option('prive')
+    expect(page.locator('#showqr')).to_be_disabled()
+    page.locator('#ssvisibility').select_option('link')
+    expect(page.locator('#showqr')).to_be_enabled()
+    page.locator('#bieb').click()
+    expect(page.locator('[data-wish="4"]')).to_be_visible()
+    page.locator('[data-wish="4"]').click()
+    page.locator('#bclose').click()
+    page.locator('#sswish').click()
+    expect(page.locator('[data-wview="4"]')).to_be_visible()
+    page.locator('#ssextraclose').click()
+    page.locator('#ssscan').click()
+    page.locator('#sscode').fill('bad code')
+    page.locator('#sslookup').click()
+    expect(page.locator('#ssextraerr')).to_contain_text('Invalid barcode')
+    page.locator('#sscode').fill('4006381333931')
+    page.locator('#sslookup').click()
+    expect(page.locator('#ssnewcode')).to_be_visible()
+    page.locator('#ssextraclose').click()
+    page.evaluate("window.ShelfExtra.startVote(window.SK.CAT.filter(g=>g.nr===3||g.nr===4))")
+    expect(page.locator('#ssvstart')).to_be_enabled()
+    page.locator('#ssextraclose').click()
+    page.locator('#t-kiezen').click()
+    page.evaluate("window.ShelfExtra.recommend()")
+    expect(page.locator('#sh-t')).to_have_text('Recommended for you')
+    page.locator('#ssextraclose').click()
     page.wait_for_function("navigator.serviceWorker.controller!==null",timeout=20000)
     ctx.set_offline(True)
     page.goto(url)
