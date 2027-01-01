@@ -51,7 +51,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: |
-          python -m pip install argostranslate langdetect
+          python -m pip install argostranslate==1.11.0 langdetect==1.0.9
           python scripts/translate_catalog.py --fixture tests/fixture_vertalen.json --limit 2
           python - <<'PY'
           import json

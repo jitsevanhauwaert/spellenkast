@@ -5,6 +5,7 @@ Geen Firebase-schrijfrechten of betalende vertaal-API nodig.
 import argparse
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -85,6 +86,9 @@ class EngineError(RuntimeError):
 
 class Argos:
     def __init__(self):
+        # Oudere Nederlandse pakketten bevatten Stanza-modellen die niet met alle
+        # recente Torch-versies laden. Gebruik de ingebouwde MiniSBD-alternatief.
+        os.environ.setdefault("ARGOS_CHUNK_TYPE", "MINISBD")
         import argostranslate.package as packages
         import argostranslate.translate as translator
         self.translator = translator
@@ -98,7 +102,10 @@ class Argos:
             if not any((p.from_code,p.to_code)==pair for p in packages.get_installed_packages()):
                 packages.install_from_path(pkg.download())
     def __call__(self, value, src, dest):
-        return self.translator.translate(value, src, dest)
+        try:
+            return self.translator.translate(value, src, dest)
+        except Exception as exc:
+            raise EngineError("Vertaalmotor kon geen tekst verwerken") from exc
 
 def valid(original, translated):
     # Getallen en aantallen in spelregels mogen niet veranderen. Verdachte resultaten overslaan.
