@@ -49,8 +49,8 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   vrienden zitten dan tijdelijk mee in G met `_eig`; gebruik `OWN()` voor enkel de eigen kast.
 - Talen (`app/i18n.js`): Nederlands, Engels, Frans. Vertaalt schermteksten terwijl ze verschijnen.
   **Nieuwe tekst in de app? Voeg hem toe aan de tabel W (vaste zin) of P (zin met getal/naam).**
-  Beschrijvingen van 147 bibliotheekspellen en beschikbare vertaalde titels staan in `data/vertalingen.json`.
-  Gebruik `SK.spelNaam`/`SK.spelTekst` enkel voor weergave, niet voor opslaan. Spelregels blijven origineel.
+  `data/vertalingen.json` bevat EN/FR-vertalingen voor de 147 bibliotheekspellen en de 103 spellen uit de persoonlijke lijst, inclusief beschrijvingen, thema, soort, mechanismen en alle 400 bestaande spelregelpunten. Titels worden vertaald waar passend.
+  Gebruik `SK.spelNaam`/`SK.spelTekst` enkel voor weergave, niet voor opslaan. Onbekende spellen en ontbrekende vertalingen behouden de originele tekst.
 - Betalen (`app/betalen.js` + `server/`): volledige versie via Google Play Billing (Digital Goods API, alleen in
   de Android-app). Een Cloudflare Worker (`server/worker.js`) controleert de aankoop en schrijft `premium/{uid}`;
   de app zelf nooit. Instellen: zie `server/LEESMIJ.md`. Zolang `PAY_URL` leeg is, zegt de app "komt binnenkort".
@@ -59,7 +59,8 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Logboek
-- 2027-01-01 – Vertalingen van 147 bibliotheekspellen gekoppeld in Shelf & Share, enkel weergave; taalkeuze en zoekfunctie behouden oorspronkelijke Firebase-gegevens. Cacheversie ss-v6. Automatische controle: `node tests/vertalingen.mjs`. Open: testen op Android en na akkoord publiceren op main.
+- 2027-01-01 – Op feedback uit de gesloten Play Store-test ook spelregels, thema's, spelsoorten, mechanismen en beschrijvingen van de persoonlijke lijst vertaald (250 spellen totaal, 400 regelpunten per taal); cacheversie ss-v7. Test omvat de daadwerkelijk gerenderde Agricola-detailkaart en alle vertaalrecords. Firebase-gegevens blijven origineel. Open: praktijktest Android, toekomstige zelf toegevoegde spellen hebben nog geen vertalingen.
+- 2027-01-01 – Vertalingen van 147 bibliotheekspellen gekoppeld in Shelf & Share, enkel weergave; taalkeuze en zoekfunctie behouden oorspronkelijke Firebase-gegevens. Cacheversie ss-v6. Automatische controle: `node tests/vertalingen.mjs`. Gepubliceerd op main na akkoord; feedback Android verwerkt in volgende wijziging.
 - 2026-12-07 – Play Console klaar en ingediend: app-inhoud (doelgroep 13+, gegevensveiligheid, inlog voor Google =
   jitse518@gmail.com met premium `review-google`), winkelvermelding EN/NL/FR (icoon en banner gelabeld als AI),
   gesloten test "Alpha" (BE/NL/FR, lijst "Testers Shelf & Share", feedback games.jitse.firebase@gmail.com), versie 1
