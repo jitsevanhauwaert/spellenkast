@@ -66,7 +66,7 @@ with sync_playwright() as p:
     assert 'Private loan name' not in cached
     assert 'tester@example' not in cached
     page.locator('#t-alle').click()
-    page.locator('[data-n="2"]').click()
+    page.locator('#grid [data-n="2"]').click()
     expect(page.locator('.gdata').first).to_have_text('Farm, 17th century')
     page.locator('#shc').click()
     page.locator('#t-beheer').click()
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     assert page.evaluate('window.SK.owner') is False
     expect(page.locator('#t-beheer')).to_be_hidden()
     page.locator('#t-alle').click()
-    page.locator('[data-n="2"]').click()
+    page.locator('#grid [data-n="2"]').click()
     expect(page.locator('.gdata').first).to_have_text('Farm, 17th century')
     page.locator('#shc').click()
     # Een gastlink mag nooit de laatst bewaarde eigen kast tonen.
