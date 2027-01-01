@@ -48,7 +48,10 @@ function fail(e,offer=true){
 }
 window.ShelfStart={launch,fail,offline,markStandalone:()=>{mode='standalone'},isOffline:()=>mode==='offline',gate,script};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('Offline installatie:',e));
-if(navigator.onLine===false&&ownRoute&&C.readSnapshot())offline().catch(e=>{mode='loading';fail(e,false)});
+if(navigator.onLine===false){
+ if(ownRoute&&C.readSnapshot())offline().catch(e=>{mode='loading';fail(e,false)});
+ else fail({code:'unavailable'},false);
+}
 else{
  import('./online.js?v=2').catch(e=>{console.warn(e);fail({code:'unavailable'})});
  // Een vastgelopen netwerkaanvraag mag nooit een eindeloos laadscherm veroorzaken.
