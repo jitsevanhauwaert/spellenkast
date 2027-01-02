@@ -33,7 +33,6 @@ export const query=(c,...w)=>({...c,w});
 export const getDoc=async q=>{
   window.__reads.push(q.path);
   const fail=localStorage.getItem('mock_fail');if(fail)throw {code:fail};
-  if(['barcodes/08721184285145','barcodes/00850050897392'].includes(q.path))return snap({nr:200148});
   if(q.path==='kasten/owner')return snap({naam:'Test shelf',spellen:[2,3],weg:[2]});
   if(q.path==='kasten/friend')return snap({naam:'Friend shelf',spellen:[4],weg:[]});
   return snap(null);

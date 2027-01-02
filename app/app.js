@@ -62,7 +62,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
  <div id="alist" class="alist"></div>
  <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
- <p class="adm-note">Versie ss-v10-library</p><div id="admin" hidden></div>
+ <p class="adm-note">Versie ss-v11-library</p><div id="admin" hidden></div>
 </main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh" id="sh"></div></div>
