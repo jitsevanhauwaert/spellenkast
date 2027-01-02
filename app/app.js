@@ -3,6 +3,12 @@
 {
 /* ---------- markup ---------- */
 const I={
+ home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9H3zM9 20v-6h6v6"/></svg>',
+ shelf:'<svg viewBox="0 0 24 24"><path d="M4 20V4h5v16M11 20V7h5v13M18 5l3 15M3 20h19"/></svg>',
+ person:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>',
+ plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ scan:'<svg viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M7 8v8m3-8v8m3-8v8m4-8v8"/></svg>',
+ arrow:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',
  users:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 13.8c2.7.2 4.7 2.1 4.7 4.7"/></svg>',
  clock:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
  age:'<svg viewBox="0 0 24 24"><path d="M5 20h14M6 20v-6h12v6M12 14V9"/><path d="M12 4.5c1 1 1.2 2.4 0 3.2-1.2-.8-1-2.2 0-3.2z"/></svg>',
@@ -21,14 +27,20 @@ document.body.insertAdjacentHTML('afterbegin',`
  <div class="brand"><span class="logo"><img src="icons/icon-192.png" alt=""></span><div><h1>Shelf &amp; Share</h1><p id="sub"></p></div></div>
 </div><div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
 <nav class="tabs" role="tablist" id="tabs">
- <button class="tab" role="tab" id="t-kiezen" aria-selected="true">${I.spark}<span>Help me kiezen</span></button>
- <button class="tab" role="tab" id="t-alle" aria-selected="false">${I.grid}<span>Alle spellen</span></button>
+ <button class="tab" role="tab" id="t-home" aria-selected="false" hidden>${I.home}<span>Home</span></button>
+ <button class="tab" role="tab" id="t-alle" aria-selected="false">${I.shelf}<span id="sscollectionlabel">Alle spellen</span></button>
+ <button class="tab" role="tab" id="t-kiezen" aria-selected="true">${I.spark}<span>Kiezen</span></button>
  <button class="tab" role="tab" id="t-vrienden" aria-selected="false" hidden>${I.users}<span>Vrienden</span><em class="tbadge" id="vbadge" hidden></em></button>
- <button class="tab" role="tab" id="t-beheer" aria-selected="false" hidden>${I.gear}<span>Mijn kast</span></button>
+ <button class="tab" role="tab" id="t-profiel" aria-selected="false" hidden>${I.person}<span>Profiel</span></button>
 </nav>
 <div class="wrap">
-<main id="v-kiezen"></main>
+<main id="v-home" hidden></main>
+<main id="v-kiezen" hidden></main>
 <main id="v-alle" hidden>
+ <div id="sscollectionactions" hidden>
+  <div class="ss-pagehead"><div><h2>Mijn spellenkast</h2><p id="ssowncount" class="adm-note"></p></div><button class="btn ss-add" id="ssadd">${I.plus}<span>Spel toevoegen</span></button></div>
+  <div class="ss-quick"><button class="chip" id="ssfavfilter" aria-pressed="false">${I.heart}<span>Favorieten</span></button><button class="chip" id="sswish">Verlanglijstje</button><button class="chip" id="ssmanage">Beheer spellen</button><button class="chip" id="showqr">QR-code tonen</button></div>
+ </div>
  <div class="searchbar"><span class="si">${I.search}</span><input class="search" id="q" type="search" placeholder="Zoek een spel of thema" aria-label="Zoek een spel"><button class="fbtn" id="morebtn" aria-expanded="false" aria-label="Filters">${I.sliders}<span id="fcount"></span></button></div>
  <div class="filters" id="filters">
   <div class="frow"><label for="sort">Sorteer op</label><select id="sort" class="sortsel" aria-label="Sorteer spellen"><option value="naam">Naam A–Z</option><option value="kort">Kortste speelduur</option><option value="lang">Langste speelduur</option><option value="spelers">Meeste spelers</option><option value="nieuw">Nieuwste eerste</option></select></div>
@@ -42,27 +54,30 @@ document.body.insertAdjacentHTML('afterbegin',`
   </div>
  </div>
  <div class="count"><span id="cnt"></span><button class="lnk frtog" id="frtog" hidden></button><button class="lnk" id="exptog" hidden></button><button class="lnk" id="reset">Filters wissen</button></div>
+ <div class="ss-random"><button class="btn sec" id="rnd" aria-label="Verras me met een willekeurig spel">${I.dice}<span>Verras me</span></button></div>
  <div class="grid" id="grid"></div>
- <button class="fab" id="rnd" aria-label="Verras me met een willekeurig spel">${I.dice}<span>Verras me</span></button>
 </main>
 <main id="v-vrienden" hidden></main>
 <main id="v-beheer" hidden>
- <div class="acct"><span>Ingelogd als</span> <b id="acctmail"></b><button class="chip" id="logout2">Uitloggen</button></div>
- <div class="adm-top">
-  <button class="btn" id="bieb">+ Uit de bibliotheek</button>
-  <button class="btn sec" id="add">+ Nieuw spel</button>
-  <button class="btn sec" id="showqr">QR-code tonen</button>
-  <button class="btn sec" id="ssscan">Barcode scannen</button><button class="btn sec" id="sswish">Verlanglijstje</button>
-  <input class="search" id="aq" type="search" placeholder="Zoek in de lijst…" aria-label="Zoek in de beheerlijst">
- </div>
- <label class="adm-name">Wie mag mijn kast zien?<select id="ssvisibility" class="langsel"><option value="link">Iedereen met de link of QR-code</option><option value="vrienden">Alleen mijn vriendengroepen</option><option value="prive">Alleen ik</option></select></label><p class="adm-note" id="ssprivstatus" role="status"></p><p class="adm-note" id="sssync" role="status"></p><button class="lnk" id="sslegacy" hidden>Oude voorkeuren van dit toestel importeren</button>
- <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
- <p class="adm-note"><span id="astat"></span> <button class="lnk" id="fullv" hidden>Volledige versie</button></p>
- ${window.langPicker?langPicker():''}
- <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
+ <button class="lnk ss-back" id="ssbackcollection">${I.back}<span>Terug naar mijn kast</span></button>
+ <div class="ss-pagehead"><h2>Beheer spellen</h2><button class="btn ss-add" id="ssaddmanage">${I.plus}<span>Spel toevoegen</span></button></div>
+ <input class="search" id="aq" type="search" placeholder="Zoek in de lijst…" aria-label="Zoek in de beheerlijst">
  <div id="alist" class="alist"></div>
- <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
- <p class="adm-note">Versie ss-v11-library</p><div id="admin" hidden></div>
+</main>
+<main id="v-profiel" hidden>
+ <h2 class="ss-heading">Mijn profiel</h2>
+ <section class="ss-profile-card"><h3>Account</h3><div class="acct"><span>Ingelogd als</span> <b id="acctmail"></b><button class="chip" id="logout2">Uitloggen</button></div>
+ <label class="adm-name">Naam van je kast<input id="kname" maxlength="60" placeholder="bv. Kast van Jitse"></label>
+ <p class="adm-note"><span id="astat"></span> <button class="lnk" id="fullv" hidden>Volledige versie</button></p></section>
+ <section class="ss-profile-card"><h3>Weergave</h3>${window.langPicker?langPicker():''}</section>
+ <section class="ss-profile-card"><h3>Privacy en delen</h3>
+ <label class="adm-name">Wie mag mijn kast zien?<select id="ssvisibility" class="langsel"><option value="link">Iedereen met de link of QR-code</option><option value="vrienden">Alleen mijn vriendengroepen</option><option value="prive">Alleen ik</option></select></label><p class="adm-note" id="ssprivstatus" role="status"></p></section>
+ <section class="ss-profile-card"><h3>Offline en synchronisatie</h3>
+ <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
+ <p class="adm-note" id="sssync" role="status"></p><button class="lnk" id="sslegacy" hidden>Oude voorkeuren van dit toestel importeren</button>
+ <button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button></section>
+ <section class="ss-profile-card"><h3>Hulp en informatie</h3><div class="ss-profile-links"><a class="lnk" href="privacy.html">Privacy</a><a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a><button class="lnk ss-danger-text" id="delacct">Account verwijderen</button></div>
+ <p class="adm-note">Versie ss-v12</p></section><div id="admin" hidden></div>
 </main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh" id="sh"></div></div>
@@ -111,7 +126,7 @@ const expsOf=g=>G.filter(x=>x.uitbreidingVan==g.nr);
 let EXP=!!store.get('exp',false);
 const fdate=d=>{try{return new Date(d+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}};
 const lentTxt=g=>(SK.owner?'Uitgeleend aan '+g.uitgeleend:'Nu uitgeleend')+(g.uitgeleendOp?' · sinds '+fdate(g.uitgeleendOp):'');
-function setSub(){$('sub').textContent=`${OWN().length} spellen · ${SK.naam||'Shelf & Share'}`}
+function setSub(){$('sub').textContent=`${OWN().length} spellen · ${SK.naam||'Shelf & Share'}`;$('ssowncount').textContent=`${OWN().length} spellen in je kast.`}
 setSub();
 
 /* ---------- detail sheet ---------- */
@@ -179,7 +194,7 @@ function match(g){
 const cardHtml=g=>`<button class="card${lent(g)?' islent':''}${isPlayed(g)?' isplayed':''}" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}<span class="tag">${esc(g.speltype)}</span>${isExp(g)?'<span class="exp">Uitbreiding</span>':''}${lent(g)?'<span class="lent">Uitgeleend</span>':''}<span class="fav${isFav(g)?' on':''}" data-fav="${g.nr}" role="button" tabindex="0" aria-label="${isFav(g)?'Favoriet verwijderen':'Bewaar als favoriet'}">${I.heart}</span></div><div class="cb"><h3>${esc(spelNaam(g))}${isPlayed(g)?' <span class="playedmark" title="Al gespeeld">✓</span>':''}</h3><div class="meta"><span>${I.users}${pl(g)}</span><span>${I.clock}${esc(g.tijd)}′</span></div>${g._eig?`<p class="owner">van ${esc(g._eigNaam)}</p>`:''}</div></button>`;
 function renderAll(){
  store.set('f',{...F,q:''});
- $('sort').value=F.sort||'naam';
+ $('sort').value=F.sort||'naam';$('ssfavfilter').setAttribute('aria-pressed',String(F.ex.includes('fav')));
  $('pv').textContent=F.p?F.p+(F.p===1?' speler':' spelers'):'alle';
  chips('f-tijd',TIJD,v=>F.t===v,v=>F.t=F.t===v?0:v);
  chips('f-type',Object.keys(K).map(k=>[k,k]),v=>F.types.includes(v),v=>F.types=F.types.includes(v)?F.types.filter(x=>x!==v):[...F.types,v],true);
@@ -309,7 +324,7 @@ function results(){
  ${rest.length?`<h3 style="margin:24px 0 10px;font-size:22px">Past ook</h3><div class="grid" style="padding:0">${rest.map(cardHtml).join('')}</div>`:''}
  <div class="btnrow">${SK.owner&&R.filter(g=>!g.drink).length>=2?'<button class="btn" id="ssvote">Samen stemmen</button>':''}<button class="btn" id="again">Opnieuw kiezen</button>${hist.length?'<button class="btn sec" id="back2">← Vorige vraag</button>':''}</div></section>`;
  v.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
- if($('ssvote'))$('ssvote').onclick=()=>window.ShelfExtra?.startVote(R.filter(g=>!g.drink).slice(0,10));
+ if($('ssvote'))$('ssvote').onclick=()=>extraAction('startVote',R.filter(g=>!g.drink).slice(0,10));
  $('again').onclick=()=>{A={};F2=new Set();hist=[];renderQ()};
  if($('back2'))$('back2').onclick=back;
  if($('exptog2'))$('exptog2').onclick=toggleExp;
@@ -317,7 +332,7 @@ function results(){
 function back(){const h=hist.pop();if(!h)return;A=h.A;F2=h.F2;renderQ()}
 function renderQ(){
  const v=$('v-kiezen');results.cut=false;
- if(!G.length){v.innerHTML=SK.owner?'<section class="qcard"><h2>Welkom bij Shelf &amp; Share!</h2><p>Voeg je eerste spellen toe. Kies daarna samen wat jullie spelen en deel je kast met vrienden.</p><button class="btn" id="ssfirst">Voeg je eerste spel toe</button></section>':'<section class="qcard"><h2>Deze kast is nog leeg.</h2></section>';if($('ssfirst'))$('ssfirst').onclick=()=>{show('beheer');bieb()};return}
+ if(!G.length){v.innerHTML=SK.owner?'<section class="qcard"><h2>Welkom bij Shelf &amp; Share!</h2><p>Voeg je eerste spellen toe. Kies daarna samen wat jullie spelen en deel je kast met vrienden.</p><button class="btn" id="ssfirst">Voeg je eerste spel toe</button></section>':'<section class="qcard"><h2>Deze kast is nog leeg.</h2></section>';if($('ssfirst'))$('ssfirst').onclick=()=>{show('alle');addMenu()};return}
  const q=nextQ();curQ=q;if(!q)return results();
  const n=pool(A).length,total=EXP?G.length:G.filter(g=>!isExp(g)).length;
  const opts=q.o.map(([val,l,s],i)=>({val,l,s,i,c:pool({...A,[q.k]:val}).length}));
@@ -329,8 +344,8 @@ function renderQ(){
  <h3 class="peek-t">Een greep uit de kast</h3><div class="peek">${PEEK.map(g=>`<button class="card" style="--c:${K[g.speltype]||'#555'}" data-n="${g.nr}"><div class="art">${art(g)}</div><h3>${esc(spelNaam(g))}</h3></button>`).join('')}</div>`;
  v.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{hist.push({A:{...A},F2:new Set(F2)});if(q.forced)F2.add(q.k);A[q.k]=q.o[b.dataset.i][0];renderQ();v.scrollIntoView({block:'start'})});
  v.querySelectorAll('.peek .card').forEach(b=>b.onclick=()=>open(G.find(g=>g.nr==b.dataset.n)));
- if($('ssvoteall'))$('ssvoteall').onclick=()=>window.ShelfExtra?.startVote(OWN().filter(g=>!lent(g)&&!isExp(g)&&!g.drink));
- if($('ssrecommend'))$('ssrecommend').onclick=()=>window.ShelfExtra?.recommend();
+ if($('ssvoteall'))$('ssvoteall').onclick=()=>extraAction('startVote',availableVote());
+ if($('ssrecommend'))$('ssrecommend').onclick=()=>extraAction('recommend');
  if($('back'))$('back').onclick=back;
  if($('skip'))$('skip').onclick=()=>show('alle');
  if($('now'))$('now').onclick=()=>{results.cut=true;results()};
@@ -353,7 +368,7 @@ function renderAdmin(){
 $('aq').addEventListener('input',renderAdmin);
 $('alist').addEventListener('click',e=>{const k=e.target.closest('[data-back]');if(k){if(busy)return;const g=G.find(x=>x.nr==k.dataset.back);const ng={...g};delete ng.uitgeleend;delete ng.uitgeleendOp;save(G.map(x=>x.nr===g.nr?ng:x),`${spelNaam(g)} staat terug in de kast.`);return}
  const b=e.target.closest('[data-e]');if(b)edit(G.find(g=>g.nr==b.dataset.e))});
-$('add').onclick=()=>edit(null);
+
 $('copyall').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(G,null,1));toast('De lijst staat op je klembord.')}catch(e){toast('Kopiëren lukte niet in deze weergave.')}};
 
 const num=(v,d)=>{const n=parseInt(v,10);return Number.isFinite(n)&&n>=0?n:d};
@@ -504,7 +519,7 @@ async function save(NG,msg){
   console.error(e);if(err)err.textContent=t;else toast(t);return}
  busy=false;lock(false);
  G.length=0;G.push(...NG);sortG();SK.cacheSnapshot?.();
- close();setSub();renderAdmin();if(!$('v-alle').hidden)renderAll();toast(msg+extra);
+ close();setSub();renderAdmin();renderQ();if(!$('v-alle').hidden)renderAll();if(!$('v-home').hidden)renderHome();toast(msg+extra);
 }
 
 /* ---------- bibliotheek: spellen van iedereen ---------- */
@@ -513,7 +528,7 @@ function lev(a,b){const m=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;
 async function addFromCat(nr){
  if(busy)return;if(!SK.prem&&OWN().length>=FREE){if(window.PAY)PAY.toon(`De gratis versie houdt ${FREE} spellen bij.`);else toast(`De gratis versie houdt ${FREE} spellen bij.`);return}
  const c=SK.CAT.find(x=>x.nr===nr);if(!c)return;busy=true;
- try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();SK.cacheSnapshot?.();setSub();renderAdmin();close();toast(`${spelNaam(c)} staat in je kast.`)}
+ try{await SK.addNrs([nr]);G.push(SK.toGame(c));sortG();SK.cacheSnapshot?.();setSub();renderAdmin();renderQ();if(!$('v-alle').hidden)renderAll();if(!$('v-home').hidden)renderHome();close();toast(`${spelNaam(c)} staat in je kast.`)}
  catch(e){console.error(e);toast(errText(e,'Toevoegen lukte niet. Probeer het opnieuw.'))}finally{busy=false}}
 async function bieb(){
  if(busy)return;busy=true;
@@ -540,25 +555,59 @@ async function bieb(){
  $('bq').oninput=()=>{$('bletter').value='';shown=PAGE;draw()};$('bletter').onchange=()=>{$('bq').value='';shown=PAGE;draw()};$('bmore').onclick=()=>{shown+=PAGE;draw()};
  draw();$('bclose').onclick=close;$('bnew').onclick=()=>edit(null);
 }
-$('bieb').onclick=bieb;
+
+function extraAction(name,...args){if(window.ShelfExtra?.[name])return window.ShelfExtra[name](...args);toast('De functie wordt nog geladen. Probeer opnieuw.')}
+function availableVote(){return OWN().filter(g=>!lent(g)&&!isExp(g)&&!g.drink)}
+function addMenu(){
+ if(!SK.owner)return;
+ openSheet('#e8590c',`<div class="ef ss-addmenu"><h2 id="sh-t">Spel toevoegen</h2>
+ <button class="ss-action-row" id="ssscan">${I.scan}<span><b>Barcode scannen</b><small>Scan de doos of vul de cijfers in</small></span>${I.arrow}</button>
+ <button class="ss-action-row" id="bieb">${I.search}<span><b>Zoeken in de bibliotheek</b><small>Vind een bestaand gezelschapsspel</small></span>${I.arrow}</button>
+ <button class="ss-action-row" id="add">${I.plus}<span><b>Handmatig toevoegen</b><small>Voor spellen die nog niet bekend zijn</small></span>${I.arrow}</button>
+ <button class="btn sec" id="ssaddclose">Sluiten</button></div>`);
+ $('ssscan').onclick=()=>extraAction('scan');$('bieb').onclick=bieb;$('add').onclick=()=>edit(null);$('ssaddclose').onclick=close;
+}
+function renderHome(){
+ if(!SK.owner)return;
+ const count=availableVote().length;
+ $('v-home').innerHTML=`<section class="ss-welcome"><h2>Wat spelen we vandaag?</h2></section>
+ <button class="ss-hero" id="sshomevote">${I.dice}<span><b>Samen een spel kiezen</b><small>Nodig vrienden uit en laat iedereen stemmen.</small></span>${I.arrow}</button>
+ ${count<2?'<p class="adm-note ss-votehint">Voeg minstens twee beschikbare spellen toe om te stemmen.</p>':''}
+ <div class="ss-homegrid">
+ <button class="ss-homecard" id="sshomechoose">${I.spark}<b>Help me kiezen</b><small>Vind het juiste spel</small></button>
+ <button class="ss-homecard" id="sshomecollection">${I.shelf}<b>Mijn spellenkast</b><small>${OWN().length} spellen in je kast.</small></button>
+ <button class="ss-homecard" id="sshomeadd">${I.plus}<b>Spel toevoegen</b><small>Zoek of scan een spel</small></button>
+ <button class="ss-homecard" id="sshomefriends">${I.users}<b>Mijn vrienden</b><small>Ontdek en leen spellen</small></button></div>
+ <div class="ss-homefooter"><button class="btn sec" id="sshomerec">${I.heart}<span>Aanraders voor jou</span>${I.arrow}</button></div>`;
+ $('sshomevote').onclick=()=>count<2?(show('alle'),addMenu()):extraAction('startVote',availableVote());
+ $('sshomechoose').onclick=()=>show('kiezen');$('sshomecollection').onclick=()=>show('alle');$('sshomeadd').onclick=()=>{show('alle');addMenu()};$('sshomefriends').onclick=()=>show('vrienden');$('sshomerec').onclick=()=>extraAction('recommend');
+}
 
 /* ---------- tabs ---------- */
-function show(n){const views={kiezen:'v-kiezen',alle:'v-alle',vrienden:'v-vrienden',beheer:'v-beheer'};if(!views[n]||$('t-'+n).hidden)n='kiezen';
- for(const [k,id] of Object.entries(views)){$(id).hidden=k!==n;$('t-'+k).setAttribute('aria-selected',k===n)}
- if(n==='alle')renderAll();if(n==='beheer')renderAdmin();if(n==='vrienden'&&window.renderVrienden)window.renderVrienden();
- try{history.replaceState(null,'','#'+n)}catch(e){}}
-$('t-kiezen').onclick=()=>show('kiezen');$('t-alle').onclick=()=>show('alle');$('t-beheer').onclick=()=>show('beheer');$('t-vrienden').onclick=()=>show('vrienden');
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)||'kiezen'));
-renderQ();show(['alle','beheer'].includes(location.hash.slice(1))?location.hash.slice(1):'kiezen');
+const defaultView=()=>SK.owner?'home':'kiezen';
+function show(n){
+ const views={home:'v-home',kiezen:'v-kiezen',alle:'v-alle',vrienden:'v-vrienden',beheer:'v-beheer',profiel:'v-profiel'};
+ if(!views[n]||(!SK.owner&&!['kiezen','alle'].includes(n)))n=defaultView();
+ const previous=Object.keys(views).find(k=>!$(views[k]).hidden);
+ for(const [k,id] of Object.entries(views)){$(id).hidden=k!==n;const tab=$('t-'+k);if(tab)tab.setAttribute('aria-selected',k===(n==='beheer'?'alle':n))}
+ if(n==='home')renderHome();if(n==='alle')renderAll();if(n==='beheer'||n==='profiel')renderAdmin();if(n==='vrienden'&&window.renderVrienden)window.renderVrienden();
+ if(previous&&previous!==n)window.scrollTo(0,0);
+ try{history.replaceState(null,'','#'+n)}catch(e){}
+}
+for(const k of ['home','kiezen','alle','vrienden','profiel'])$('t-'+k).onclick=()=>show(k);
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)||defaultView()));
+renderQ();
+$('ssadd').onclick=addMenu;$('ssaddmanage').onclick=addMenu;$('ssmanage').onclick=()=>show('beheer');$('ssbackcollection').onclick=()=>show('alle');
+$('ssfavfilter').onclick=()=>{F.ex=F.ex.includes('fav')?F.ex.filter(x=>x!=='fav'):[...F.ex,'fav'];renderAll()};
 
 /* ---------- eigenaar, QR-code en beheer ---------- */
 if(SK.owner){$('sslegacy').onclick=()=>{if(confirm(window.tr('Oude voorkeuren aan dit account toevoegen?')))prefs?.importLegacy()};const vis=$('ssvisibility'),qr=$('showqr');const upd=()=>{vis.value=SK.visibility||'link';qr.disabled=vis.value!=='link'};upd();vis.onchange=async()=>{vis.disabled=true;const wanted=vis.value;try{const ok=await SK.setVisibility(wanted);$('ssprivstatus').textContent=ok?'Zichtbaarheid bewaard.':'Zichtbaarheid bewaard; delen met vrienden wordt opnieuw geprobeerd.'}catch(e){$('ssprivstatus').textContent=errText(e,'Zichtbaarheid bewaren lukte niet.')}finally{vis.disabled=false;upd()}};
- $('ssscan').onclick=()=>window.ShelfExtra?.scan();$('sswish').onclick=()=>window.ShelfExtra?.wishlist();$('offpref').checked=window.ShelfCore.cacheEnabled();$('offpref').onchange=e=>{window.ShelfCore.setCacheEnabled(e.target.checked);if(e.target.checked)SK.cacheSnapshot?.()};$('t-beheer').hidden=false;$('kname').value=SK.naam||'';
+ $('sswish').onclick=()=>extraAction('wishlist');$('offpref').checked=window.ShelfCore.cacheEnabled();$('offpref').onchange=e=>{window.ShelfCore.setCacheEnabled(e.target.checked);if(e.target.checked)SK.cacheSnapshot?.()};$('t-home').hidden=false;$('t-profiel').hidden=false;$('sscollectionactions').hidden=false;$('sscollectionlabel').textContent='Mijn kast';$('kname').value=SK.naam||'';
  let nt;$('kname').oninput=e=>{clearTimeout(nt);nt=setTimeout(async()=>{try{await SK.setNaam(e.target.value.trim());setSub()}catch(_){toast('Naam bewaren lukte niet.')}},600)}}
 if(SK.owner)$('t-vrienden').hidden=false;
-if(['#beheer','#vrienden'].includes(location.hash)&&SK.owner)show(location.hash.slice(1));
+show(location.hash.slice(1)||defaultView());
 /* voor vrienden.js */
-window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent,isFav,isPlayed,isWish,toggleWish,edit,bieb,addFromCat,baseOf,isExp};
+window.APP={I,K,esc,art,pl,tm,ini,open,openSheet,close,toast,show,G,OWN,renderAdmin,renderAll,renderQ,setSub,sortG,lent,isFav,isPlayed,isWish,toggleWish,edit,bieb,addFromCat,baseOf,isExp,addMenu};
  if(prefs)prefs.onChange(v=>{if($('sslegacy'))$('sslegacy').hidden=!SK.owner||!prefs.hasLegacy();if($('sssync'))$('sssync').textContent=v.error?'Synchronisatie lukte niet. Je wijzigingen blijven lokaal bewaard.':v.pending?(navigator.onLine===false?'Voorkeuren lokaal bewaard. Synchronisatie volgt bij verbinding.':'Voorkeuren worden gesynchroniseerd…'):'Voorkeuren gesynchroniseerd';if(!$('v-alle').hidden)renderAll()});
 $('showqr').onclick=async()=>{if(SK.visibility&&SK.visibility!=='link')return;try{$('qrimg').src=await SK.qr();$('qrurl').textContent=SK.guestUrl.replace(/^https:\/\//,'');$('qrview').hidden=false;$('qrclose').focus()}catch(e){toast(errText(e,'QR-code laden lukte niet. Probeer opnieuw.'))}};
 $('qrclose').onclick=()=>{$('qrview').hidden=true};
