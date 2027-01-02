@@ -18,6 +18,9 @@ const E=LANG==='en';
 
 /* [Nederlands, English, Français] */
 const W=[
+["Beginletter", "First letter", "Première lettre"],
+["Alle letters", "All letters", "Toutes les lettres"],
+["Toon meer spellen", "Show more games", "Afficher plus de jeux"],
 ["Er zijn nog niet-gesynchroniseerde voorkeuren. Toch uitloggen?","Some preferences have not synced yet. Sign out anyway?","Certaines préférences ne sont pas encore synchronisées. Se déconnecter quand même ?"],
 ["Oude voorkeuren van dit toestel importeren","Import old preferences from this device","Importer les anciennes préférences de cet appareil"],
 ["Oude voorkeuren aan dit account toevoegen?","Add old preferences to this account?","Ajouter les anciennes préférences à ce compte ?"],
@@ -260,6 +263,7 @@ const n=(x,one,more)=>x+' '+(+x===1?one:more);
 const G_=E?['game','games']:['jeu','jeux'];
 /* Zinnen met getallen of namen. Elk patroon geeft de vertaling terug. */
 const P=[
+ [/^(\d+) van (\d+) spellen getoond$/,m=>E?`Showing ${m[1]} of ${m[2]} games`:`${m[1]} jeux affichés sur ${m[2]}`],
  [/^(\d+) spellen geselecteerd$/,m=>E?`${m[1]} games selected`:`${m[1]} jeux sélectionnés`],
  [/^Beschikbaar bij (.+)$/,m=>E?`Available from ${m[1]}`:`Disponible chez ${m[1]}`],
  [/^(\d+) spel(?:len)?( · klaar)?$/,m=>n(m[1],...G_)+(m[2]?(E?' · done':' · ok'):'')],

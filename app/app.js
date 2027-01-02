@@ -62,7 +62,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <label class="chk"><input type="checkbox" id="offpref"> Bewaar mijn spellenkast voor offline gebruik</label>
  <div id="alist" class="alist"></div>
  <p class="adm-note"><button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button> · <a class="lnk" href="privacy.html">Privacy</a> · <a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a> · <button class="lnk" id="delacct">Account verwijderen</button></p>
- <p class="adm-note">Versie ss-v9</p><div id="admin" hidden></div>
+ <p class="adm-note">Versie ss-v10-library</p><div id="admin" hidden></div>
 </main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh" id="sh"></div></div>
@@ -521,15 +521,24 @@ async function bieb(){
  $('bloadingclose').onclick=close;
  try{await SK.loadCatalog()}catch(e){if($('bloadingclose')){const p=document.querySelector('#sh p');p.textContent=errText(e,'Laden lukte niet. Probeer opnieuw.');$('bloadingclose').textContent='Sluiten'}return}finally{busy=false}
  if(!$('bloadingclose')||!$('sheet').classList.contains('show'))return;
- openSheet('#e8590c',`<div class="ef"><h2 id="sh-t">Bibliotheek</h2>
- <p class="adm-note">Alle spellen die gebruikers samen toevoegen. Tik op een spel om het in je kast te zetten.</p>
+ openSheet('#e8590c',`<div class="ef ss-library"><h2 id="sh-t">Bibliotheek</h2>
  <input class="search" id="bq" type="search" placeholder="Zoek een spel" aria-label="Zoek in de bibliotheek">
- <div class="alist" id="blist"></div>
+ <div class="ss-library-tools"><label for="bletter">Beginletter</label><select class="langsel" id="bletter"><option value="">Alle letters</option></select></div>
+ <p class="adm-note ss-library-count" id="bcount" role="status" aria-live="polite"></p>
+ <div class="alist" id="blist"></div><button type="button" class="btn sec ss-more" id="bmore">Toon meer spellen</button>
  <div class="close erow"><button type="button" class="btn sec" id="bclose">Sluiten</button><button type="button" class="btn" id="bnew">+ Nieuw spel</button></div></div>`);
- const draw=()=>{const q=norm($('bq').value);const L=SK.CAT.filter(x=>!q||[x.naam,spelNaam(x)].some(n=>norm(n).includes(q))).sort((a,b)=>spelSort(a,b)).slice(0,80);
-  $('blist').innerHTML=L.map(x=>{const inK=OWN().some(y=>y.nr===x.nr);return `<div class="arow" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(spelNaam(x)))}</div></div><div class="ainfo"><b>${esc(spelNaam(x))}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<div><button class="chip" data-addcat="${x.nr}">Toevoegen</button> <button class="chip" data-wish="${x.nr}">${isWish(x)?'Op verlanglijst':'Verlanglijst'}</button></div>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
+ const first=x=>{const c=norm(spelNaam(x)).charAt(0).toUpperCase();return /^[A-Z]$/.test(c)?c:'#'};
+ const letters=[...new Set(SK.CAT.map(first))].sort();
+ for(const l of letters){const o=document.createElement('option');o.value=l;o.textContent=l;$('bletter').append(o)}
+ const sorted=SK.CAT.slice().sort((a,b)=>spelSort(a,b));const PAGE=40;let shown=PAGE;
+ const draw=()=>{const q=norm($('bq').value),letter=$('bletter').value;
+  const L=sorted.filter(x=>(!letter||first(x)===letter)&&(!q||[x.naam,spelNaam(x)].some(n=>norm(n).includes(q))));
+  const visible=L.slice(0,shown),owned=new Set(OWN().map(g=>g.nr));
+  $('bcount').textContent=`${visible.length} van ${L.length} spellen getoond`;$('bmore').hidden=visible.length>=L.length;
+  $('blist').innerHTML=visible.map(x=>{const inK=owned.has(x.nr);return `<div class="arow ss-library-row" style="--c:${K[x.speltype]||'#555'}"><div class="athumb"><div class="ph">${esc(ini(spelNaam(x)))}</div></div><div class="ainfo"><b>${esc(spelNaam(x))}</b><span>${esc(x.speltype)} · ${pl(x)} spelers · ${esc(x.tijd)}′</span></div>${inK?'<em class="adm-note">In je kast</em>':`<div class="ss-library-buttons"><button class="chip" data-addcat="${x.nr}">Toevoegen</button> <button class="chip" data-wish="${x.nr}" aria-pressed="${isWish(x)}">${isWish(x)?'Op verlanglijst':'Verlanglijst'}</button></div>`}</div>`}).join('')||'<p class="empty">Niet gevonden. Voeg het toe als nieuw spel.</p>';
   $('blist').querySelectorAll('[data-addcat]').forEach(b=>b.onclick=()=>addFromCat(Number(b.dataset.addcat)));$('blist').querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>{const x=SK.CAT.find(g=>g.nr===Number(b.dataset.wish));if(x){toggleWish(x);draw()}})};
- $('bq').oninput=draw;draw();$('bq').focus();$('bclose').onclick=close;$('bnew').onclick=()=>edit(null);
+ $('bq').oninput=()=>{$('bletter').value='';shown=PAGE;draw()};$('bletter').onchange=()=>{$('bq').value='';shown=PAGE;draw()};$('bmore').onclick=()=>{shown+=PAGE;draw()};
+ draw();$('bclose').onclick=close;$('bnew').onclick=()=>edit(null);
 }
 $('bieb').onclick=bieb;
 
