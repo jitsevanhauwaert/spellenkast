@@ -10,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 ROOT=Path(__file__).resolve().parents[1]
 data=json.loads((ROOT/'data/games.json').read_text())
-fixture=[{**g,"door":"owner"} for g in data if g['nr'] in (2,3,4)]
+fixture=[{**g,"door":"owner"} for g in data+json.loads((ROOT/'data/bibliotheek.json').read_text())]
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory=str(ROOT)))
@@ -33,6 +33,7 @@ export const query=(c,...w)=>({...c,w});
 export const getDoc=async q=>{
   window.__reads.push(q.path);
   const fail=localStorage.getItem('mock_fail');if(fail)throw {code:fail};
+  if(['barcodes/08721184285145','barcodes/00850050897392'].includes(q.path))return snap({nr:200148});
   if(q.path==='kasten/owner')return snap({naam:'Test shelf',spellen:[2,3],weg:[2]});
   if(q.path==='kasten/friend')return snap({naam:'Friend shelf',spellen:[4],weg:[]});
   return snap(null);
@@ -72,6 +73,17 @@ with sync_playwright() as p:
     page.locator('#t-beheer').click()
     page.locator('#bieb').click()
     expect(page.locator('#bq')).to_be_visible()
+    expect(page.locator('#bcount')).to_have_text(f'Showing 40 of {len(fixture)} games')
+    while page.locator('#bmore').is_visible():
+        page.locator('#bmore').click()
+    expect(page.locator('#blist .ss-library-row')).to_have_count(len(fixture))
+    expect(page.locator('#blist')).to_contain_text('Zingo')
+    page.locator('#bletter').select_option('Z')
+    expect(page.locator('#blist')).to_contain_text('Zingo')
+    page.locator('#bq').fill('Echoes of Time')
+    expect(page.locator('#bletter')).to_have_value('')
+    expect(page.locator('#blist .ss-library-row')).to_have_count(1)
+    expect(page.locator('#blist')).to_contain_text('Echoes of Time')
     page.locator('#bclose').click()
     assert sum(1 for r in page.evaluate("window.__reads") if isinstance(r,dict) and r['path']=='games' and not r['w'])==1
     page.locator('#bieb').click()
@@ -84,6 +96,7 @@ with sync_playwright() as p:
     page.locator('#ssvisibility').select_option('link')
     expect(page.locator('#showqr')).to_be_enabled()
     page.locator('#bieb').click()
+    page.locator('#bq').fill('Blokus')
     expect(page.locator('[data-wish="4"]')).to_be_visible()
     page.locator('[data-wish="4"]').click()
     page.locator('#bclose').click()
@@ -98,6 +111,15 @@ with sync_playwright() as p:
     page.locator('#sslookup').click()
     expect(page.locator('#ssnewcode')).to_be_visible()
     page.locator('#ssextraclose').click()
+    for code in ('8721184285145','0850050897392'):
+        page.locator('#ssscan').click()
+        page.locator('#sscode').fill(code)
+        page.locator('#sslookup').click()
+        expect(page.locator('#sh-t')).to_have_text('Game found')
+        expect(page.locator('#sh')).to_contain_text('Echoes of Time')
+        expect(page.locator('#ssaddcode')).to_be_visible()
+        assert page.evaluate('window.APP.OWN().some(g=>g.nr===200148)') is False
+        page.locator('#ssextraclose').click()
     page.evaluate("window.ShelfExtra.startVote(window.SK.CAT.filter(g=>g.nr===3||g.nr===4))")
     expect(page.locator('#ssvstart')).to_be_enabled()
     page.locator('#ssextraclose').click()

@@ -3526,5 +3526,34 @@
   "img": "",
   "drink": false,
   "regels": []
+ },
+ {
+  "nr": 200148,
+  "naam": "Echoes of Time",
+  "speltype": "Strategisch",
+  "spelers": "2-4",
+  "tijd": "30-60",
+  "leeftijd": "12+",
+  "thema": "Magie en tijd",
+  "soort": "Tactisch kaartspel",
+  "mechanismen": "Kaartcombinaties, tijdplanning en broncontrole",
+  "beschrijving": "Vorm een gezelschap van magische wezens en artefacten. Plan wanneer je kaarten actief worden en gebruik hun eigenschappen om bronnen te beheersen en overwinningspunten te verdienen.",
+  "pmin": 2,
+  "pmax": 4,
+  "tmin": 30,
+  "tmax": 60,
+  "age": 12,
+  "coop": false,
+  "teams": false,
+  "w": 2,
+  "vibe": "denken",
+  "img": "",
+  "drink": false,
+  "regels": [
+   "Doel: verzamel de meeste overwinningspunten.",
+   "Planning: leg wezens en artefacten op je tijdstableau op een passende positie.",
+   "Elke ronde: schuif de tijdstegels met hun kaarten door. Kaarten die het tableau verlaten, worden actief.",
+   "Gebruik de actieve kaarten en hun eigenschappen om bronnen te beheersen en punten te verdienen."
+  ]
  }
 ]
