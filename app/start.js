@@ -21,7 +21,7 @@ function banner(offline){
 async function launch(offline){
  if(running)return;running=true;mode=offline?'offline':'online';
  try{
-  await script('app.js?v=13');if(!window.APP)throw Error('App kon niet starten');
+  await script('app.js?v=14');if(!window.APP)throw Error('App kon niet starten');
   $('gate')?.remove();$('gatebar')?.remove();banner(offline);
   if(!offline){await script('vrienden.js?v=7');await script('betalen.js?v=2');await script('extra.js?v=1')}
  }catch(e){console.error(e);if($('gate')){mode='loading';running=false;fail(e)}else{const p=document.createElement('p');p.className='ss-status';p.textContent='Een onderdeel kon niet geladen worden. Herlaad de app.';document.body.prepend(p)}}

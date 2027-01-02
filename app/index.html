@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@600;700&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../app.css?v=13">
-<script src="i18n.js?v=9"></script>
+<script src="i18n.js?v=10"></script>
 <style>
 /* Extra's bovenop de gewone look (../app.css): inlogscherm en naam van de kast. */
 .gate{max-width:560px;margin:28px auto;padding:0 max(4vw,14px)}
@@ -51,6 +51,30 @@
 .pay-l{margin:.4rem 0 .8rem;padding-left:1.2rem;line-height:1.5}.pay-l li{margin:.2rem 0}.pay-p{font-size:1.4rem;font-weight:700;margin:.2rem 0 .6rem;min-height:1em}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .ss-status{margin:8px auto;padding:10px 14px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;display:grid;gap:6px}.ss-status[hidden]{display:none}.ss-status span{color:var(--mu);font-size:14px}.ss-status div{display:flex;flex-wrap:wrap;gap:6px}
 .ss-extra{display:grid;gap:12px}.ss-extra .btnrow{flex-wrap:wrap}.ss-extra video{width:100%;border-radius:12px;background:#111;max-height:300px;object-fit:cover}.ss-extra .arow{margin:4px 0}.ss-extra .vote-option{text-align:left;white-space:normal;width:100%;justify-content:space-between}.ss-extra .winner{padding:10px;border:2px solid var(--acc);border-radius:12px}.ss-extra [role=status]{min-height:1em}.ss-extra .vote-count{font-variant-numeric:tabular-nums}.ss-extra .session-link{overflow-wrap:anywhere;user-select:all}
+
+/* Shelf & Share mobile-first navigation: existing palette, new hierarchy. */
+.ss-heading,.ss-pagehead h2,.ss-welcome h2{font-size:clamp(26px,6vw,36px);line-height:1.13}
+.ss-welcome{margin:8px 0 16px}.ss-hero{display:flex;align-items:center;text-align:left;width:100%;gap:16px;padding:22px;border:0;border-radius:22px;background:#a9400b;color:#fff;box-shadow:var(--sh);min-height:120px}
+.ss-hero>svg:first-child{width:42px;height:42px}.ss-hero>svg:last-child{margin-left:auto}.ss-hero span{display:grid;gap:6px;flex:1}
+.ss-hero b{font:700 clamp(23px,5.5vw,32px)/1.12 "Fira Sans Condensed","Fira Sans",sans-serif}.ss-hero small{font-size:14px;color:#ffebe0;line-height:1.4}
+.ss-votehint{margin:8px 0 0}.ss-homegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.ss-homecard{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;min-height:134px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--sh)}
+.ss-homecard svg{width:28px;height:28px;color:var(--acc)}.ss-homecard b{font-size:17px;line-height:1.25}.ss-homecard small{font-size:13px;color:var(--mu);line-height:1.35}
+.ss-homefooter button{display:flex;gap:10px;width:100%;align-items:center;justify-content:space-between;text-align:left}
+.ss-pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.ss-pagehead .adm-note{margin:4px 0 0}.ss-add{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#a9400b;padding:0 14px;min-height:48px}
+.ss-quick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}.ss-quick .chip{min-height:44px;padding:0 12px}
+.ss-quick .chip:disabled{opacity:.5;cursor:not-allowed}.ss-quick .chip svg{width:17px;height:17px}
+.ss-random{display:flex;justify-content:flex-end;margin:0 0 12px}.ss-random .btn{display:flex;align-items:center;gap:6px}
+.ss-back{display:inline-flex;align-items:center;gap:4px;text-decoration:none;margin-bottom:8px}.ss-profile-card{padding:18px;margin:12px 0;background:var(--panel);border:1px solid var(--line);border-radius:18px}.ss-profile-card h3{font-size:21px;margin:0 0 12px}.ss-profile-card .acct{margin:0 0 8px}.ss-profile-card .adm-name{margin:8px 0}.ss-profile-links{display:flex;flex-direction:column;align-items:flex-start}.ss-danger-text{color:#b42318}
+.ss-addmenu{display:grid;gap:12px}.ss-action-row{width:100%;display:flex;align-items:center;gap:14px;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px;text-align:left;min-height:82px}
+.ss-action-row>svg:first-child{width:28px;height:28px;color:var(--acc)}.ss-action-row>svg:last-child{margin-left:auto;color:var(--mu)}.ss-action-row span{flex:1;display:grid;gap:5px}.ss-action-row small{color:var(--mu);font-size:13px;line-height:1.4}
+.ss-library-tools{display:flex;align-items:center;gap:10px;margin:12px 0 0}.ss-library-tools label{font-weight:600}.ss-library-count{margin:9px 0}.ss-more{width:100%;margin:12px 0}.ss-library-buttons{display:grid;gap:6px}.ss-library-buttons .chip{justify-content:center;min-height:44px;font-size:13px;padding:0 9px}
+.ss-library-row .ainfo b{overflow-wrap:anywhere}.ss-library-row .ainfo span{line-height:1.3}
+@media(min-width:760px){#v-home,#v-profiel{max-width:740px;margin:auto}.ss-homecard{min-height:150px}.ss-hero{min-height:140px}}
+@media(max-width:420px){.tabs{padding-inline:3px}.tab{font-size:11px;padding-inline:2px}.tab[aria-selected=true] svg{width:44px;padding:3px 10px}.ss-quick .chip{font-size:13px}.ss-pagehead{align-items:flex-start}.ss-pagehead .ss-add{font-size:14px}}
+@media(max-width:350px){.ss-library-row{grid-template-columns:42px 1fr}.ss-library-buttons{grid-column:2;display:flex;flex-wrap:wrap}.ss-homecard{padding:13px}.ss-hero{padding:16px;gap:10px}}
+@media(prefers-reduced-motion:reduce){.qcard,.sheet,.sh{animation:none!important}.card,.opt,.pick{transition:none!important}}
 </style>
 </head>
 <body>
@@ -60,7 +84,7 @@
 <script src="kern.js?v=1"></script>
 <script src="voorkeuren.js?v=1"></script>
 <script src="extra-logica.js?v=1"></script>
-<script src="start.js?v=3"></script>
+<script src="start.js?v=4"></script>
 
 </body>
 </html>

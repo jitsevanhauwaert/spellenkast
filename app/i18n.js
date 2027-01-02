@@ -18,6 +18,36 @@ const E=LANG==='en';
 
 /* [Nederlands, English, Français] */
 const W=[
+["Home", "Home", "Accueil"],
+["Kiezen", "Choose", "Choisir"],
+["Profiel", "Profile", "Profil"],
+["Mijn profiel", "My profile", "Mon profil"],
+["Mijn spellenkast", "My game shelf", "Mon armoire de jeux"],
+["Mijn vrienden", "My friends", "Mes amis"],
+["Beheer spellen", "Manage games", "Gérer les jeux"],
+["Terug naar mijn kast", "Back to my shelf", "Retour à mon armoire"],
+["Account", "Account", "Compte"],
+["Weergave", "Display", "Affichage"],
+["Privacy en delen", "Privacy & sharing", "Confidentialité et partage"],
+["Offline en synchronisatie", "Offline & sync", "Hors ligne et synchronisation"],
+["Hulp en informatie", "Help & information", "Aide et informations"],
+["Spel toevoegen", "Add game", "Ajouter un jeu"],
+["Scan de doos of vul de cijfers in", "Scan the box or enter the digits", "Scanne la boîte ou saisis les chiffres"],
+["Zoeken in de bibliotheek", "Search the library", "Rechercher dans la bibliothèque"],
+["Vind een bestaand gezelschapsspel", "Find an existing board game", "Trouve un jeu de société existant"],
+["Handmatig toevoegen", "Add manually", "Ajouter manuellement"],
+["Voor spellen die nog niet bekend zijn", "For games not in the library yet", "Pour les jeux encore inconnus"],
+["Wat spelen we vandaag?", "What shall we play today?", "À quoi joue-t-on aujourd’hui ?"],
+["Nodig vrienden uit en laat iedereen stemmen.", "Invite friends and let everyone vote.", "Invite tes amis et laisse chacun voter."],
+["Voeg minstens twee beschikbare spellen toe om te stemmen.", "Add at least two available games to start voting.", "Ajoute au moins deux jeux disponibles pour voter."],
+["Vind het juiste spel", "Find the right game", "Trouve le bon jeu"],
+["Zoek of scan een spel", "Search or scan a game", "Cherche ou scanne un jeu"],
+["Ontdek en leen spellen", "Discover and borrow games", "Découvre et emprunte des jeux"],
+["Beginletter", "First letter", "Première lettre"],
+["Alle letters", "All letters", "Toutes les lettres"],
+["Toon meer spellen", "Show more games", "Afficher plus de jeux"],
+["De functie wordt nog geladen. Probeer opnieuw.", "This feature is still loading. Try again.", "Cette fonction est en cours de chargement. Réessaie."],
+
 ["Er zijn nog niet-gesynchroniseerde voorkeuren. Toch uitloggen?","Some preferences have not synced yet. Sign out anyway?","Certaines préférences ne sont pas encore synchronisées. Se déconnecter quand même ?"],
 ["Oude voorkeuren van dit toestel importeren","Import old preferences from this device","Importer les anciennes préférences de cet appareil"],
 ["Oude voorkeuren aan dit account toevoegen?","Add old preferences to this account?","Ajouter les anciennes préférences à ce compte ?"],
@@ -260,6 +290,7 @@ const n=(x,one,more)=>x+' '+(+x===1?one:more);
 const G_=E?['game','games']:['jeu','jeux'];
 /* Zinnen met getallen of namen. Elk patroon geeft de vertaling terug. */
 const P=[
+ [/^(\d+) van (\d+) spellen getoond$/,m=>E?`Showing ${m[1]} of ${m[2]} games`:`${m[1]} jeux affichés sur ${m[2]}`],
  [/^(\d+) spellen geselecteerd$/,m=>E?`${m[1]} games selected`:`${m[1]} jeux sélectionnés`],
  [/^Beschikbaar bij (.+)$/,m=>E?`Available from ${m[1]}`:`Disponible chez ${m[1]}`],
  [/^(\d+) spel(?:len)?( · klaar)?$/,m=>n(m[1],...G_)+(m[2]?(E?' · done':' · ok'):'')],
