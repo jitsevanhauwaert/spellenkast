@@ -1,7 +1,7 @@
 /* Shelf & Share: eigen app-schil en openbare vertalingen offline beschikbaar.
    Firebase, Google-login, betalingen en andere externe verzoeken blijven altijd live. */
-const V='ss-v10';
-const CORE=['./','index.html','app.js?v=14','vrienden.js?v=7','betalen.js?v=2','i18n.js?v=10','kern.js?v=1','voorkeuren.js?v=1','extra-logica.js?v=1','extra.js?v=1','stemmen.js?v=1','start.js?v=4','online.js?v=2','../data/vertalingen.json','../data/vertaling-bronnen.json','../data/auto-vertalingen.json','manifest.webmanifest','privacy.html','../app.css?v=13','icons/icon-192.png'];
+const V='ss-v12';
+const CORE=['./','index.html','app.js?v=16','vrienden.js?v=7','betalen.js?v=2','i18n.js?v=11','kern.js?v=1','voorkeuren.js?v=1','extra-logica.js?v=2','extra.js?v=2','stemmen.js?v=1','start.js?v=6','online.js?v=2','../data/vertalingen.json','../data/vertaling-bronnen.json','../data/auto-vertalingen.json','manifest.webmanifest','privacy.html','../app.css?v=13','icons/icon-192.png'];
 // Alles moet gelukt zijn vóór de oude werkende cache vervangen wordt.
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ss-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

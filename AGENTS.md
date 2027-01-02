@@ -39,7 +39,7 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
 `app/online.js` bevat de brug naar Firebase (`window.SK`); `app/start.js` start online of offline en `app/kern.js` deelt de vertaal- en cachelogica. De gewone app hierboven blijft ongewijzigd werken.
 - Firebase-project `spellenkast-e8fe4` op account games.jitse.firebase@gmail.com (= beheerder).
 - Regels: zie `FIRESTORE-REGELS.md`. Gratis = max. 25 spellen; `premium/{uid}` geeft onbeperkt.
-- Beheerder: in "Mijn kast" onderaan Profiel "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
+- Beheerder: in "Mijn kast" onderaan "Mijn lijst … in de bibliotheek zetten" (leest `data/games.json`).
 - Doosfoto's uit `img/` tonen enkel in de kast van wie het spel toevoegde; andere gebruikers zien initialen.
 - Pas je `app.js` aan, overweeg dan of `app/app.js` hetzelfde nodig heeft.
 - Vriendengroepen (`app/vrienden.js`): groep maken = volledige versie; vrienden worden lid via de
@@ -56,18 +56,16 @@ eigen kast maakt. Zelfde look en code als de gewone app: `app/app.js` is een aan
   de Android-app). Een Cloudflare Worker (`server/worker.js`) controleert de aankoop en schrijft `premium/{uid}`;
   de app zelf nooit. Instellen: zie `server/LEESMIJ.md`. Zolang `PAY_URL` leeg is, zegt de app "komt binnenkort".
 - Bibliotheek: `data/bibliotheek.json` (147 populaire spellen, eigen beschrijvingen, geen BoardGameGeek-data).
-  Beheerder zet ze in Firebase met "Populaire spellen in de bibliotheek zetten" onderaan Profiel.
+  Beheerder zet ze in Firebase met "Populaire spellen in de bibliotheek zetten" onderaan Mijn kast.
   Aanvullen: `nr` vanaf 200001, zelfde velden als `games.json`.
 
 ## Openstaande wensen
 - Fase 1 live (02/01/2027); echte vertaalworkflow nog controleren. 
-- Fase 2–4 live na expliciet akkoord; Firebase-regels en anonieme auth geactiveerd, GitHub Pages deployment geslaagd. Praktijktest met echte Android-gebruikers blijft nodig.
+- Fase 2–4 in afzonderlijke testbranch: per-account voorkeuren, zichtbaarheid, gezamenlijke stemronde, barcode-index, verlanglijst, aanbevelingen en eerste-schermuitleg. Eerst browser- en Firestore-emulatorchecks, daarna anonieme auth en Firebase-regels publiceren, pas dan app mergen na akkoord van Jitse.
 - Controleer de echte Android-camera, aankoop- en uitleenstromen vóór productie.
 - Later: uitgebreider spelhistoriek/scorebord, extra talen en eventueel native Android als de PWA-beperkingen het verantwoorden.
 
 ## Logboek
-- 2027-01-02 – Feedback tester: bibliotheek stopte bij F door stille .slice(0,80). In aparte testbranch: volledige catalogus, 40 kaarten per stap met teller, beginletter en zoeken over alle spellen; nieuwe Home, Mijn kast, Kiezen, Vrienden, Profiel-tabs, gegroepeerde toevoegknop, aparte beheer- en profielpagina. Cache ss-v10, NL/EN/FR, geen Firebase-regelwijziging. Wacht op browsertest en akkoord om live te zetten.
-- 2027-01-02 – Fase 2–4 gepubliceerd na akkoord (Firestore-regels vergeleken met vorige live versie en gepubliceerd; anonieme aanmelding ingeschakeld; Spark behouden; PR #4 gemerged, Pages geslaagd, live URL met nieuwe scripts gecontroleerd).
 - 2027-01-02 – Fase 1 gepubliceerd na akkoord (Pages deployment succesvol). Fase 2–4 voorbereid op testbranch: synchronisatie met per-veld arraywijzigingen en offline wachtrij; kast link/vrienden/privé met serverregels en actuele groepskopieën; tijdelijke stemlink met anonieme gastauth en hosttellingen; gratis gedeelde GTIN-index (camera + handmatig); wishlist en uitlegbare aanraders; instappagina, feedbacklink en versienummer. Cache ss-v9. Lokale node/Python-mocks geslaagd; echte Chromium- en Firebase-emulatortest via GitHub Actions, echte Android-praktijktest en werkende anonieme auth nog verifiëren. Niet live gezet.
 - 2027-01-01 – Fase 1 voorbereid: eigen kast en vriendenspellen per benodigde ID, gedeelde bibliotheek pas ophalen bij gebruik; offline leesbare lokale kopie zonder privéfoto’s/leennamen, uitschakelbaar; duidelijke foutmeldingen NL/EN/FR; Argos-voorstellen met bronvingerafdrukken en afzonderlijke review-PR. Cache ss-v8. Tests met mock-Firebase en vertaalbronnen; fysieke Android- en echte workflowtest nog open. Niet live gezet.
 - 2027-01-01 – Op feedback uit de gesloten Play Store-test ook spelregels, thema's, spelsoorten, mechanismen en beschrijvingen van de persoonlijke lijst vertaald (250 spellen totaal, 400 regelpunten per taal); cacheversie ss-v7. Test omvat de daadwerkelijk gerenderde Agricola-detailkaart en alle vertaalrecords. Firebase-gegevens blijven origineel. Open: praktijktest Android, toekomstige zelf toegevoegde spellen hebben nog geen vertalingen.

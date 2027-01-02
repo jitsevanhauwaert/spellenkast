@@ -77,7 +77,7 @@ document.body.insertAdjacentHTML('afterbegin',`
  <p class="adm-note" id="sssync" role="status"></p><button class="lnk" id="sslegacy" hidden>Oude voorkeuren van dit toestel importeren</button>
  <button class="lnk" id="copyall">Hele lijst kopiëren als reservekopie</button></section>
  <section class="ss-profile-card"><h3>Hulp en informatie</h3><div class="ss-profile-links"><a class="lnk" href="privacy.html">Privacy</a><a class="lnk" href="mailto:games.jitse.firebase@gmail.com?subject=Shelf%20%26%20Share%20feedback">Feedback geven</a><button class="lnk ss-danger-text" id="delacct">Account verwijderen</button></div>
- <p class="adm-note">Versie ss-v10</p></section><div id="admin" hidden></div>
+ <p class="adm-note">Versie ss-v12</p></section><div id="admin" hidden></div>
 </main>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"><div class="sh" id="sh"></div></div>

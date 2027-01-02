@@ -50,7 +50,7 @@ async function lookup(raw){
  if(!code){message('Ongeldige barcode. Controleer de cijfers.');return}
  const b=$('sslookup');if(b)b.disabled=true;
  try{
-  const nr=await SK.barcode(code);
+  const nr=(await SK.barcode(code))||L.catalogBarcode(code);
   if(nr){const g=(await SK.gamesFor([nr]))[0];if(g){shell('Spel gevonden',row(g,A.OWN().some(x=>x.nr===nr)?'<em>In je kast</em>':'<button class="chip" id="ssaddcode">Toevoegen</button>')+'<button class="btn sec" id="ssviewcode">Spel bekijken</button>');closeButton();if($('ssaddcode'))$('ssaddcode').onclick=()=>A.addFromCat(nr);$('ssviewcode').onclick=()=>A.open(SK.toGame(g));return}}
   await SK.loadCatalog();unknown(code)
  }catch(e){message(fail(e,'Zoeken lukte niet. Probeer opnieuw.'));if(b?.isConnected)b.disabled=false}
