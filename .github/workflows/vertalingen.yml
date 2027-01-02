@@ -14,22 +14,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - name: Controle op open vertaalvoorstellen
+          fetch-depth: 0
+      - name: Controle op bestaande vertaalvoorstellen
         id: open
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(gh pr list --state open --head automation/vertalingen --json number --jq length)
-          echo "count=$count" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v5
-        if: steps.open.outputs.count == '0'
+          if [ "$count" != "0" ]; then
+            echo "mode=skip" >> "$GITHUB_OUTPUT"
+            echo "Er is al een open vertaalvoorstel. Eerst beoordelen." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          remote=$(git ls-remote --heads origin refs/heads/automation/vertalingen)
+          if [ -n "$remote" ]; then
+            git fetch --no-tags origin refs/heads/automation/vertalingen
+            if ! git merge-base --is-ancestor FETCH_HEAD HEAD; then
+              if git diff --quiet HEAD FETCH_HEAD -- data/auto-vertalingen.json; then
+                echo "mode=skip" >> "$GITHUB_OUTPUT"
+                echo "De oude voorstelbranch bevat dezelfde vertalingen als main. Verwijder deze branch na controle (bijvoorbeeld na een squash-merge) om nieuwe voorstellen te maken." >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "mode=pending" >> "$GITHUB_OUTPUT"
+                echo "Een eerder voorstel is bewaard maar nog niet verwerkt. Hergebruik het; overschrijf niets."
+              fi
+              exit 0
+            fi
+          fi
+          echo "mode=new" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v6
+        if: steps.open.outputs.mode == 'new'
         with:
           python-version: '3.11'
       - name: Vertaal ontbrekende openbare teksten
-        if: steps.open.outputs.count == '0'
+        if: steps.open.outputs.mode == 'new'
         run: |
           python -m pip install argostranslate==1.11.0 langdetect==1.0.9
           python scripts/translate_catalog.py
@@ -38,13 +58,14 @@ jobs:
           node tests/opstart.mjs
           node tests/offline.mjs
           node tests/vertalingen.mjs
-      - name: Maak een voorstel, publiceer niet rechtstreeks
-        if: steps.open.outputs.count == '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
+          node tests/fase234.mjs
+          git diff --exit-code -- data/vertalingen.json data/vertaling-bronnen.json
+      - name: Bewaar een voorstel op een aparte branch
+        id: save
+        if: steps.open.outputs.mode == 'new'
         run: |
           if git diff --quiet -- data/auto-vertalingen.json; then
-            echo "Geen nieuwe vertaalvoorstellen."
+            echo "Geen nieuwe vertaalvoorstellen." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -52,4 +73,20 @@ jobs:
           git add data/auto-vertalingen.json
           git commit -m "Automatische vertaalvoorstellen"
           git push origin HEAD:refs/heads/automation/vertalingen
-          gh pr create --head automation/vertalingen --base main --title "Nieuwe automatische vertaalvoorstellen" --body "Alleen automatisch gegenereerde vertaalvoorstellen; handmatige vertalingen blijven intact. Controleer de spelregels vóór publicatie."
+          echo "saved=true" >> "$GITHUB_OUTPUT"
+      - name: Open een reviewvoorstel, publiceer niet rechtstreeks
+        if: steps.open.outputs.mode == 'pending' || steps.save.outputs.saved == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if output=$(gh pr create --head automation/vertalingen --base main --title "Nieuwe automatische vertaalvoorstellen" --body "Alleen automatisch gegenereerde vertaalvoorstellen; handmatige vertalingen blijven intact. Controleer de spelregels vóór publicatie." 2>&1); then
+            echo "Vertaalvoorstel geopend: $output" >> "$GITHUB_STEP_SUMMARY"
+          elif grep -Fq "GitHub Actions is not permitted to create or approve pull requests" <<< "$output"; then
+            # Geen extra rechten of tokens vragen: ook zonder PR-rechten blijft het voorstel bewaard.
+            echo "::warning::Vertaalvoorstel bewaard; een beheerder moet het pull request openen."
+            echo "Het vertaalvoorstel is bewaard. Open handmatig een pull request voor beoordeling: https://github.com/${GITHUB_REPOSITORY}/compare/main...automation/vertalingen?expand=1" >> "$GITHUB_STEP_SUMMARY"
+          else
+            # Onverwachte fouten niet verbergen; de branch blijft beschikbaar.
+            printf '%s\n' "$output" >&2
+            exit 1
+          fi
