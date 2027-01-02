@@ -1,1 +1,44 @@
-{}
+{
+  "1798848527733": {
+    "nl": {
+      "beschrijving": {
+        "bron": "501ab282cd3560108abf331450c5d388d1ce89b43c186ff0e3cfc1313e039eeb",
+        "tekst": "Je speelt kaarten vanuit je hand op de afvalbel. De meeste kaarten hebben nummers op hen, en als je ze toe te voegen aan de stapel het totale aantal van de stapel stijgt. Een 3 plaatsen op een 7 plaatst de stapel op 10. Addna 6 en nu is het 16 enzovoort. Je moet het onder 99 houden. Als u niet in staat bent om een kaart te spelen zonder het totaal hit 99 of hoger, bent u uit het spel"
+      },
+      "soort": {
+        "bron": "931b64c287ef95d04547625211d0eba903640a9140de35cae9b0df9df486542d",
+        "tekst": "Uno-based"
+      },
+      "mechanismen": {
+        "bron": "c79f9ff131e6a3d343ec1621a71557fcc4a53d6491cbf0481cd8a31869308fb3",
+        "tekst": "Speel een kaart, kies een kaart"
+      },
+      "regels": {
+        "bron": "479164726b828ffe3cf67ec53e50ca3dcdd77470dd80663f8e8164501df59c74",
+        "tekst": [
+          "De laatste speler die overblijft wint het spel."
+        ]
+      }
+    },
+    "fr": {
+      "beschrijving": {
+        "bron": "501ab282cd3560108abf331450c5d388d1ce89b43c186ff0e3cfc1313e039eeb",
+        "tekst": "Vous jouez les cartes de votre main sur le Pile Distard. La plupart des cartes ont des numéros sur eux, et comme vous les ajoutez à la pile le nombre total de la pile augmente. Un 3 places sur un 7 place la pile à 10. Addna 6 et maintenant il est 16 et ainsi de suite. Vous devez le garder sous 99. Si vous n'êtes pas en mesure de jouer à une carte sans faire le résultat total 99 ou plus, vous êtes hors du jeu"
+      },
+      "soort": {
+        "bron": "931b64c287ef95d04547625211d0eba903640a9140de35cae9b0df9df486542d",
+        "tekst": "Uno-fondé"
+      },
+      "mechanismen": {
+        "bron": "c79f9ff131e6a3d343ec1621a71557fcc4a53d6491cbf0481cd8a31869308fb3",
+        "tekst": "Jouer une carte, choisir une carte"
+      },
+      "regels": {
+        "bron": "479164726b828ffe3cf67ec53e50ca3dcdd77470dd80663f8e8164501df59c74",
+        "tekst": [
+          "Le dernier joueur restant gagne le match."
+        ]
+      }
+    }
+  }
+}
